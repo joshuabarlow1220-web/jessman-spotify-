@@ -61,6 +61,7 @@
     .lib-thumb.lp { background: linear-gradient(155deg, #d9c3b2, #6f5243 60%, #231b17); }
     .lib-thumb.ep { background: linear-gradient(155deg, #b8c2cc, #4d5964 60%, #1d2328); }
     .lib-thumb.single { background: linear-gradient(155deg, #e3e3e3, #6f6f6f 60%, #1a1a1a); }
+    .lib-thumb.single[alt="avidazen"] { object-position: 65% 25%; }
     .lib-meta { min-width: 0; }
     .lib-title { font-size: 0.92rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .lib-sub { font-size: 0.8rem; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -131,6 +132,7 @@
       background: linear-gradient(155deg, #d9c3b2, #6f5243 60%, #231b17);
       display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800; object-fit: cover;
     }
+    .t-art[alt="avidazen"] { object-position: 65% 25%; }
     .t-name { font-size: 0.96rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .t-plays, .t-len { color: var(--sub); font-size: 0.86rem; text-align: right; font-variant-numeric: tabular-nums; }
     .heart { background: none; border: none; color: transparent; font-size: 1rem; line-height: 1; }
@@ -161,6 +163,12 @@
     .disc-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
     .show-all { background: none; border: none; color: var(--sub); font-size: 0.84rem; font-weight: 700; }
     .show-all:hover { text-decoration: underline; }
+    .rel-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .rel-tab {
+      background: var(--elevated); color: var(--text); border: 1px solid var(--line);
+      border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; font-weight: 700;
+    }
+    .rel-tab.active { background: var(--green); color: #000; border-color: var(--green); }
     .chips { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
     .chip { background: rgba(255,255,255,0.08); color: #fff; border: none; border-radius: 999px; padding: 7px 14px; font-size: 0.84rem; font-weight: 500; }
     .chip.active { background: #fff; color: #000; }
@@ -186,7 +194,10 @@
 
     .about-card {
       position: relative; max-width: 780px; min-height: 340px; border-radius: 8px; overflow: hidden; cursor: pointer;
-      background: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.78) 100%), radial-gradient(circle at 25% 25%, #8f7465 0%, #3a2f29 52%, #191614 100%);
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.14) 0%, rgba(0,0,0,0.82) 100%),
+        var(--about-bg, radial-gradient(circle at 25% 25%, #8f7465 0%, #3a2f29 52%, #191614 100%));
+      background-size: cover; background-position: center 22%;
       display: flex; flex-direction: column; justify-content: flex-end; padding: 36px;
     }
     .about-rank {
@@ -197,6 +208,7 @@
     .about-rank small { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
     .about-ml { font-size: 0.98rem; font-weight: 700; margin-bottom: 10px; }
     .about-bio { font-size: 0.94rem; color: rgba(255,255,255,0.92); line-height: 1.5; max-width: 560px; }
+    .about-photo { width: 100%; border-radius: 6px; object-fit: cover; margin-bottom: 14px; border: 1px solid var(--line); }
 
     .player {
       grid-column: 1 / -1; background: var(--black);
@@ -205,6 +217,7 @@
     }
     .p-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
     .p-art { width: 54px; height: 54px; border-radius: 4px; flex-shrink: 0; background: linear-gradient(155deg, #d9c3b2, #6f5243 60%, #231b17); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; object-fit: cover; }
+    .p-art[alt="avidazen"] { object-position: 65% 25%; }
     .p-info { min-width: 0; }
     .p-title { font-size: 0.88rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .p-artist { font-size: 0.74rem; color: var(--sub); }
@@ -240,11 +253,23 @@
       padding: 10px 12px; border-radius: 6px; font-size: 0.92rem; cursor: pointer;
     }
     .rel-list li:hover { background: rgba(255,255,255,0.09); }
+    .rel-list li.locked { opacity: 0.56; }
     .rel-sub { font-size: 0.78rem; color: var(--sub); }
     .rel-meta { text-align: right; color: var(--sub); font-variant-numeric: tabular-nums; font-size: 0.84rem; white-space: nowrap; }
+    .lock-pill {
+      display: inline-block; margin-left: 8px; font-size: 0.68rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--sub); border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px; padding: 2px 8px;
+    }
     .modal-play-all {
       background: var(--green); color: #000; border: none; border-radius: 999px;
       padding: 9px 20px; font-size: 0.84rem; font-weight: 700; margin-bottom: 14px;
+    }
+    .modal-note { font-size: 0.86rem; color: var(--sub); margin-bottom: 12px; }
+    .presave-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .presave-form input {
+      flex: 1; min-width: 200px; padding: 9px 12px; border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.2); background: #141414; color: #fff;
     }
 
     @media (max-width: 960px) {
@@ -285,8 +310,8 @@
           <div class="lib-item" data-open-rel="0">
             <div class="lib-thumb single" id="libSingle"></div>
             <div class="lib-meta">
-              <div class="lib-title">avidazen</div>
-              <div class="lib-sub">Single &bull; Jessman Sterling</div>
+              <div class="lib-title">Fiona (Pre-Save)</div>
+              <div class="lib-sub">Album &bull; avidazen out</div>
             </div>
           </div>
           <div class="lib-item" data-open-rel="1">
@@ -359,6 +384,12 @@
             <h2>Discography</h2>
             <button class="show-all" id="showAllBtn" type="button">Show all</button>
           </div>
+          <div class="rel-tabs" id="relTabs">
+            <button class="rel-tab active" data-view="artist" type="button">Artist Page</button>
+            <button class="rel-tab" data-view="fiona" type="button">Fiona (Pre-Save)</button>
+            <button class="rel-tab" data-view="lp" type="button">Jessman Sterling (LP)</button>
+            <button class="rel-tab" data-view="ep" type="button">Second Guessing (EP)</button>
+          </div>
           <div class="chips">
             <button class="chip active" data-filter="all" type="button">Popular releases</button>
             <button class="chip" data-filter="album" type="button">Albums</button>
@@ -370,7 +401,7 @@
         <section>
           <h2>About</h2>
           <div class="about-card" id="aboutCard">
-            <div class="about-rank"><strong>#142</strong><small>in the world</small></div>
+            <div class="about-rank"><strong id="aboutRank">#142</strong><small>in the world</small></div>
             <div class="about-ml"><span id="aboutListeners">29,480,000</span> monthly listeners</div>
             <p class="about-bio">A man who swore off tour romances, then gave his Sterling reputation a stress test. Signal Records / Columbia Records.</p>
           </div>
@@ -418,6 +449,7 @@
       </div>
       <div class="about-modal-grid">
         <div>
+          <img class="about-photo" src="fiona-spotify-about.jpeg" alt="Jessman Sterling in knight helmet for Fiona" />
           <div class="stat-num" id="modFollowers">9,842,000</div>
           <div class="stat-lbl">Followers</div>
           <div class="stat-num" id="modMonthly">29,480,000</div>
@@ -441,8 +473,13 @@
         </div>
         <button class="close-btn" data-close="relOverlay" type="button">&times;</button>
       </div>
-      <button class="modal-play-all" id="modalPlayBtn" type="button">&#9654; Play Release</button>
+      <div class="modal-note" id="relNote"></div>
+      <button class="modal-play-all" id="modalPlayBtn" type="button">&#9654; Play Available</button>
       <ol class="rel-list" id="relTracks"></ol>
+      <form class="presave-form" id="presaveForm" style="display:none;">
+        <input type="email" id="presaveEmail" placeholder="Email for Fiona pre-save alert" required />
+        <button class="modal-play-all" id="presaveSubmitBtn" type="submit" style="margin-bottom:0;">Pre-Save Fiona</button>
+      </form>
     </div>
   </div>
 
@@ -452,7 +489,23 @@
 
     var LP_COVER = "7f1a9b67.jpeg";
     var EP_COVER = "2ec63884.jpeg";
+    var FIONA_COVER = "second-album.jpeg";
     var SINGLE_AVIDAZEN_COVER = "avidazen-cover.jpeg";
+    var ABOUT_COVER = "fiona-spotify-about.jpeg";
+
+    var FIONA_LOCKED_TRACKS = {
+      "treason (intro)": 1,
+      "Bad Thing": 1,
+      "Sailor Moon": 1,
+      "Dog Years": 1,
+      "Kiss Me, Connell": 1,
+      "Good Morning, Mike": 1,
+      "Chain Reaction": 1,
+      "Roll Away My Stone": 1,
+      "Sunset Tower / You": 1,
+      "Fiona": 1,
+      "Cleats / Yes Ma'am": 1
+    };
 
     var EP_TRACK_TITLES = {
       "Too Close to Call": true,
@@ -470,8 +523,10 @@
     var MEDIA = {
       avatar: "7f1a9b67.jpeg",
       banner: "jessman-spotify-banner.jpeg",
+      about: ABOUT_COVER,
       lp1: LP_COVER,
       ep1: EP_COVER,
+      fiona: FIONA_COVER,
       avidazen: SINGLE_AVIDAZEN_COVER,
       doneWithTheDay: "single-done-with-the-day.jpeg",
       dinnerAndAMovie: "single-dinner-and-a-movie.jpeg"
@@ -479,6 +534,17 @@
 
     var SONG_META = {
       "avidazen": { len: "3:36", plays: "—", credits: "Liam Holloway, Julian Bunetta, Amy Allen", era: "SINGLE", cover: SINGLE_AVIDAZEN_COVER },
+      "treason (intro)": { len: "1:58", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
+      "Bad Thing": { len: "3:22", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
+      "Sailor Moon": { len: "3:18", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
+      "Dog Years": { len: "4:18", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
+      "Kiss Me, Connell": { len: "3:26", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
+      "Good Morning, Mike": { len: "3:31", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
+      "Chain Reaction": { len: "3:14", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
+      "Roll Away My Stone": { len: "4:09", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
+      "Sunset Tower / You": { len: "4:24", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
+      "Fiona": { len: "3:56", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
+      "Cleats / Yes Ma'am": { len: "4:02", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
       "Dinner & a Movie": { len: "3:18", plays: "59,840,000", credits: "Liam Holloway, Amy Allen", era: "LP", cover: LP_COVER },
       "The Lucky Star": { len: "3:42", plays: "43,620,000", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
       "I Like to Pretend": { len: "2:58", plays: "37,510,000", credits: "Ian Kirkpatrick", era: "LP", cover: LP_COVER },
@@ -538,15 +604,21 @@
 
     var RELEASES = [
       {
-        title: "avidazen",
-        meta: "Apr 26, 2024 • Single",
-        type: "ep", cls: "c-av", label: "AVIDAZEN", img: MEDIA.avidazen,
-        tracks: ["avidazen"]
+        title: "Fiona",
+        meta: "June 21, 2024 • Pre-Save Album • 12 songs",
+        type: "album", cls: "c-av", label: "FIONA", img: MEDIA.fiona,
+        presaveGate: true,
+        tracks: [
+          "treason (intro)", "Bad Thing", "Sailor Moon", "avidazen",
+          "Dog Years", "Kiss Me, Connell", "Good Morning, Mike", "Chain Reaction",
+          "Roll Away My Stone", "Sunset Tower / You", "Fiona", "Cleats / Yes Ma'am"
+        ]
       },
       {
         title: "Jessman Sterling",
         meta: "2022 • Album • 13 songs, 45 min",
         type: "album", cls: "c-lp", label: "JESSMAN STERLING", img: MEDIA.lp1,
+        presaveGate: false,
         tracks: [
           "Dinner & a Movie", "The Lucky Star", "I Like to Pretend", "Done with the Day",
           "Same Old Song", "Head of the Love Club", "Take You Down", "Full Moon",
@@ -558,24 +630,40 @@
         title: "Second Guessing",
         meta: "2023 • EP • 6 songs, 20 min",
         type: "ep", cls: "c-ep", label: "SECOND GUESSING", img: MEDIA.ep1,
+        presaveGate: false,
         tracks: ["Too Close to Call", "Second Guessing", "Drive Slow", "Overthinker", "hush", "Last Word"]
+      },
+      {
+        title: "avidazen",
+        meta: "Apr 26, 2024 • Single",
+        type: "ep", cls: "c-av", label: "AVIDAZEN", img: MEDIA.avidazen,
+        presaveGate: false,
+        tracks: ["avidazen"]
       },
       {
         title: "Dinner & a Movie",
         meta: "2022 • Single",
         type: "ep", cls: "c-ds", label: "DINNER & A MOVIE", img: MEDIA.dinnerAndAMovie,
+        presaveGate: false,
         tracks: ["Dinner & a Movie"]
       },
       {
         title: "Done with the Day",
         meta: "2022 • Single",
         type: "ep", cls: "c-tc", label: "DONE WITH THE DAY", img: MEDIA.doneWithTheDay,
+        presaveGate: false,
         tracks: ["Done with the Day"]
       }
     ];
 
     var expanded = false, idx = 0, playing = false, shuffle = false, repeat = false;
     var pct = 0, timer = null, saved = {}, modalReleaseIndex = 0;
+    var fionaPresaved = false;
+    try { fionaPresaved = localStorage.getItem("jessman_fiona_presaved_v1") === "1"; } catch (e) {}
+
+    function isFionaLocked(rel, trackName) {
+      return !!(rel && rel.presaveGate && FIONA_LOCKED_TRACKS[trackName]);
+    }
 
     function getTrackCover(track) {
       if (!track) return LP_COVER;
@@ -593,7 +681,7 @@
         artEl.src = src;
         artEl.alt = (track && track.t) || "Album cover";
       } else {
-        artEl.outerHTML = '<img class="p-art" id="pArt" src="' + src + '" alt="Album cover" />';
+        artEl.outerHTML = '<img class="p-art" id="pArt" src="' + src + '" alt="' + ((track && track.t) || "Album cover") + '" />';
       }
     }
 
@@ -601,12 +689,17 @@
       if (MEDIA.banner) {
         document.getElementById("heroBanner").style.setProperty("--hero-bg", 'url("' + MEDIA.banner + '")');
       }
+      if (MEDIA.about) {
+        document.getElementById("aboutCard").style.setProperty("--about-bg", 'url("' + MEDIA.about + '")');
+      }
       if (MEDIA.avatar) {
         document.getElementById("libAvatar").outerHTML = '<img class="lib-thumb round" src="' + MEDIA.avatar + '" alt="Jessman Sterling" />';
         document.getElementById("pickMini").outerHTML = '<img class="pick-mini" src="' + MEDIA.avatar + '" alt="" />';
       }
+      if (MEDIA.fiona) {
+        document.getElementById("libSingle").outerHTML = '<img class="lib-thumb single" src="' + MEDIA.fiona + '" alt="Fiona" />';
+      }
       if (MEDIA.avidazen) {
-        document.getElementById("libSingle").outerHTML = '<img class="lib-thumb single" src="' + MEDIA.avidazen + '" alt="avidazen" />';
         document.getElementById("pickArt").outerHTML = '<img class="pick-art" src="' + MEDIA.avidazen + '" alt="avidazen" />';
       }
       if (MEDIA.lp1) {
@@ -733,7 +826,13 @@
         btn.addEventListener("click", function (e) {
           e.stopPropagation();
           var rel = RELEASES[Number(btn.closest("[data-rel]").getAttribute("data-rel"))];
-          if (rel && rel.tracks.length) playTrackByName(rel.tracks[0]);
+          if (!rel || !rel.tracks.length) return;
+          if (rel.presaveGate) {
+            openRelease(0);
+            playTrackByName("avidazen");
+            return;
+          }
+          playTrackByName(rel.tracks[0]);
         });
       });
     }
@@ -750,14 +849,39 @@
       modalReleaseIndex = i;
       document.getElementById("relTitle").textContent = r.title;
       document.getElementById("relMeta").textContent = r.meta;
+
+      var noteEl = document.getElementById("relNote");
+      var formEl = document.getElementById("presaveForm");
+      var submitBtn = document.getElementById("presaveSubmitBtn");
+      var playAllBtn = document.getElementById("modalPlayBtn");
+
+      if (r.presaveGate) {
+        noteEl.textContent = fionaPresaved
+          ? "Pre-saved locally. Only avidazen is playable until Fiona releases; earlier albums and EPs remain playable."
+          : "Pre-save release: only avidazen is playable. All other Fiona tracks are locked until release.";
+        formEl.style.display = "flex";
+        submitBtn.textContent = fionaPresaved ? "Pre-Saved" : "Pre-Save Fiona";
+        playAllBtn.textContent = "▶ Play avidazen";
+      } else {
+        noteEl.textContent = "All tracks on this release are available to play.";
+        formEl.style.display = "none";
+        playAllBtn.textContent = "▶ Play Release";
+      }
+
       document.getElementById("relTracks").innerHTML = r.tracks.map(function (name, n) {
         var m = SONG_META[name] || { len: "3:20", plays: "—" };
-        return '<li data-play-song="' + name.replace(/"/g, "&quot;") + '">' +
-          '<div><div>' + (n + 1) + '. ' + name + '</div><div class="rel-sub">' + (m.credits || "Jessman Sterling") + '</div></div>' +
-          '<div class="rel-meta">' + m.plays + ' &bull; ' + m.len + '</div></li>';
+        var locked = isFionaLocked(r, name);
+        return '<li class="' + (locked ? 'locked' : '') + '" data-play-song="' + name.replace(/"/g, "&quot;") + '" data-locked="' + (locked ? '1' : '0') + '">' +
+          '<div><div>' + (n + 1) + '. ' + name + (locked ? '<span class="lock-pill">Pre-Save</span>' : '') + '</div><div class="rel-sub">' + (m.credits || "Jessman Sterling") + '</div></div>' +
+          '<div class="rel-meta">' + (locked ? 'Locked' : m.plays) + ' &bull; ' + m.len + '</div></li>';
       }).join("");
+
       document.querySelectorAll("[data-play-song]").forEach(function (li) {
         li.addEventListener("click", function () {
+          if (li.getAttribute("data-locked") === "1") {
+            noteEl.textContent = '"' + li.getAttribute("data-play-song") + '" is locked on Fiona. Use Pre-Save below to save a reminder.';
+            return;
+          }
           var sName = li.getAttribute("data-play-song");
           closeModal("relOverlay");
           playTrackByName(sName);
@@ -851,6 +975,10 @@
                   document.getElementById("modMonthly").textContent = ml;
                 }
                 if (row[4]) document.getElementById("modFollowers").textContent = fmtNum(row[4]);
+                if (row[5]) {
+                  var rankVal = String(row[5]).replace(/[^0-9]/g, "");
+                  if (rankVal) document.getElementById("aboutRank").textContent = "#" + rankVal;
+                }
               }
               if (sec === "songs" && /^\d+$/.test(row[1] || "") && row[2]) {
                 var playsFmt = fmtNum(row[5] || "0");
@@ -876,6 +1004,27 @@
       }
       attempt(0);
     }
+
+    document.getElementById("relTabs").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-view]");
+      if (!btn) return;
+      document.querySelectorAll(".rel-tab").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      var v = btn.getAttribute("data-view");
+      if (v === "fiona") openRelease(0);
+      else if (v === "lp") openRelease(1);
+      else if (v === "ep") openRelease(2);
+    });
+
+    document.getElementById("presaveForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      fionaPresaved = true;
+      try { localStorage.setItem("jessman_fiona_presaved_v1", "1"); } catch (err) {}
+      document.getElementById("presaveSubmitBtn").textContent = "Pre-Saved";
+      document.getElementById("relNote").textContent =
+        "Pre-saved locally. Only avidazen is playable until Fiona releases; earlier albums and EPs remain playable.";
+      this.reset();
+    });
 
     document.getElementById("moreBtn").addEventListener("click", function () { expanded = !expanded; drawTracks(); });
     document.getElementById("heroPlay").addEventListener("click", togglePlay);
@@ -903,10 +1052,11 @@
     document.getElementById("modalPlayBtn").addEventListener("click", function () {
       var rel = RELEASES[modalReleaseIndex];
       closeModal("relOverlay");
-      if (rel && rel.tracks.length) playTrackByName(rel.tracks[0]);
+      if (!rel || !rel.tracks.length) return;
+      playTrackByName(rel.presaveGate ? "avidazen" : rel.tracks[0]);
     });
     document.getElementById("aboutCard").addEventListener("click", function () { openModal("aboutOverlay"); });
-    document.getElementById("artistPick").addEventListener("click", function () { openRelease(0); });
+    document.getElementById("artistPick").addEventListener("click", function () { openRelease(3); });
     document.getElementById("showAllBtn").addEventListener("click", function () { openRelease(0); });
     document.querySelectorAll("[data-open-rel]").forEach(function (el) {
       el.addEventListener("click", function () { openRelease(Number(el.getAttribute("data-open-rel"))); });
