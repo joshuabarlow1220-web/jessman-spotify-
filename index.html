@@ -1,857 +1,373 @@
-<!doctype html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jessman Sterling | Spotify</title>
+  <title>Jessman Sterling - Official Site</title>
   <style>
     :root {
-      --black: #000000;
-      --bg: #121212;
-      --elevated: #181818;
-      --hover: #282828;
-      --green: #1db954;
-      --green-bright: #1ed760;
-      --text: #ffffff;
-      --sub: #b3b3b3;
-      --line: rgba(255, 255, 255, 0.08);
+      --cream: #F4EFE6;
+      --cream-soft: #FAF7F2;
+      --slate-dark: #3D4852;
+      --slate-light: #D8DFE4;
+      --ink: #1F2428;
+      --muted: #5C6670;
+      --line: rgba(61, 72, 82, 0.18);
     }
-    * {
-      box-sizing: border-box; margin: 0; padding: 0;
-    }
-    html, body { height: 100%; }
+    * { box-sizing: border-box; }
     body {
-      background: var(--black);
-      color: var(--text);
-      font-family: "CircularSp", "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      overflow: hidden;
-      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.5;
     }
-    button { font-family: inherit; cursor: pointer; }
-    a { color: inherit; text-decoration: none; }
-
-    .app {
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 28px;
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      letter-spacing: 0.18em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--ink);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .menu-btn, .bag-btn {
+      border: 1px solid var(--slate-dark);
+      background: transparent;
+      color: var(--slate-dark);
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .menu-btn:hover, .bag-btn:hover {
+      background: var(--slate-dark);
+      color: var(--cream);
+    }
+    .eyebrow {
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    main {
+      flex: 1;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    .home-hero {
       display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
-      grid-template-rows: minmax(0, 1fr) 82px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      gap: 40px;
+      align-items: center;
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .home-hero h1, .page-head h1 {
+      margin: 8px 0 12px;
+      font-weight: 400;
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      line-height: 1.12;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 48ch;
+    }
+    .hero-cta {
+      margin-top: 22px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .artwork-frame {
+      aspect-ratio: 1 / 1;
+      background: var(--slate-light);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .artwork-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .filters {
+      display: flex;
       gap: 8px;
-      padding: 8px;
-      height: 100vh;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
     }
-
-    .sidebar { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
-    .side-box { background: var(--bg); border-radius: 8px; padding: 8px 12px; }
-    .side-nav { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-    .side-nav li a {
-      display: flex; align-items: center; gap: 18px; padding: 10px 12px;
-      border-radius: 6px; font-weight: 700; font-size: 0.94rem; color: var(--sub);
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
     }
-    .side-nav li a:hover, .side-nav li a.active { color: var(--text); }
-    .side-icon { width: 22px; text-align: center; font-size: 1.08rem; }
-
-    .library { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-    .lib-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 12px; color: var(--sub); font-weight: 700; font-size: 0.94rem; }
-    .lib-list { overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
-    .lib-item { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 6px; cursor: pointer; }
-    .lib-item:hover { background: rgba(255,255,255,0.06); }
-    .lib-item.active { background: rgba(255,255,255,0.09); }
-    .lib-thumb {
-      width: 48px; height: 48px; border-radius: 4px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 0.78rem; object-fit: cover;
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--slate-dark);
+      background: var(--slate-dark);
+      color: var(--cream);
     }
-    .lib-thumb.round { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #dfcbb9 0%, #7c6152 55%, #1a1614 100%); }
-    .lib-thumb.liked { background: linear-gradient(135deg, #450af5, #c4efd9); font-size: 1.05rem; }
-    .lib-thumb.lp { background: linear-gradient(155deg, #d9c3b2, #6f5243 60%, #231b17); }
-    .lib-thumb.ep { background: linear-gradient(155deg, #b8c2cc, #4d5964 60%, #1d2328); }
-    .lib-meta { min-width: 0; }
-    .lib-title { font-size: 0.92rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .lib-sub { font-size: 0.8rem; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .main-view { background: var(--bg); border-radius: 8px; overflow-y: auto; position: relative; min-height: 0; }
-    .main-view::-webkit-scrollbar { width: 10px; }
-    .main-view::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); }
-
-    .topbar {
-      position: sticky; top: 0; z-index: 20; height: 64px; padding: 0 24px;
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(52, 42, 37, 0.88); backdrop-filter: blur(12px);
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
     }
-    .nav-arrows { display: flex; gap: 8px; }
-    .arrow-btn {
-      width: 32px; height: 32px; border-radius: 50%; border: none;
-      background: rgba(0,0,0,0.62); color: #fff; font-size: 1rem;
-      display: inline-flex; align-items: center; justify-content: center;
+    .card { display: flex; flex-direction: column; }
+    .card.hidden { display: none; }
+    .square {
+      aspect-ratio: 1 / 1;
+      background: var(--slate-light);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      position: relative;
+      cursor: pointer;
     }
-    .top-user {
-      width: 32px; height: 32px; border-radius: 50%; border: 2px solid #000;
-      background: #282828; color: #fff; font-size: 0.72rem; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center;
+    .square img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
-
-    .hero {
-      margin-top: -64px; padding: 132px 28px 28px; min-height: 300px;
-      background:
-        linear-gradient(180deg, rgba(24, 20, 18, 0.25) 0%, rgba(24, 20, 18, 0.72) 60%, #181412 100%),
-        var(--hero-bg, linear-gradient(180deg, #5d4a3f 0%, #3a2f29 58%, #211c19 100%));
-      background-size: cover; background-position: center 25%;
-      display: flex; align-items: flex-end; gap: 24px;
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--cream);
+      color: var(--slate-dark);
+      border: 1px solid var(--line);
+      padding: 3px 8px;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
-    .verified { display: inline-flex; align-items: center; gap: 7px; font-size: 0.86rem; font-weight: 500; margin-bottom: 6px; }
-    .check {
-      width: 22px; height: 22px; border-radius: 50%; background: #3d91f4; color: #fff;
-      font-size: 0.72rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 0.96rem;
     }
-    .hero h1 { font-size: clamp(2.8rem, 6.2vw, 5.4rem); font-weight: 900; letter-spacing: -0.04em; line-height: 0.98; margin-bottom: 16px; }
-    .monthly { font-size: 0.98rem; font-weight: 500; }
-
-    .content { background: linear-gradient(180deg, rgba(24, 20, 18, 0.95) 0%, var(--bg) 220px); padding: 20px 28px 56px; }
-    .actions { display: flex; align-items: center; gap: 20px; margin-bottom: 26px; }
-    .play-big {
-      width: 56px; height: 56px; border-radius: 50%; border: none;
-      background: var(--green); color: #000; font-size: 1.2rem;
-      display: inline-flex; align-items: center; justify-content: center;
+    .title-btn {
+      border: none;
+      background: none;
+      padding: 0;
+      text-align: left;
+      font: inherit;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: underline;
     }
-    .play-big:hover { background: var(--green-bright); transform: scale(1.04); }
-    .follow-btn {
-      background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.42);
-      border-radius: 999px; padding: 7px 18px; font-size: 0.84rem; font-weight: 700;
+    .sub {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin: 6px 0 12px;
+      flex: 1;
     }
-    .follow-btn:hover { border-color: #fff; }
-    .more-dots { background: none; border: none; color: var(--sub); font-size: 1.5rem; letter-spacing: 0.12em; }
-
-    .top-grid { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr); gap: 28px; margin-bottom: 42px; }
-    h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px; }
-    .track-row {
-      display: grid; grid-template-columns: 28px 42px minmax(0, 1.8fr) minmax(96px, 0.8fr) 28px 48px;
-      gap: 14px; align-items: center; height: 54px; padding: 0 12px; border-radius: 4px; cursor: pointer;
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
     }
-    .track-row:hover { background: rgba(255,255,255,0.1); }
-    .track-row.active .t-name { color: var(--green); }
-    .t-idx { color: var(--sub); text-align: right; font-variant-numeric: tabular-nums; font-size: 0.94rem; }
-    .t-art {
-      width: 40px; height: 40px; border-radius: 4px;
-      background: linear-gradient(155deg, #d9c3b2, #6f5243 60%, #231b17);
-      display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800; object-fit: cover;
+    .inspect-btn {
+      border: 1px solid var(--slate-dark);
+      background: transparent;
+      color: var(--slate-dark);
+      padding: 10px 12px;
+      font-size: 0.74rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
     }
-    .t-name { font-size: 0.96rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .t-plays, .t-len { color: var(--sub); font-size: 0.86rem; text-align: right; font-variant-numeric: tabular-nums; }
-    .heart { background: none; border: none; color: transparent; font-size: 1rem; line-height: 1; }
-    .track-row:hover .heart, .heart.saved { color: var(--sub); }
-    .heart.saved { color: var(--green); }
-    .see-more { margin-top: 10px; background: none; border: none; color: var(--sub); font-size: 0.86rem; font-weight: 700; padding: 6px 12px; }
-    .see-more:hover { color: #fff; }
-
-    .pick-card { display: flex; gap: 14px; align-items: flex-start; padding: 8px; border-radius: 8px; cursor: pointer; }
-    .pick-card:hover { background: rgba(255,255,255,0.06); }
-    .pick-art {
-      width: 78px; height: 78px; border-radius: 4px;
-      background: linear-gradient(155deg, #b8c2cc, #4d5964 60%, #1d2328);
-      flex-shrink: 0; display: flex; align-items: flex-end; padding: 7px;
-      font-size: 0.62rem; font-weight: 800; line-height: 1.05; object-fit: cover;
+    .add-btn {
+      border: 1px solid var(--slate-dark);
+      background: var(--slate-dark);
+      color: var(--cream);
+      padding: 10px 16px;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
     }
-    .pick-pill {
-      display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #000;
-      border-radius: 999px; padding: 3px 10px 3px 3px; font-size: 0.74rem; font-weight: 600; margin-bottom: 8px;
+    .add-btn:hover { opacity: 0.92; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
-    .pick-mini {
-      width: 20px; height: 20px; border-radius: 50%; background: #7c6152; color: #fff;
-      font-size: 0.56rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; object-fit: cover;
+    .info-card {
+      background: var(--cream-soft);
+      border: 1px solid var(--line);
+      padding: 24px;
     }
-    .pick-title { font-size: 0.96rem; font-weight: 700; margin-bottom: 2px; }
-    .pick-sub { font-size: 0.82rem; color: var(--sub); }
-
-    .disc-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
-    .show-all { background: none; border: none; color: var(--sub); font-size: 0.84rem; font-weight: 700; }
-    .show-all:hover { text-decoration: underline; }
-    .chips { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-    .chip { background: rgba(255,255,255,0.08); color: #fff; border: none; border-radius: 999px; padding: 7px 14px; font-size: 0.84rem; font-weight: 500; }
-    .chip.active { background: #fff; color: #000; }
-
-    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-bottom: 44px; }
-    .card { background: var(--elevated); border-radius: 8px; padding: 16px; cursor: pointer; transition: background 0.18s ease; }
-    .card:hover { background: var(--hover); }
-    .cover-wrap { position: relative; aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden; margin-bottom: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
-    .cover { width: 100%; height: 100%; display: flex; align-items: flex-end; padding: 12px; font-size: 0.84rem; font-weight: 800; object-fit: cover; }
-    .c-lp { background: linear-gradient(155deg, #d9c3b2 0%, #7c5c4c 55%, #231b17 100%); }
-    .c-ep { background: linear-gradient(155deg, #b8c2cc 0%, #4d5964 58%, #1d2328 100%); }
-    .c-ds { background: linear-gradient(155deg, #6b7d8c 0%, #2d3740 60%, #14191d 100%); }
-    .c-tc { background: linear-gradient(155deg, #8e9ba6 0%, #3d4852 60%, #191e22 100%); }
-    .card-play {
-      position: absolute; right: 8px; bottom: 8px; width: 46px; height: 46px; border-radius: 50%; border: none;
-      background: var(--green); color: #000; font-size: 1rem; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 8px 16px rgba(0,0,0,0.4); opacity: 0; transform: translateY(6px); transition: opacity 0.18s ease, transform 0.18s ease;
+    .info-card h2 {
+      margin: 6px 0 8px;
+      font-weight: 400;
+      font-size: 1.3rem;
     }
-    .card:hover .card-play { opacity: 1; transform: translateY(0); }
-    .card h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card p { font-size: 0.84rem; color: var(--sub); }
-
-    .about-card {
-      position: relative; max-width: 780px; min-height: 340px; border-radius: 8px; overflow: hidden; cursor: pointer;
-      background: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.78) 100%), radial-gradient(circle at 25% 25%, #8f7465 0%, #3a2f29 52%, #191614 100%);
-      display: flex; flex-direction: column; justify-content: flex-end; padding: 36px;
+    .info-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
     }
-    .about-rank {
-      position: absolute; top: 24px; right: 24px; width: 78px; height: 78px; border-radius: 50%; background: #0d72ea;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    .back-link {
+      display: inline-block;
+      margin-top: 28px;
+      border: 1px solid var(--slate-dark);
+      background: transparent;
+      color: var(--slate-dark);
+      padding: 9px 16px;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
     }
-    .about-rank strong { font-size: 1.25rem; line-height: 1; }
-    .about-rank small { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
-    .about-ml { font-size: 0.98rem; font-weight: 700; margin-bottom: 10px; }
-    .about-bio { font-size: 0.94rem; color: rgba(255,255,255,0.92); line-height: 1.5; max-width: 560px; }
-
-    .player {
-      grid-column: 1 / -1; background: var(--black);
-      display: grid; grid-template-columns: minmax(200px, 1fr) minmax(260px, 1.4fr) minmax(180px, 1fr);
-      align-items: center; padding: 0 12px; gap: 16px;
+    .back-link:hover {
+      background: var(--slate-dark);
+      color: var(--cream);
     }
-    .p-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
-    .p-art { width: 54px; height: 54px; border-radius: 4px; flex-shrink: 0; background: linear-gradient(155deg, #d9c3b2, #6f5243 60%, #231b17); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; object-fit: cover; }
-    .p-info { min-width: 0; }
-    .p-title { font-size: 0.88rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .p-artist { font-size: 0.74rem; color: var(--sub); }
-    .p-heart { background: none; border: none; color: var(--sub); font-size: 1rem; margin-left: 6px; }
-    .p-heart.saved { color: var(--green); }
-    .p-center { display: flex; flex-direction: column; align-items: center; gap: 7px; }
-    .p-btns { display: flex; align-items: center; gap: 18px; }
-    .p-icon { background: none; border: none; color: var(--sub); font-size: 0.96rem; }
-    .p-icon.on { color: var(--green); }
-    .p-play { width: 32px; height: 32px; border-radius: 50%; border: none; background: #fff; color: #000; font-size: 0.82rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
-    .seek-wrap { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 520px; font-size: 0.68rem; color: var(--sub); font-variant-numeric: tabular-nums; }
-    .bar { flex: 1; height: 4px; background: #4d4d4d; border-radius: 999px; cursor: pointer; }
-    .bar-fill { height: 100%; width: 34%; background: #fff; border-radius: 999px; }
-    .bar:hover .bar-fill { background: var(--green); }
-    .p-right { display: flex; align-items: center; justify-content: flex-end; gap: 10px; color: var(--sub); font-size: 0.86rem; }
-    .vol-range { width: 92px; accent-color: var(--green); cursor: pointer; }
-
-    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 60; }
-    .overlay.open { display: flex; }
-    .modal { background: #282828; border-radius: 8px; width: min(680px, 100%); max-height: 85vh; overflow-y: auto; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.65); }
-    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
-    .modal-head h3 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; }
-    .close-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: rgba(0,0,0,0.45); color: #fff; font-size: 1.15rem; flex-shrink: 0; }
-    .about-modal-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; }
-    .stat-num { font-size: 1.9rem; font-weight: 800; line-height: 1.1; }
-    .stat-lbl { font-size: 0.82rem; color: var(--sub); margin-bottom: 16px; }
-    .city-row { margin-bottom: 12px; }
-    .city-row strong { display: block; font-size: 0.9rem; }
-    .city-row span { font-size: 0.8rem; color: var(--sub); }
-    .rel-list { list-style: none; }
-    .rel-list li {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 10px 12px; border-radius: 6px; font-size: 0.92rem; cursor: pointer;
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 36, 40, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
     }
-    .rel-list li:hover { background: rgba(255,255,255,0.09); }
-    .rel-sub { font-size: 0.78rem; color: var(--sub); }
-    .rel-meta { text-align: right; color: var(--sub); font-variant-numeric: tabular-nums; font-size: 0.84rem; white-space: nowrap; }
-    .modal-play-all {
-      background: var(--green); color: #000; border: none; border-radius: 999px;
-      padding: 9px 20px; font-size: 0.84rem; font-weight: 700; margin-bottom: 14px;
+    .popup-backdrop.open { display: flex; }
+    .popup {
+      width: min(440px, 100%);
+      background: var(--cream-soft);
+      border: 1px solid var(--slate-dark);
+      padding: 28px;
     }
-
-    @media (max-width: 960px) {
-      .app { grid-template-columns: 1fr; }
-      .sidebar { display: none; }
-      .top-grid { grid-template-columns: 1fr; }
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .about-modal-grid { grid-template-columns: 1fr; }
-      .player { grid-template-columns: 1fr auto; }
-      .p-right { display: none; }
+    .popup-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
     }
-  </style></head><body>
-  <div class="app">
-    <aside class="sidebar">
-      <div class="side-box">
-        <ul class="side-nav">
-          <li><a href="#" class="active"><span class="side-icon">&#8962;</span> Home</a></li>
-          <li><a href="#"><span class="side-icon">&#128269;</span> Search</a></li>
-        </ul>
-      </div>
-      <div class="side-box library">
-        <div class="lib-head"><span>Your Library</span><span>+</span></div>
-        <div class="lib-list">
-          <div class="lib-item" id="libLiked">
-            <div class="lib-thumb liked">&#9829;</div>
-            <div class="lib-meta">
-              <div class="lib-title">Liked Songs</div>
-              <div class="lib-sub" id="likedCount">Playlist &bull; 0 songs</div>
-            </div>
-          </div>
-          <div class="lib-item active">
-            <div class="lib-thumb round" id="libAvatar">JS</div>
-            <div class="lib-meta">
-              <div class="lib-title">Jessman Sterling</div>
-              <div class="lib-sub">Artist</div>
-            </div>
-          </div>
-          <div class="lib-item" data-open-rel="0">
-            <div class="lib-thumb lp" id="libLp"></div>
-            <div class="lib-meta">
-              <div class="lib-title">Jessman Sterling</div>
-              <div class="lib-sub">Album &bull; Jessman Sterling</div>
-            </div>
-          </div>
-          <div class="lib-item" data-open-rel="1">
-            <div class="lib-thumb ep" id="libEp"></div>
-            <div class="lib-meta">
-              <div class="lib-title">Second Guessing</div>
-              <div class="lib-sub">EP &bull; Jessman Sterling</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </aside>
-
-    <main class="main-view">
-      <div class="topbar">
-        <div class="nav-arrows">
-          <button class="arrow-btn" type="button" aria-label="Go back">&#8249;</button>
-          <button class="arrow-btn" type="button" aria-label="Go forward">&#8250;</button>
-        </div>
-        <div class="top-user" title="Listener">J</div>
-      </div>
-
-      <section class="hero" id="heroBanner">
-        <div>
-          <div class="verified"><span class="check">&#10003;</span> Verified Artist</div>
-          <h1>Jessman Sterling</h1>
-          <div class="monthly"><span id="heroListeners">28,490,000</span> monthly listeners</div>
-        </div>
-      </section>
-
-      <div class="content">
-        <div class="actions">
-          <button class="play-big" id="heroPlay" type="button" aria-label="Play">&#9654;</button>
-          <button class="follow-btn" id="followBtn" type="button">Follow</button>
-          <button class="more-dots" type="button" aria-label="More options">&bull;&bull;&bull;</button>
-        </div>
-
-        <div class="top-grid">
-          <section>
-            <h2>Popular</h2>
-            <div id="trackRows"></div>
-            <button class="see-more" id="moreBtn" type="button">See more</button>
-          </section>
-
-          <aside>
-            <h2>Artist Pick</h2>
-            <div class="pick-card" id="artistPick">
-              <div class="pick-art" id="pickArt">SECOND<br>GUESSING</div>
-              <div>
-                <div class="pick-pill">
-                  <span class="pick-mini" id="pickMini">JS</span>
-                  <span>Posted By Jessman Sterling</span>
-                </div>
-                <div class="pick-title">Second Guessing</div>
-                <div class="pick-sub">EP &bull; 2023</div>
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <section>
-          <div class="disc-head">
-            <h2>Discography</h2>
-            <button class="show-all" id="showAllBtn" type="button">Show all</button>
-          </div>
-          <div class="chips">
-            <button class="chip active" data-filter="all" type="button">Popular releases</button>
-            <button class="chip" data-filter="album" type="button">Albums</button>
-            <button class="chip" data-filter="ep" type="button">Singles and EPs</button>
-          </div>
-          <div class="grid" id="discGrid"></div>
-        </section>
-
-        <section>
-          <h2>About</h2>
-          <div class="about-card" id="aboutCard">
-            <div class="about-rank"><strong>#142</strong><small>in the world</small></div>
-            <div class="about-ml"><span id="aboutListeners">28,490,000</span> monthly listeners</div>
-            <p class="about-bio">American singer-songwriter blending indie pop, country-pop, and intimate acoustic storytelling. Signal Records / Columbia Records.</p>
-          </div>
-        </section>
-      </div>
-    </main>
-
-    <footer class="player">
-      <div class="p-left">
-        <div class="p-art" id="pArt">JS</div>
-        <div class="p-info">
-          <div class="p-title" id="pTitle">Dinner &amp; a Movie</div>
-          <div class="p-artist">Jessman Sterling</div>
-        </div>
-        <button class="p-heart" id="pHeart" type="button" aria-label="Save to Liked Songs">&#9825;</button>
-      </div>
-
-      <div class="p-center">
-        <div class="p-btns">
-          <button class="p-icon" id="shuffleBtn" type="button" title="Shuffle">&#128256;</button>
-          <button class="p-icon" id="prevBtn" type="button" title="Previous">&#9198;</button>
-          <button class="p-play" id="barPlay" type="button" title="Play">&#9654;</button>
-          <button class="p-icon" id="nextBtn" type="button" title="Next">&#9197;</button>
-          <button class="p-icon" id="repeatBtn" type="button" title="Repeat">&#128257;</button>
-        </div>
-        <div class="seek-wrap">
-          <span id="curTime">1:07</span>
-          <div class="bar" id="seekBar"><div class="bar-fill" id="barFill"></div></div>
-          <span id="totTime">3:18</span>
-        </div>
-      </div>
-
-      <div class="p-right">
-        <span>&#128266;</span>
-        <input class="vol-range" id="volRange" type="range" min="0" max="100" value="72" aria-label="Volume" />
-      </div>
-    </footer>
-  </div>
-
-  <div class="overlay" id="aboutOverlay" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true">
-      <div class="modal-head">
-        <h3>Jessman Sterling</h3>
-        <button class="close-btn" data-close="aboutOverlay" type="button">&times;</button>
-      </div>
-      <div class="about-modal-grid">
-        <div>
-          <div class="stat-num" id="modFollowers">9,686,600</div>
-          <div class="stat-lbl">Followers</div>
-          <div class="stat-num" id="modMonthly">28,490,000</div>
-          <div class="stat-lbl">Monthly Listeners</div>
-          <div id="modCities"></div>
-        </div>
-        <div style="font-size:0.94rem;color:rgba(255,255,255,0.88);line-height:1.65;">
-          <p style="margin-bottom:14px;">Jessman Sterling is an American singer-songwriter blending indie pop, country-pop, and intimate acoustic storytelling.</p>
-          <p>Debut studio album <em>Jessman Sterling</em> (June 10, 2022) was followed by the six-track EP <em>Second Guessing</em> (October 20, 2023) on Signal Records / Columbia Records.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="overlay" id="relOverlay" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true">
-      <div class="modal-head">
-        <div>
-          <div id="relMeta" style="font-size:0.82rem;color:var(--sub);margin-bottom:4px;"></div>
-          <h3 id="relTitle"></h3>
-        </div>
-        <button class="close-btn" data-close="relOverlay" type="button">&times;</button>
-      </div>
-      <button class="modal-play-all" id="modalPlayBtn" type="button">&#9654; Play Release</button>
-      <ol class="rel-list" id="relTracks"></ol>
-    </div>
-  </div>
-
-  <script>
-    var SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsBPF20Y8MmV8hglpyoiaMn_G80mOXbNdhEzmEaBWkP79LJFUGO77WiD3n6ipVFOB9z3Yfq1HT6Bf0/pub?gid=1008&single=true&output=csv";
-    var GVIZ_FALLBACK_URL = "https://docs.google.com/spreadsheets/d/1_fsB6OYTkSGSK2TDF858kHQiW_bU8pzeNZNdgHAXl0E/gviz/tq?tqx=out:csv&gid=1008";
-
-    var MEDIA = {
-      avatar: "7f1a9b67.jpeg",
-      banner: "jessman-spotify-banner.jpeg",
-      lp1: "7f1a9b67.jpeg",
-      ep1: "2ec63884.jpeg",
-      driveSlow: "",
-      tooClose: "",
-      doneWithTheDay: "single-done-with-the-day.jpeg",
-      dinnerAndAMovie: "ingle-dinner-and-a-movie.jpeg"
-    };
-
-    var SONG_META = {
-      "Dinner & a Movie": { len: "3:18", plays: "58,420,000", credits: "Liam Holloway" },
-      "The Lucky Star": { len: "3:42", plays: "42,850,000", credits: "Liam Holloway" },
-      "I Like to Pretend": { len: "2:58", plays: "36,940,000", credits: "Ian Kirkpatrick" },
-      "Done with the Day": { len: "3:31", plays: "18,460,000", credits: "Liam Holloway" },
-      "Same Old Song": { len: "3:09", plays: "16,280,000", credits: "Kid Harpoon" },
-      "Head of the Love Club": { len: "3:25", plays: "34,120,000", credits: "Ian Kirkpatrick" },
-      "Take You Down": { len: "3:51", plays: "13,890,000", credits: "Liam Holloway" },
-      "Full Moon": { len: "4:04", plays: "12,950,000", credits: "Liam Holloway" },
-      "Paris, Country": { len: "3:15", plays: "22,640,000", credits: "Kid Harpoon" },
-      "My First Year as Batman": { len: "3:38", plays: "17,920,000", credits: "Liam Holloway" },
-      "Million Times Over": { len: "3:47", plays: "15,140,000", credits: "Liam Holloway" },
-      "Paige & Poynt": { len: "4:12", plays: "11,860,000", credits: "Liam Holloway" },
-      "Weekend Plans": { len: "3:06", plays: "22,950,000", credits: "Liam Holloway, Ian Kirkpatrick" },
-      "Too Close to Call": { len: "3:09", plays: "684,200", credits: "Liam Holloway" },
-      "Second Guessing": { len: "3:22", plays: "592,400", credits: "Liam Holloway" },
-      "Drive Slow": { len: "3:35", plays: "518,900", credits: "Kid Harpoon" },
-      "Overthinker": { len: "2:58", plays: "342,600", credits: "Ian Kirkpatrick" },
-      "hush": { len: "3:41", plays: "268,400", credits: "Liam Holloway" },
-      "Last Word": { len: "3:50", plays: "229,100", credits: "Liam Holloway" }
-    };
-
-    var TRACKS = [
-      { t: "Dinner & a Movie", s: "58,420,000", l: "3:18" },
-      { t: "The Lucky Star", s: "42,850,000", l: "3:42" },
-      { t: "I Like to Pretend", s: "36,940,000", l: "2:58" },
-      { t: "Head of the Love Club", s: "34,120,000", l: "3:25" },
-      { t: "Weekend Plans", s: "22,950,000", l: "3:06" },
-      { t: "Paris, Country", s: "22,640,000", l: "3:15" },
-      { t: "Done with the Day", s: "18,460,000", l: "3:31" },
-      { t: "My First Year as Batman", s: "17,920,000", l: "3:38" },
-      { t: "Same Old Song", s: "16,280,000", l: "3:09" },
-      { t: "Million Times Over", s: "15,140,000", l: "3:47" }
-    ];
-
-    var CITIES = [
-      { city: "Los Angeles, US", listeners: "4,890,000" },
-      { city: "New York, US", listeners: "4,110,000" },
-      { city: "London, UK", listeners: "3,180,000" },
-      { city: "Chicago, US", listeners: "2,710,000" },
-      { city: "Toronto, CA", listeners: "2,275,000" }
-    ];
-
-    var RELEASES = [
-      {
-        title: "Jessman Sterling",
-        meta: "2022 • Album • 13 songs, 45 min",
-        type: "album", cls: "c-lp", label: "JESSMAN STERLING", img: MEDIA.lp1,
-        tracks: [
-          "Dinner & a Movie", "The Lucky Star", "I Like to Pretend", "Done with the Day",
-          "Same Old Song", "Head of the Love Club", "Take You Down", "Full Moon",
-          "Paris, Country", "My First Year as Batman", "Million Times Over", "Paige & Poynt",
-          "Weekend Plans"
-        ]
-      },
-      {
-        title: "Second Guessing",
-        meta: "2023 • EP • 6 songs, 20 min",
-        type: "ep", cls: "c-ep", label: "SECOND GUESSING", img: MEDIA.ep1,
-        tracks: ["Too Close to Call", "Second Guessing", "Drive Slow", "Overthinker", "hush", "Last Word"]
-      },
-      {
-        title: "Dinner & a Movie",
-        meta: "2022 • Single",
-        type: "ep", cls: "c-ds", label: "DINNER & A MOVIE", img: MEDIA.dinnerAndAMovie,
-        tracks: ["Dinner & a Movie"]
-      },
-      {
-        title: "Done with the Day",
-        meta: "2022 • Single",
-        type: "ep", cls: "c-tc", label: "DONE WITH THE DAY", img: MEDIA.doneWithTheDay,
-        tracks: ["Done with the Day"]
-      }
-    ];
-
-    var expanded = false, idx = 0, playing = false, shuffle = false, repeat = false;
-    var pct = 34, timer = null, saved = {}, modalReleaseIndex = 0;
-
-    function applyMedia() {
-      if (MEDIA.banner) {
-        document.getElementById("heroBanner").style.setProperty("--hero-bg", 'url("' + MEDIA.banner + '")');
-      }
-      if (MEDIA.avatar) {
-        document.getElementById("libAvatar").outerHTML = '<img class="lib-thumb round" src="' + MEDIA.avatar + '" alt="Jessman Sterling" />';
-        document.getElementById("pickMini").outerHTML = '<img class="pick-mini" src="' + MEDIA.avatar + '" alt="" />';
-      }
-      if (MEDIA.lp1) {
-        document.getElementById("libLp").outerHTML = '<img class="lib-thumb lp" src="' + MEDIA.lp1 + '" alt="" />';
-        document.getElementById("pArt").outerHTML = '<img class="p-art" src="' + MEDIA.lp1 + '" alt="" />';
-      }
-      if (MEDIA.ep1) {
-        document.getElementById("libEp").outerHTML = '<img class="lib-thumb ep" src="' + MEDIA.ep1 + '" alt="" />';
-        document.getElementById("pickArt").outerHTML = '<img class="pick-art" src="' + MEDIA.ep1 + '" alt="" />';
-      }
+    .popup-head h2 {
+      margin: 0;
+      font-weight: 400;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
-
-    function fmtNum(v) {
-      var n = Number(String(v || "").replace(/[^0-9.-]/g, ""));
-      return (!v || isNaN(n)) ? String(v || "") : n.toLocaleString("en-US");
+    .close-btn {
+      border: 1px solid var(--slate-dark);
+      background: transparent;
+      color: var(--slate-dark);
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
     }
-
-    function toSeconds(mmss) {
-      var p = String(mmss || "3:00").split(":");
-      return (Number(p[0]) || 0) * 60 + (Number(p[1]) || 0);
+    .close-btn:hover {
+      background: var(--slate-dark);
+      color: var(--cream);
     }
-
-    function fmtTime(sec) {
-      sec = Math.max(0, Math.floor(sec));
-      var m = Math.floor(sec / 60), s = sec % 60;
-      return m + ":" + (s < 10 ? "0" : "") + s;
+    .popup-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-
-    function updateProgressUI() {
-      var tr = TRACKS[idx];
-      if (!tr) return;
-      document.getElementById("barFill").style.width = pct + "%";
-      document.getElementById("curTime").textContent = fmtTime((pct / 100) * toSeconds(tr.l));
-      document.getElementById("totTime").textContent = tr.l;
+    .popup-list button {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-align: left;
     }
-
-    function updatePlayerUI() {
-      var tr = TRACKS[idx];
-      if (!tr) return;
-      document.getElementById("pTitle").textContent = tr.t;
-      var ph = document.getElementById("pHeart");
-      var isSaved = !!saved[tr.t];
-      ph.classList.toggle("saved", isSaved);
-      ph.innerHTML = isSaved ? "&#9829;" : "&#9825;";
-      updateProgressUI();
+    .popup-list button:hover,
+    .popup-list button.active {
+      border-color: var(--slate-dark);
+      background: var(--cream);
     }
-
-    function updateLikedCount() {
-      var count = Object.keys(saved).filter(function (k) { return saved[k]; }).length;
-      document.getElementById("likedCount").textContent = "Playlist • " + count + (count === 1 ? " song" : " songs");
+    .popup-list span {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
-
-    function playTrackByName(name) {
-      var found = TRACKS.findIndex(function (t) { return t.t === name; });
-      if (found === -1) {
-        var meta = SONG_META[name] || { len: "3:20", plays: "—" };
-        TRACKS.unshift({ t: name, s: meta.plays, l: meta.len });
-        found = 0;
-      }
-      idx = found;
-      pct = 0;
-      updatePlayerUI();
-      drawTracks();
-      if (!playing) togglePlay();
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 36, 40, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
     }
-
-    function drawTracks() {
-      var box = document.getElementById("trackRows");
-      var list = expanded ? TRACKS : TRACKS.slice(0, 5);
-      var html = "";
-      for (var i = 0; i < list.length; i++) {
-        var tr = list[i];
-        var isSaved = !!saved[tr.t];
-        var art = MEDIA.lp1 ? '<img class="t-art" src="' + MEDIA.lp1 + '" alt="" />' : '<div class="t-art">JS</div>';
-        html += '<div class="track-row' + (i === idx ? ' active' : '') + '" data-i="' + i + '">' +
-          '<div class="t-idx">' + (i + 1) + '</div>' + art +
-          '<div class="t-name">' + tr.t + '</div>' +
-          '<div class="t-plays">' + tr.s + '</div>' +
-          '<button class="heart' + (isSaved ? ' saved' : '') + '" type="button" data-save="' + tr.t + '" aria-label="Save">' + (isSaved ? '&#9829;' : '&#9825;') + '</button>' +
-          '<div class="t-len">' + tr.l + '</div>' +
-        '</div>';
-      }
-      box.innerHTML = html;
-      document.getElementById("moreBtn").textContent = expanded ? "Show less" : "See more";
-
-      box.querySelectorAll(".track-row").forEach(function (row) {
-        row.addEventListener("click", function () {
-          idx = Number(row.getAttribute("data-i"));
-          pct = 0;
-          updatePlayerUI();
-          drawTracks();
-          if (!playing) togglePlay();
-        });
-      });
-      box.querySelectorAll("[data-save]").forEach(function (btn) {
-        btn.addEventListener("click", function (e) {
-          e.stopPropagation();
-          var name = btn.getAttribute("data-save");
-          saved[name] = !saved[name];
-          updateLikedCount();
-          updatePlayerUI();
-          drawTracks();
-        });
-      });
-    }
-
-    function drawDisc(filter) {
-      var grid = document.getElementById("discGrid");
-      var html = "";
-      for (var i = 0; i < RELEASES.length; i++) {
-        var r = RELEASES[i];
-        if (filter !== "all" && r.type !== filter) continue;
-        var art = r.img ? '<img class="cover" src="' + r.img + '" alt="' + r.title + '" />' : '<div class="cover ' + r.cls + '">' + r.label + '</div>';
-        html += '<article class="card" data-rel="' + i + '">' +
-          '<div class="cover-wrap">' + art + '<button class="card-play" type="button" aria-label="Play">&#9654;</button></div>' +
-          '<h3>' + r.title + '</h3><p>' + r.meta + '</p></article>';
-      }
-      grid.innerHTML = html;
-      grid.querySelectorAll("[data-rel]").forEach(function (el) {
-        el.addEventListener("click", function () { openRelease(Number(el.getAttribute("data-rel"))); });
-      });
-      grid.querySelectorAll(".card-play").forEach(function (btn) {
-        btn.addEventListener("click", function (e) {
-          e.stopPropagation();
-          var rel = RELEASES[Number(btn.closest("[data-rel]").getAttribute("data-rel"))];
-          if (rel && rel.tracks.length) playTrackByName(rel.tracks[0]);
-        });
-      });
-    }
-
-    function drawCities() {
-      document.getElementById("modCities").innerHTML = CITIES.map(function (c) {
-        return '<div class="city-row"><strong>' + c.city + '</strong><span>' + c.listeners + ' listeners</span></div>';
-      }).join("");
-    }
-
-    function openRelease(i) {
-      var r = RELEASES[i];
-      if (!r) return;
-      modalReleaseIndex = i;
-      document.getElementById("relTitle").textContent = r.title;
-      document.getElementById("relMeta").textContent = r.meta;
-      document.getElementById("relTracks").innerHTML = r.tracks.map(function (name, n) {
-        var m = SONG_META[name] || { len: "3:20", plays: "—" };
-        return '<li data-play-song="' + name.replace(/"/g, "&quot;") + '">' +
-          '<div><div>' + (n + 1) + '. ' + name + '</div><div class="rel-sub">' + (m.credits || "Jessman Sterling") + '</div></div>' +
-          '<div class="rel-meta">' + m.plays + ' &bull; ' + m.len + '</div></li>';
-      }).join("");
-      document.querySelectorAll("[data-play-song]").forEach(function (li) {
-        li.addEventListener("click", function () {
-          var sName = li.getAttribute("data-play-song");
-          closeModal("relOverlay");
-          playTrackByName(sName);
-        });
-      });
-      openModal("relOverlay");
-    }
-
-    function openModal(id) {
-      var el = document.getElementById(id);
-      el.classList.add("open");
-      el.setAttribute("aria-hidden", "false");
-    }
-    function closeModal(id) {
-      var el = document.getElementById(id);
-      el.classList.remove("open");
-      el.setAttribute("aria-hidden", "true");
-    }
-
-    function stepTrack(dir) {
-      if (shuffle && TRACKS.length > 1) {
-        var next = idx;
-        while (next === idx) next = Math.floor(Math.random() * TRACKS.length);
-        idx = next;
-      } else {
-        idx = (idx + dir + TRACKS.length) % TRACKS.length;
-      }
-      pct = 0;
-      updatePlayerUI();
-      drawTracks();
-    }
-
-    function togglePlay() {
-      playing = !playing;
-      var sym = playing ? "&#10074;&#10074;" : "&#9654;";
-      document.getElementById("heroPlay").innerHTML = sym;
-      document.getElementById("barPlay").innerHTML = sym;
-      if (playing) {
-        timer = setInterval(function () {
-          pct += 0.6;
-          if (pct >= 100) {
-            if (repeat) pct = 0;
-            else stepTrack(1);
-          }
-          updateProgressUI();
-        }, 300);
-      } else {
-        clearInterval(timer);
-      }
-    }
-
-    function parseCSV(text) {
-      var rows = [], row = [], cell = "", inQ = false;
-      for (var i = 0; i < text.length; i++) {
-        var ch = text[i], nx = text[i + 1];
-        if (ch === '"' && inQ && nx === '"') { cell += '"'; i++; }
-        else if (ch === '"') inQ = !inQ;
-        else if (ch === "," && !inQ) { row.push(cell.trim()); cell = ""; }
-        else if ((ch === "\n" || ch === "\r") && !inQ) {
-          if (ch === "\r" && nx === "\n") i++;
-          row.push(cell.trim());
-          if (row.some(Boolean)) rows.push(row);
-          row = []; cell = "";
-        } else cell += ch;
-      }
-      if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
-      return rows;
-    }
-
-    function syncSheet() {
-      var urls = [SHEET_CSV_URL, GVIZ_FALLBACK_URL].filter(Boolean);
-      function attempt(i) {
-        if (i >= urls.length) return;
-        fetch(urls[i], { cache: "no-store" })
-          .then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
-          .then(function (csv) {
-            var t = (csv || "").trim();
-            if (!t || t.indexOf("<!doctype") === 0 || t.indexOf("<html") === 0) throw new Error("HTML");
-            var rows = parseCSV(t), songs = [], cities = [], sec = "";
-            for (var r = 0; r < rows.length; r++) {
-              var row = rows[r], up = row.join(" ").toUpperCase();
-              if (up.indexOf("POPULAR SONGS") !== -1) { sec = "songs"; continue; }
-              if (up.indexOf("TOP 5 CITIES") !== -1) { sec = "cities"; continue; }
-              if (up.indexOf("TOP ALBUMS") !== -1) { sec = "albums"; continue; }
-              if (up.indexOf("VERIFIED ARTIST PROFILE") !== -1) { sec = "profile"; continue; }
-              if (sec === "profile" && row.length >= 5 && row[1] === "Jessman Sterling") {
-                if (row[3]) {
-                  var ml = fmtNum(row[3]);
-                  document.getElementById("heroListeners").textContent = ml;
-                  document.getElementById("aboutListeners").textContent = ml;
-                  document.getElementById("modMonthly").textContent = ml;
-                }
-                if (row[4]) document.getElementById("modFollowers").textContent = fmtNum(row[4]);
-              }
-              if (sec === "songs" && /^\d+$/.test(row[1] || "") && row[2]) {
-                var playsFmt = fmtNum(row[5] || "0");
-                var lenFmt = (SONG_META[row[2]] && SONG_META[row[2]].len) || "3:20";
-                songs.push({ t: row[2], s: playsFmt, l: lenFmt });
-                if (SONG_META[row[2]]) SONG_META[row[2]].plays = playsFmt;
-              }
-              if (sec === "cities" && /^\d+$/.test(row[1] || "") && row[2]) {
-                cities.push({ city: row[2], listeners: fmtNum(row[3] || "") });
-              }
-            }
-            if (songs.length) { TRACKS = songs.slice(0, 10); idx = 0; updatePlayerUI(); drawTracks(); }
-            if (cities.length) { CITIES = cities; drawCities(); }
-          })
-          .catch(function () { attempt(i + 1); });
-      }
-      attempt(0);
-    }
-
-    document.getElementById("moreBtn").addEventListener("click", function () { expanded = !expanded; drawTracks(); });
-    document.getElementById("heroPlay").addEventListener("click", togglePlay);
-    document.getElementById("barPlay").addEventListener("click", togglePlay);
-    document.getElementById("prevBtn").addEventListener("click", function () { stepTrack(-1); });
-    document.getElementById("nextBtn").addEventListener("click", function () { stepTrack(1); });
-    document.getElementById("shuffleBtn").addEventListener("click", function () { shuffle = !shuffle; this.classList.toggle("on", shuffle); });
-    document.getElementById("repeatBtn").addEventListener("click", function () { repeat = !repeat; this.classList.toggle("on", repeat); });
-    document.getElementById("followBtn").addEventListener("click", function () {
-      this.classList.toggle("on");
-      this.textContent = this.classList.contains("on") ? "Following" : "Follow";
-    });
-    document.getElementById("pHeart").addEventListener("click", function () {
-      var name = TRACKS[idx].t;
-      saved[name] = !saved[name];
-      updateLikedCount();
-      updatePlayerUI();
-      drawTracks();
-    });
-    document.getElementById("seekBar").addEventListener("click", function (e) {
-      var rect = this.getBoundingClientRect();
-      pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-      updateProgressUI();
-    });
-    document.getElementById("modalPlayBtn").addEventListener("click", function () {
-      var rel = RELEASES[modalReleaseIndex];
-      closeModal("relOverlay");
-      if (rel && rel.tracks.length) playTrackByName(rel.tracks[0]);
-    });
-    document.getElementById("aboutCard").addEventListener("click", function () { openModal("aboutOverlay"); });
-    document.getElementById("artistPick").addEventListener("click", function () { openRelease(1); });
-    document.getElementById("showAllBtn").addEventListener("click", function () { openRelease(0); });
-    document.querySelectorAll("[data-open-rel]").forEach(function (el) {
-      el.addEventListener("click", function () { openRelease(Number(el.getAttribute("data-open-rel"))); });
-    });
-    document.querySelectorAll("[data-close]").forEach(function (btn) {
-      btn.addEventListener("click", function () { closeModal(btn.getAttribute("data-close")); });
-    });
-    document.querySelectorAll(".overlay").forEach(function (ov) {
-      ov.addEventListener("click", function (e) { if (e.target === ov) closeModal(ov.id); });
-    });
-    document.querySelectorAll(".chip").forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        document.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("active"); });
-        chip.classList.add("active");
-        drawDisc(chip.getAttribute("data-filter"));
-      });
-    });
-
-    applyMedia();
-    drawCities();
-    drawTracks();
-    drawDisc("all");
-    updatePlayerUI();
-    syncSheet();
-  </script></body></html>
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--cream-soft);
+      border: 1px solid var(--slate-dark);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 240px minmax
