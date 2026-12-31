@@ -61,6 +61,7 @@
     .lib-thumb.lp { background: linear-gradient(155deg, #d9c3b2, #6f5243 60%, #231b17); }
     .lib-thumb.ep { background: linear-gradient(155deg, #b8c2cc, #4d5964 60%, #1d2328); }
     .lib-thumb.single { background: linear-gradient(155deg, #e3e3e3, #6f6f6f 60%, #1a1a1a); }
+    .lib-thumb.single[alt="avidazen"] { object-position: 65% 25%; }
     .lib-meta { min-width: 0; }
     .lib-title { font-size: 0.92rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .lib-sub { font-size: 0.8rem; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -131,6 +132,7 @@
       background: linear-gradient(155deg, #d9c3b2, #6f5243 60%, #231b17);
       display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800; object-fit: cover;
     }
+    .t-art[alt="avidazen"] { object-position: 65% 25%; }
     .t-name { font-size: 0.96rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .t-plays, .t-len { color: var(--sub); font-size: 0.86rem; text-align: right; font-variant-numeric: tabular-nums; }
     .heart { background: none; border: none; color: transparent; font-size: 1rem; line-height: 1; }
@@ -205,6 +207,7 @@
     }
     .p-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
     .p-art { width: 54px; height: 54px; border-radius: 4px; flex-shrink: 0; background: linear-gradient(155deg, #d9c3b2, #6f5243 60%, #231b17); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; object-fit: cover; }
+    .p-art[alt="avidazen"] { object-position: 65% 25%; }
     .p-info { min-width: 0; }
     .p-title { font-size: 0.88rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .p-artist { font-size: 0.74rem; color: var(--sub); }
@@ -593,7 +596,7 @@
         artEl.src = src;
         artEl.alt = (track && track.t) || "Album cover";
       } else {
-        artEl.outerHTML = '<img class="p-art" id="pArt" src="' + src + '" alt="Album cover" />';
+        artEl.outerHTML = '<img class="p-art" id="pArt" src="' + src + '" alt="' + ((track && track.t) || "Album cover") + '" />';
       }
     }
 
