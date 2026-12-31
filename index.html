@@ -311,7 +311,7 @@
         <div>
           <div class="verified"><span class="check">&#10003;</span> Verified Artist</div>
           <h1>Jessman Sterling</h1>
-          <div class="monthly"><span id="heroListeners">28,490,000</span> monthly listeners</div>
+          <div class="monthly"><span id="heroListeners">29,480,000</span> monthly listeners</div>
         </div>
       </section>
 
@@ -362,7 +362,7 @@
           <h2>About</h2>
           <div class="about-card" id="aboutCard">
             <div class="about-rank"><strong>#142</strong><small>in the world</small></div>
-            <div class="about-ml"><span id="aboutListeners">28,490,000</span> monthly listeners</div>
+            <div class="about-ml"><span id="aboutListeners">29,480,000</span> monthly listeners</div>
             <p class="about-bio">A man who swore off tour romances, then gave his Sterling reputation a stress test. Signal Records / Columbia Records.</p>
           </div>
         </section>
@@ -409,15 +409,15 @@
       </div>
       <div class="about-modal-grid">
         <div>
-          <div class="stat-num" id="modFollowers">9,686,600</div>
+          <div class="stat-num" id="modFollowers">9,842,000</div>
           <div class="stat-lbl">Followers</div>
-          <div class="stat-num" id="modMonthly">28,490,000</div>
+          <div class="stat-num" id="modMonthly">29,480,000</div>
           <div class="stat-lbl">Monthly Listeners</div>
           <div id="modCities"></div>
         </div>
         <div style="font-size:0.94rem;color:rgba(255,255,255,0.88);line-height:1.65;">
           <p style="margin-bottom:14px;">A man who swore off tour romances, then gave his Sterling reputation a stress test.</p>
-          <p>Following his self-titled debut album <em>Jessman Sterling</em> (June 10, 2022) and the six-track <em>Second Guessing</em> EP (October 20, 2023) recorded at Arlyn Studios, he releases music through Signal Records / Columbia Records[cite: 17, 18].</p>
+          <p>Debut studio album <em>Jessman Sterling</em> (June 10, 2022) and the six-track EP <em>Second Guessing</em> (October 20, 2023, Arlyn Studios) on Signal Records / Columbia Records, alongside the <em>Fiona</em> era in progress.</p>
         </div>
       </div>
     </div>
@@ -441,58 +441,93 @@
     var SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsBPF20Y8MmV8hglpyoiaMn_G80mOXbNdhEzmEaBWkP79LJFUGO77WiD3n6ipVFOB9z3Yfq1HT6Bf0/pub?gid=1008&single=true&output=csv";
     var GVIZ_FALLBACK_URL = "https://docs.google.com/spreadsheets/d/1_fsB6OYTkSGSK2TDF858kHQiW_bU8pzeNZNdgHAXl0E/gviz/tq?tqx=out:csv&gid=1008";
 
+    var LP_COVER = "7f1a9b67.jpeg";
+    var EP_COVER = "2ec63884.jpeg";
+
+    var EP_TRACK_TITLES = {
+      "Too Close to Call": true,
+      "Second Guessing": true,
+      "Drive Slow": true,
+      "Overthinker": true,
+      "hush": true,
+      "Last Word": true
+    };
+
     var MEDIA = {
       avatar: "7f1a9b67.jpeg",
       banner: "jessman-spotify-banner.jpeg",
-      lp1: "7f1a9b67.jpeg",
-      ep1: "2ec63884.jpeg",
-      driveSlow: "",
-      tooClose: "",
+      lp1: LP_COVER,
+      ep1: EP_COVER,
+      driveSlow: EP_COVER,
+      tooClose: EP_COVER,
       doneWithTheDay: "single-done-with-the-day.jpeg",
       dinnerAndAMovie: "single-dinner-and-a-movie.jpeg"
     };
 
     var SONG_META = {
-      "Dinner & a Movie": { len: "3:18", plays: "58,420,000", credits: "Liam Holloway" },
-      "The Lucky Star": { len: "3:42", plays: "42,850,000", credits: "Liam Holloway" },
-      "I Like to Pretend": { len: "2:58", plays: "36,940,000", credits: "Ian Kirkpatrick" },
-      "Done with the Day": { len: "3:31", plays: "18,460,000", credits: "Liam Holloway" },
-      "Same Old Song": { len: "3:09", plays: "16,280,000", credits: "Kid Harpoon" },
-      "Head of the Love Club": { len: "3:25", plays: "34,120,000", credits: "Ian Kirkpatrick" },
-      "Take You Down": { len: "3:51", plays: "13,890,000", credits: "Liam Holloway" },
-      "Full Moon": { len: "4:04", plays: "12,950,000", credits: "Liam Holloway" },
-      "Paris, Country": { len: "3:15", plays: "22,640,000", credits: "Kid Harpoon" },
-      "My First Year as Batman": { len: "3:38", plays: "17,920,000", credits: "Liam Holloway" },
-      "Million Times Over": { len: "3:47", plays: "15,140,000", credits: "Liam Holloway" },
-      "Paige & Poynt": { len: "4:12", plays: "11,860,000", credits: "Liam Holloway" },
-      "Weekend Plans": { len: "3:06", plays: "22,950,000", credits: "Liam Holloway, Ian Kirkpatrick" },
-      "Too Close to Call": { len: "3:09", plays: "684,200", credits: "Liam Holloway" },
-      "Second Guessing": { len: "3:22", plays: "592,400", credits: "Liam Holloway" },
-      "Drive Slow": { len: "3:35", plays: "518,900", credits: "Kid Harpoon" },
-      "Overthinker": { len: "2:58", plays: "342,600", credits: "Ian Kirkpatrick" },
-      "hush": { len: "3:41", plays: "268,400", credits: "Liam Holloway" },
-      "Last Word": { len: "3:50", plays: "229,100", credits: "Liam Holloway" }
+      "Dinner & a Movie": { len: "3:18", plays: "59,840,000", credits: "Liam Holloway, Amy Allen", era: "LP", cover: LP_COVER },
+      "The Lucky Star": { len: "3:42", plays: "43,620,000", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
+      "I Like to Pretend": { len: "2:58", plays: "37,510,000", credits: "Ian Kirkpatrick", era: "LP", cover: LP_COVER },
+      "Head of the Love Club": { len: "3:25", plays: "34,680,000", credits: "Amy Allen, Ian Kirkpatrick", era: "LP", cover: LP_COVER },
+      "Weekend Plans": { len: "3:06", plays: "23,310,000", credits: "Liam Holloway, Ian Kirkpatrick", era: "LP", cover: LP_COVER },
+      "Paris, Country": { len: "3:15", plays: "23,040,000", credits: "Thomas Hull, Kid Harpoon", era: "LP", cover: LP_COVER },
+      "Done with the Day": { len: "3:31", plays: "18,790,000", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
+      "My First Year as Batman": { len: "3:38", plays: "18,210,000", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
+      "Same Old Song": { len: "3:09", plays: "16,540,000", credits: "Thomas Hull, Kid Harpoon", era: "LP", cover: LP_COVER },
+      "Drive Slow": { len: "3:35", plays: "15,420,000", credits: "Thomas Hull, Kid Harpoon", era: "EP", cover: EP_COVER },
+      "Million Times Over": { len: "3:47", plays: "15,140,000", credits: "Liam Holloway, Amy Allen", era: "LP", cover: LP_COVER },
+      "Take You Down": { len: "3:51", plays: "13,890,000", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
+      "Full Moon": { len: "4:04", plays: "12,950,000", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
+      "Paige & Poynt": { len: "4:12", plays: "11,860,000", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
+      "Too Close to Call": { len: "3:09", plays: "684,200", credits: "Liam Holloway, Amy Allen", era: "EP", cover: EP_COVER },
+      "Second Guessing": { len: "3:22", plays: "592,400", credits: "Liam Holloway", era: "EP", cover: EP_COVER },
+      "Overthinker": { len: "2:58", plays: "342,600", credits: "Ian Kirkpatrick", era: "EP", cover: EP_COVER },
+      "hush": { len: "3:41", plays: "268,400", credits: "Liam Holloway", era: "EP", cover: EP_COVER },
+      "Last Word": { len: "3:50", plays: "229,100", credits: "Liam Holloway", era: "EP", cover: EP_COVER },
+      "treason (intro)": { len: "1:58", plays: "—", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
+      "Bad Thing": { len: "3:22", plays: "—", credits: "Liam Holloway, John Ryan", era: "LP", cover: LP_COVER },
+      "Sailor Moon": { len: "3:18", plays: "—", credits: "Thomas Hull, Kid Harpoon, Liam Holloway", era: "LP", cover: LP_COVER },
+      "avidazen": { len: "3:36", plays: "—", credits: "Liam Holloway, Julian Bunetta, Amy Allen", era: "LP", cover: LP_COVER },
+      "Dog Years": { len: "4:18", plays: "—", credits: "Liam Holloway, Amy Allen", era: "LP", cover: LP_COVER },
+      "Kiss Me, Connell": { len: "3:26", plays: "—", credits: "Liam Holloway, Julian Bunetta", era: "LP", cover: LP_COVER },
+      "Good Morning, Mike": { len: "3:31", plays: "—", credits: "Liam Holloway, John Ryan", era: "LP", cover: LP_COVER },
+      "Chain Reaction": { len: "3:14", plays: "—", credits: "Ian Kirkpatrick, Amy Allen", era: "LP", cover: LP_COVER },
+      "Roll Away My Stone": { len: "4:09", plays: "—", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
+      "Sunset Tower / You": { len: "4:24", plays: "—", credits: "Liam Holloway, Blake Slatkin", era: "LP", cover: LP_COVER },
+      "Fiona": { len: "3:56", plays: "—", credits: "Liam Holloway, Thomas Hull, Kid Harpoon", era: "LP", cover: LP_COVER },
+      "Cleats / Yes Ma'am": { len: "4:02", plays: "—", credits: "Liam Holloway", era: "LP", cover: LP_COVER }
     };
 
+    function buildTrack(title, plays, len) {
+      var isEp = !!EP_TRACK_TITLES[title];
+      return {
+        t: title,
+        s: plays,
+        l: len,
+        era: isEp ? "EP" : "LP",
+        cover: isEp ? EP_COVER : LP_COVER
+      };
+    }
+
     var TRACKS = [
-      { t: "Dinner & a Movie", s: "58,420,000", l: "3:18" },
-      { t: "The Lucky Star", s: "42,850,000", l: "3:42" },
-      { t: "I Like to Pretend", s: "36,940,000", l: "2:58" },
-      { t: "Head of the Love Club", s: "34,120,000", l: "3:25" },
-      { t: "Weekend Plans", s: "22,950,000", l: "3:06" },
-      { t: "Paris, Country", s: "22,640,000", l: "3:15" },
-      { t: "Done with the Day", s: "18,460,000", l: "3:31" },
-      { t: "My First Year as Batman", s: "17,920,000", l: "3:38" },
-      { t: "Same Old Song", s: "16,280,000", l: "3:09" },
-      { t: "Million Times Over", s: "15,140,000", l: "3:47" }
+      buildTrack("Dinner & a Movie", "59,840,000", "3:18"),
+      buildTrack("The Lucky Star", "43,620,000", "3:42"),
+      buildTrack("I Like to Pretend", "37,510,000", "2:58"),
+      buildTrack("Head of the Love Club", "34,680,000", "3:25"),
+      buildTrack("Weekend Plans", "23,310,000", "3:06"),
+      buildTrack("Paris, Country", "23,040,000", "3:15"),
+      buildTrack("Done with the Day", "18,790,000", "3:31"),
+      buildTrack("My First Year as Batman", "18,210,000", "3:38"),
+      buildTrack("Same Old Song", "16,540,000", "3:09"),
+      buildTrack("Drive Slow", "15,420,000", "3:35")
     ];
 
     var CITIES = [
-      { city: "Los Angeles, US", listeners: "4,890,000" },
-      { city: "New York, US", listeners: "4,110,000" },
-      { city: "London, UK", listeners: "3,180,000" },
-      { city: "Chicago, US", listeners: "2,710,000" },
-      { city: "Toronto, CA", listeners: "2,275,000" }
+      { city: "Los Angeles, US", listeners: "5,020,000" },
+      { city: "New York, US", listeners: "4,215,000" },
+      { city: "London, UK", listeners: "3,260,000" },
+      { city: "Chicago, US", listeners: "2,780,000" },
+      { city: "Toronto, CA", listeners: "2,340,000" }
     ];
 
     var RELEASES = [
@@ -524,11 +559,40 @@
         meta: "2022 • Single",
         type: "ep", cls: "c-tc", label: "DONE WITH THE DAY", img: MEDIA.doneWithTheDay,
         tracks: ["Done with the Day"]
+      },
+      {
+        title: "Fiona (Disc 1 Draft)",
+        meta: "Era Planning • 12 tracks",
+        type: "album", cls: "c-lp", label: "FIONA", img: MEDIA.lp1,
+        tracks: [
+          "treason (intro)", "Bad Thing", "Sailor Moon", "avidazen", "Dog Years",
+          "Kiss Me, Connell", "Good Morning, Mike", "Chain Reaction",
+          "Roll Away My Stone", "Sunset Tower / You", "Fiona", "Cleats / Yes Ma'am"
+        ]
       }
     ];
 
     var expanded = false, idx = 0, playing = false, shuffle = false, repeat = false;
     var pct = 34, timer = null, saved = {}, modalReleaseIndex = 0;
+
+    function getTrackCover(track) {
+      if (!track) return LP_COVER;
+      if (track.cover) return track.cover;
+      if (track.era === "EP" || EP_TRACK_TITLES[track.t]) return EP_COVER;
+      return LP_COVER;
+    }
+
+    function syncPlayerArt(track) {
+      var src = getTrackCover(track);
+      var artEl = document.getElementById("pArt");
+      if (!artEl) return;
+      if (artEl.tagName === "IMG") {
+        artEl.src = src;
+        artEl.alt = (track && track.t) || "Album cover";
+      } else {
+        artEl.outerHTML = '<img class="p-art" id="pArt" src="' + src + '" alt="Album cover" />';
+      }
+    }
 
     function applyMedia() {
       if (MEDIA.banner) {
@@ -540,12 +604,12 @@
       }
       if (MEDIA.lp1) {
         document.getElementById("libLp").outerHTML = '<img class="lib-thumb lp" src="' + MEDIA.lp1 + '" alt="" />';
-        document.getElementById("pArt").outerHTML = '<img class="p-art" src="' + MEDIA.lp1 + '" alt="" />';
       }
       if (MEDIA.ep1) {
         document.getElementById("libEp").outerHTML = '<img class="lib-thumb ep" src="' + MEDIA.ep1 + '" alt="" />';
         document.getElementById("pickArt").outerHTML = '<img class="pick-art" src="' + MEDIA.ep1 + '" alt="" />';
       }
+      syncPlayerArt(TRACKS[idx]);
     }
 
     function fmtNum(v) {
@@ -576,6 +640,7 @@
       var tr = TRACKS[idx];
       if (!tr) return;
       document.getElementById("pTitle").textContent = tr.t;
+      syncPlayerArt(tr);
       var ph = document.getElementById("pHeart");
       var isSaved = !!saved[tr.t];
       ph.classList.toggle("saved", isSaved);
@@ -592,7 +657,7 @@
       var found = TRACKS.findIndex(function (t) { return t.t === name; });
       if (found === -1) {
         var meta = SONG_META[name] || { len: "3:20", plays: "—" };
-        TRACKS.unshift({ t: name, s: meta.plays, l: meta.len });
+        TRACKS.unshift(buildTrack(name, meta.plays, meta.len));
         found = 0;
       }
       idx = found;
@@ -609,7 +674,8 @@
       for (var i = 0; i < list.length; i++) {
         var tr = list[i];
         var isSaved = !!saved[tr.t];
-        var art = MEDIA.lp1 ? '<img class="t-art" src="' + MEDIA.lp1 + '" alt="" />' : '<div class="t-art">JS</div>';
+        var artSrc = getTrackCover(tr);
+        var art = '<img class="t-art" src="' + artSrc + '" alt="' + tr.t + '" />';
         html += '<div class="track-row' + (i === idx ? ' active' : '') + '" data-i="' + i + '">' +
           '<div class="t-idx">' + (i + 1) + '</div>' + art +
           '<div class="t-name">' + tr.t + '</div>' +
@@ -783,7 +849,7 @@
               if (sec === "songs" && /^\d+$/.test(row[1] || "") && row[2]) {
                 var playsFmt = fmtNum(row[5] || "0");
                 var lenFmt = (SONG_META[row[2]] && SONG_META[row[2]].len) || "3:20";
-                songs.push({ t: row[2], s: playsFmt, l: lenFmt });
+                songs.push(buildTrack(row[2], playsFmt, lenFmt));
                 if (SONG_META[row[2]]) SONG_META[row[2]].plays = playsFmt;
               }
               if (sec === "cities" && /^\d+$/.test(row[1] || "") && row[2]) {
