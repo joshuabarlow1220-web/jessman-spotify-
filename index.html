@@ -60,6 +60,7 @@
     .lib-thumb.liked { background: linear-gradient(135deg, #450af5, #c4efd9); font-size: 1.05rem; }
     .lib-thumb.lp { background: linear-gradient(155deg, #d9c3b2, #6f5243 60%, #231b17); }
     .lib-thumb.ep { background: linear-gradient(155deg, #b8c2cc, #4d5964 60%, #1d2328); }
+    .lib-thumb.single { background: linear-gradient(155deg, #e3e3e3, #6f6f6f 60%, #1a1a1a); }
     .lib-meta { min-width: 0; }
     .lib-title { font-size: 0.92rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .lib-sub { font-size: 0.8rem; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -142,7 +143,7 @@
     .pick-card:hover { background: rgba(255,255,255,0.06); }
     .pick-art {
       width: 78px; height: 78px; border-radius: 4px;
-      background: linear-gradient(155deg, #b8c2cc, #4d5964 60%, #1d2328);
+      background: linear-gradient(155deg, #e3e3e3, #6f6f6f 60%, #1a1a1a);
       flex-shrink: 0; display: flex; align-items: flex-end; padding: 7px;
       font-size: 0.62rem; font-weight: 800; line-height: 1.05; object-fit: cover;
     }
@@ -173,6 +174,7 @@
     .c-ep { background: linear-gradient(155deg, #b8c2cc 0%, #4d5964 58%, #1d2328 100%); }
     .c-ds { background: linear-gradient(155deg, #6b7d8c 0%, #2d3740 60%, #14191d 100%); }
     .c-tc { background: linear-gradient(155deg, #8e9ba6 0%, #3d4852 60%, #191e22 100%); }
+    .c-av { background: linear-gradient(155deg, #d8d8d8 0%, #646464 58%, #191919 100%); }
     .card-play {
       position: absolute; right: 8px; bottom: 8px; width: 46px; height: 46px; border-radius: 50%; border: none;
       background: var(--green); color: #000; font-size: 1rem; display: flex; align-items: center; justify-content: center;
@@ -215,7 +217,7 @@
     .p-play { width: 32px; height: 32px; border-radius: 50%; border: none; background: #fff; color: #000; font-size: 0.82rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
     .seek-wrap { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 520px; font-size: 0.68rem; color: var(--sub); font-variant-numeric: tabular-nums; }
     .bar { flex: 1; height: 4px; background: #4d4d4d; border-radius: 999px; cursor: pointer; }
-    .bar-fill { height: 100%; width: 34%; background: #fff; border-radius: 999px; }
+    .bar-fill { height: 100%; width: 0%; background: #fff; border-radius: 999px; }
     .bar:hover .bar-fill { background: var(--green); }
     .p-right { display: flex; align-items: center; justify-content: flex-end; gap: 10px; color: var(--sub); font-size: 0.86rem; }
     .vol-range { width: 92px; accent-color: var(--green); cursor: pointer; }
@@ -281,13 +283,20 @@
             </div>
           </div>
           <div class="lib-item" data-open-rel="0">
+            <div class="lib-thumb single" id="libSingle"></div>
+            <div class="lib-meta">
+              <div class="lib-title">avidazen</div>
+              <div class="lib-sub">Single &bull; Jessman Sterling</div>
+            </div>
+          </div>
+          <div class="lib-item" data-open-rel="1">
             <div class="lib-thumb lp" id="libLp"></div>
             <div class="lib-meta">
               <div class="lib-title">Jessman Sterling</div>
               <div class="lib-sub">Album &bull; Jessman Sterling</div>
             </div>
           </div>
-          <div class="lib-item" data-open-rel="1">
+          <div class="lib-item" data-open-rel="2">
             <div class="lib-thumb ep" id="libEp"></div>
             <div class="lib-meta">
               <div class="lib-title">Second Guessing</div>
@@ -332,14 +341,14 @@
           <aside>
             <h2>Artist Pick</h2>
             <div class="pick-card" id="artistPick">
-              <div class="pick-art" id="pickArt">SECOND<br>GUESSING</div>
+              <div class="pick-art" id="pickArt">avidazen</div>
               <div>
                 <div class="pick-pill">
                   <span class="pick-mini" id="pickMini">JS</span>
                   <span>Posted By Jessman Sterling</span>
                 </div>
-                <div class="pick-title">Second Guessing</div>
-                <div class="pick-sub">EP &bull; 2023</div>
+                <div class="pick-title">avidazen</div>
+                <div class="pick-sub">Single &bull; Apr 26, 2024</div>
               </div>
             </div>
           </aside>
@@ -373,7 +382,7 @@
       <div class="p-left">
         <div class="p-art" id="pArt">JS</div>
         <div class="p-info">
-          <div class="p-title" id="pTitle">Dinner &amp; a Movie</div>
+          <div class="p-title" id="pTitle">avidazen</div>
           <div class="p-artist">Jessman Sterling</div>
         </div>
         <button class="p-heart" id="pHeart" type="button" aria-label="Save to Liked Songs">&#9825;</button>
@@ -388,9 +397,9 @@
           <button class="p-icon" id="repeatBtn" type="button" title="Repeat">&#128257;</button>
         </div>
         <div class="seek-wrap">
-          <span id="curTime">1:07</span>
+          <span id="curTime">0:00</span>
           <div class="bar" id="seekBar"><div class="bar-fill" id="barFill"></div></div>
-          <span id="totTime">3:18</span>
+          <span id="totTime">3:36</span>
         </div>
       </div>
 
@@ -417,7 +426,7 @@
         </div>
         <div style="font-size:0.94rem;color:rgba(255,255,255,0.88);line-height:1.65;">
           <p style="margin-bottom:14px;">A man who swore off tour romances, then gave his Sterling reputation a stress test.</p>
-          <p>Debut studio album <em>Jessman Sterling</em> (June 10, 2022) and the six-track EP <em>Second Guessing</em> (October 20, 2023, Arlyn Studios) on Signal Records / Columbia Records, alongside the <em>Fiona</em> era in progress.</p>
+          <p>Following his debut album <em>Jessman Sterling</em> (June 10, 2022) and the six-track EP <em>Second Guessing</em> (October 20, 2023), he releases music through Signal Records / Columbia Records—anchored by the lead single <em>avidazen</em> (April 26, 2024).</p>
         </div>
       </div>
     </div>
@@ -443,6 +452,7 @@
 
     var LP_COVER = "7f1a9b67.jpeg";
     var EP_COVER = "2ec63884.jpeg";
+    var SINGLE_AVIDAZEN_COVER = "avidazen-cover.jpeg";
 
     var EP_TRACK_TITLES = {
       "Too Close to Call": true,
@@ -453,18 +463,22 @@
       "Last Word": true
     };
 
+    var SINGLE_COVERS = {
+      "avidazen": SINGLE_AVIDAZEN_COVER
+    };
+
     var MEDIA = {
       avatar: "7f1a9b67.jpeg",
       banner: "jessman-spotify-banner.jpeg",
       lp1: LP_COVER,
       ep1: EP_COVER,
-      driveSlow: EP_COVER,
-      tooClose: EP_COVER,
+      avidazen: SINGLE_AVIDAZEN_COVER,
       doneWithTheDay: "single-done-with-the-day.jpeg",
       dinnerAndAMovie: "single-dinner-and-a-movie.jpeg"
     };
 
     var SONG_META = {
+      "avidazen": { len: "3:36", plays: "—", credits: "Liam Holloway, Julian Bunetta, Amy Allen", era: "SINGLE", cover: SINGLE_AVIDAZEN_COVER },
       "Dinner & a Movie": { len: "3:18", plays: "59,840,000", credits: "Liam Holloway, Amy Allen", era: "LP", cover: LP_COVER },
       "The Lucky Star": { len: "3:42", plays: "43,620,000", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
       "I Like to Pretend": { len: "2:58", plays: "37,510,000", credits: "Ian Kirkpatrick", era: "LP", cover: LP_COVER },
@@ -483,22 +497,13 @@
       "Second Guessing": { len: "3:22", plays: "592,400", credits: "Liam Holloway", era: "EP", cover: EP_COVER },
       "Overthinker": { len: "2:58", plays: "342,600", credits: "Ian Kirkpatrick", era: "EP", cover: EP_COVER },
       "hush": { len: "3:41", plays: "268,400", credits: "Liam Holloway", era: "EP", cover: EP_COVER },
-      "Last Word": { len: "3:50", plays: "229,100", credits: "Liam Holloway", era: "EP", cover: EP_COVER },
-      "treason (intro)": { len: "1:58", plays: "—", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
-      "Bad Thing": { len: "3:22", plays: "—", credits: "Liam Holloway, John Ryan", era: "LP", cover: LP_COVER },
-      "Sailor Moon": { len: "3:18", plays: "—", credits: "Thomas Hull, Kid Harpoon, Liam Holloway", era: "LP", cover: LP_COVER },
-      "avidazen": { len: "3:36", plays: "—", credits: "Liam Holloway, Julian Bunetta, Amy Allen", era: "LP", cover: LP_COVER },
-      "Dog Years": { len: "4:18", plays: "—", credits: "Liam Holloway, Amy Allen", era: "LP", cover: LP_COVER },
-      "Kiss Me, Connell": { len: "3:26", plays: "—", credits: "Liam Holloway, Julian Bunetta", era: "LP", cover: LP_COVER },
-      "Good Morning, Mike": { len: "3:31", plays: "—", credits: "Liam Holloway, John Ryan", era: "LP", cover: LP_COVER },
-      "Chain Reaction": { len: "3:14", plays: "—", credits: "Ian Kirkpatrick, Amy Allen", era: "LP", cover: LP_COVER },
-      "Roll Away My Stone": { len: "4:09", plays: "—", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
-      "Sunset Tower / You": { len: "4:24", plays: "—", credits: "Liam Holloway, Blake Slatkin", era: "LP", cover: LP_COVER },
-      "Fiona": { len: "3:56", plays: "—", credits: "Liam Holloway, Thomas Hull, Kid Harpoon", era: "LP", cover: LP_COVER },
-      "Cleats / Yes Ma'am": { len: "4:02", plays: "—", credits: "Liam Holloway", era: "LP", cover: LP_COVER }
+      "Last Word": { len: "3:50", plays: "229,100", credits: "Liam Holloway", era: "EP", cover: EP_COVER }
     };
 
     function buildTrack(title, plays, len) {
+      if (SINGLE_COVERS[title]) {
+        return { t: title, s: plays, l: len, era: "SINGLE", cover: SINGLE_COVERS[title] };
+      }
       var isEp = !!EP_TRACK_TITLES[title];
       return {
         t: title,
@@ -510,6 +515,7 @@
     }
 
     var TRACKS = [
+      buildTrack("avidazen", "—", "3:36"),
       buildTrack("Dinner & a Movie", "59,840,000", "3:18"),
       buildTrack("The Lucky Star", "43,620,000", "3:42"),
       buildTrack("I Like to Pretend", "37,510,000", "2:58"),
@@ -531,6 +537,12 @@
     ];
 
     var RELEASES = [
+      {
+        title: "avidazen",
+        meta: "Apr 26, 2024 • Single",
+        type: "ep", cls: "c-av", label: "AVIDAZEN", img: MEDIA.avidazen,
+        tracks: ["avidazen"]
+      },
       {
         title: "Jessman Sterling",
         meta: "2022 • Album • 13 songs, 45 min",
@@ -559,25 +571,16 @@
         meta: "2022 • Single",
         type: "ep", cls: "c-tc", label: "DONE WITH THE DAY", img: MEDIA.doneWithTheDay,
         tracks: ["Done with the Day"]
-      },
-      {
-        title: "Fiona (Disc 1 Draft)",
-        meta: "Era Planning • 12 tracks",
-        type: "album", cls: "c-lp", label: "FIONA", img: MEDIA.lp1,
-        tracks: [
-          "treason (intro)", "Bad Thing", "Sailor Moon", "avidazen", "Dog Years",
-          "Kiss Me, Connell", "Good Morning, Mike", "Chain Reaction",
-          "Roll Away My Stone", "Sunset Tower / You", "Fiona", "Cleats / Yes Ma'am"
-        ]
       }
     ];
 
     var expanded = false, idx = 0, playing = false, shuffle = false, repeat = false;
-    var pct = 34, timer = null, saved = {}, modalReleaseIndex = 0;
+    var pct = 0, timer = null, saved = {}, modalReleaseIndex = 0;
 
     function getTrackCover(track) {
       if (!track) return LP_COVER;
       if (track.cover) return track.cover;
+      if (SINGLE_COVERS[track.t]) return SINGLE_COVERS[track.t];
       if (track.era === "EP" || EP_TRACK_TITLES[track.t]) return EP_COVER;
       return LP_COVER;
     }
@@ -602,12 +605,15 @@
         document.getElementById("libAvatar").outerHTML = '<img class="lib-thumb round" src="' + MEDIA.avatar + '" alt="Jessman Sterling" />';
         document.getElementById("pickMini").outerHTML = '<img class="pick-mini" src="' + MEDIA.avatar + '" alt="" />';
       }
+      if (MEDIA.avidazen) {
+        document.getElementById("libSingle").outerHTML = '<img class="lib-thumb single" src="' + MEDIA.avidazen + '" alt="avidazen" />';
+        document.getElementById("pickArt").outerHTML = '<img class="pick-art" src="' + MEDIA.avidazen + '" alt="avidazen" />';
+      }
       if (MEDIA.lp1) {
         document.getElementById("libLp").outerHTML = '<img class="lib-thumb lp" src="' + MEDIA.lp1 + '" alt="" />';
       }
       if (MEDIA.ep1) {
         document.getElementById("libEp").outerHTML = '<img class="lib-thumb ep" src="' + MEDIA.ep1 + '" alt="" />';
-        document.getElementById("pickArt").outerHTML = '<img class="pick-art" src="' + MEDIA.ep1 + '" alt="" />';
       }
       syncPlayerArt(TRACKS[idx]);
     }
@@ -856,7 +862,14 @@
                 cities.push({ city: row[2], listeners: fmtNum(row[3] || "") });
               }
             }
-            if (songs.length) { TRACKS = songs.slice(0, 10); idx = 0; updatePlayerUI(); drawTracks(); }
+            if (songs.length) {
+              var hasAvidazen = songs.some(function (s) { return s.t === "avidazen"; });
+              if (!hasAvidazen) songs.unshift(buildTrack("avidazen", "—", "3:36"));
+              TRACKS = songs.slice(0, 10);
+              idx = 0;
+              updatePlayerUI();
+              drawTracks();
+            }
             if (cities.length) { CITIES = cities; drawCities(); }
           })
           .catch(function () { attempt(i + 1); });
@@ -893,7 +906,7 @@
       if (rel && rel.tracks.length) playTrackByName(rel.tracks[0]);
     });
     document.getElementById("aboutCard").addEventListener("click", function () { openModal("aboutOverlay"); });
-    document.getElementById("artistPick").addEventListener("click", function () { openRelease(1); });
+    document.getElementById("artistPick").addEventListener("click", function () { openRelease(0); });
     document.getElementById("showAllBtn").addEventListener("click", function () { openRelease(0); });
     document.querySelectorAll("[data-open-rel]").forEach(function (el) {
       el.addEventListener("click", function () { openRelease(Number(el.getAttribute("data-open-rel"))); });
