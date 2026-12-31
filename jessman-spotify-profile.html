@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jessman Sterling — Spotify</title>
+  <style>
+    :root {
+      --bg: #121212;
+      --panel: #181818;
+      --hover: #282828;
+      --green: #1DB954;
+      --green-hover: #1ED760;
+      --text: #FFFFFF;
+      --muted: #B3B3B3;
+      --border: rgba(255, 255, 255, 0.08);
+      --hero-top: #4B3D35;
+      --hero-mid: #241E1B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #000000;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding-bottom: 96px;
+      line-height: 1.45;
+    }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; }
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: calc(100vh - 96px);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      background: rgba(18, 18, 18, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; }
+    .dot {
+      width: 24px; height: 24px; border-radius: 50%; background: var(--green);
+      color: #000; font-weight: 900; font-size: 0.78rem;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .nav-links { display: flex; gap: 16px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.82rem; font-weight: 600; }
+    .nav-links a:hover { color: #fff; }
+    .meta { color: var(--muted); font-size: 0.78rem; }
+    .hero {
+      padding: 52px 32px 28px;
+      background: linear-gradient(180deg, var(--hero-top) 0%, var(--hero-mid) 60%, var(--bg) 100%);
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;
+    }
+    .hero-left { display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+    .avatar {
+      width: 184px; height: 184px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #DFCBB9 0%, #7C6152 48%, #1A1614 100%);
+      border: 2px solid rgba(255,255,255,0.16);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; font-weight: 800; box-shadow: 0 14px 36px rgba(0,0,0,0.55);
+      flex-shrink: 0; object-fit: cover;
+    }
+    .verified { display: inline-flex; align-items: center; gap: 7px; font-size: 0.85rem; margin-bottom: 6px; }
+    .check {
+      width: 20px; height: 20px; border-radius: 50%; background: #3D91F4; color: #fff;
+      font-size: 0.72rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+    }
+    h1 { font-size: clamp(2.3rem, 5.8vw, 4.4rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.02; margin-bottom: 12px; }
+    .substats { font-size: 0.96rem; }
+    .substats span { color: var(--muted); margin-left: 8px; font-size: 0.86rem; }
+    .rank {
+      width: 84px; height: 84px; border-radius: 50%; background: #0D72EA;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45); flex-shrink: 0;
+    }
+    .rank strong { font-size: 1.3rem; line-height: 1; }
+    .rank small { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 3px; }
+    .controls { padding: 20px 32px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .play-btn {
+      width: 56px; height: 56px; border-radius: 50%; border: none; background: var(--green);
+      color: #000; font-size: 1.15rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .play-btn:hover { background: var(--green-hover); transform: scale(1.04); }
+    .shuffle-btn {
+      background: transparent; color: var(--muted); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px; padding: 7px 14px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+    }
+    .shuffle-btn.on { color: var(--green); border-color: var(--green); }
+    .follow-btn {
+      background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px; padding: 7px 18px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .follow-btn.on { border-color: #fff; background: rgba(255,255,255,0.1); }
+    .search-box {
+      background: #242424; border: 1px solid rgba(255,255,255,0.12); color: #fff;
+      border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; width: 200px; outline: none;
+    }
+    .search-box:focus { border-color: var(--green); }
+    .catalog-note { margin-left: auto; color: var(--muted); font-size: 0.8rem; }
+    .main { padding: 0 32px 48px; }
+    .grid-top { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr); gap: 32px; margin-bottom: 42px; }
+    h2 { font-size: 1.42rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .row {
+      display: grid; grid-template-columns: 28px 42px minmax(0, 1.8fr) minmax(110px, 0.9fr) 36px 52px;
+      gap: 12px; align-items: center; padding: 8px 12px; border-radius: 4px; cursor: pointer;
+    }
+    .row:hover { background: var(--hover); }
+    .row.active .t-title { color: var(--green); }
+    .r-num { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+    .r-art {
+      width: 40px; height: 40px; border-radius: 3px;
+      background: linear-gradient(135deg, #D7C0B0, #4D3B32);
+      display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 700; object-fit: cover;
+    }
+    .t-title { font-size: 0.95rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .t-sub { font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .t-num, .t-len { color: var(--muted); font-size: 0.85rem; text-align: right; font-variant-numeric: tabular-nums; }
+    .heart-btn {
+      background: none; border: none; color: var(--muted); font-size: 1rem; line-height: 1; padding: 4px;
+    }
+    .heart-btn.saved { color: var(--green); }
+    .more-btn { margin-top: 10px; background: none; border: none; color: var(--muted); font-size: 0.82rem; font-weight: 700; padding: 6px 12px; }
+    .more-btn:hover { color: #fff; }
+    .pick { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 14px; cursor: pointer; }
+    .pick:hover { background: var(--hover); }
+    .pick-top { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.8rem; }
+    .pick-badge { width: 24px; height: 24px; border-radius: 50%; background: #7C6152; color: #fff; font-size: 0.65rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+    .pick-body { display: flex; gap: 14px; align-items: center; }
+    .pick-cover { width: 78px; height: 78px; border-radius: 4px; background: linear-gradient(135deg, #AEB9C4, #333E47); display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800; text-align: center; padding: 6px; flex-shrink: 0; object-fit: cover; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab { background: #232323; color: #fff; border: none; border-radius: 999px; padding: 6px 14px; font-size: 0.82rem; font-weight: 600; }
+    .tab.active { background: #fff; color: #000; }
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 44px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px; cursor: pointer; transition: background 0.15s ease; }
+    .card:hover { background: var(--hover); }
+    .cover { aspect-ratio: 1 / 1; width: 100%; border-radius: 6px; margin-bottom: 12px; display: flex; align-items: flex-end; padding: 12px; font-weight: 800; font-size: 0.9rem; object-fit: cover; }
+    .c-lp { background: linear-gradient(155deg, #D9C3B2 0%, #7C5C4C 55%, #231B17 100%); }
+    .c-ep { background: linear-gradient(155deg, #B8C2CC 0%, #4D5964 58%, #1D2328 100%); }
+    .c-ds { background: linear-gradient(155deg, #6B7D8C 0%, #2D3740 60%, #14191D 100%); }
+    .c-tc { background: linear-gradient(155deg, #8E9BA6 0%, #3D4852 60%, #191E22 100%); }
+    .card h3 { font-size: 0.95rem; margin-bottom: 4px; }
+    .card p { font-size: 0.8rem; color: var(--muted); }
+    .about { background: linear-gradient(135deg, #2B2623 0%, #191919 100%); border: 1px solid var(--border); border-radius: 10px; padding: 28px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr); gap: 28px; }
+    .about p { color: #E4E4E4; font-size: 0.92rem; line-height: 1.6; }
+    .cities-h { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px; }
+    .city { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    .city:last-child { border-bottom: none; }
+    .bar { position: fixed; bottom: 0; left: 0; right: 0; height: 84px; background: #000; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; gap: 16px; z-index: 30; }
+    .np { display: flex; align-items: center; gap: 12px; min-width: 210px; }
+    .np-art { width: 48px; height: 48px; border-radius: 4px; background: linear-gradient(135deg, #D7C0B0, #4D3B32); flex-shrink: 0; object-fit: cover; }
+    .np-mid { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; max-width: 480px; }
+    .np-controls { display: flex; align-items: center; gap: 14px; }
+    .icon-btn { background: none; border: none; color: var(--muted); font-size: 1rem; }
+    .icon-btn:hover { color: #fff; }
+    .np-btn { width: 34px; height: 34px; border-radius: 50%; border: none; background: #fff; color: #000; font-weight: 800; }
+    .track { width: 100%; height: 5px; background: #4D4D4D; border-radius: 999px; overflow: hidden; cursor: pointer; }
+    .fill { width: 34%; height: 100%; background: var(--green); }
+    .np-right { font-size: 0.78rem; color: var(--muted); min-width: 150px; text-align: right; }
+
+    /* Modal */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none;
+      align-items: center; justify-content: center; padding: 20px; z-index: 50;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: #181818; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
+      max-width: 520px; width: 100%; max-height: 82vh; overflow-y: auto; padding: 24px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .close-btn { background: #282828; border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; font-size: 1rem; }
+    .modal ol { padding-left: 20px; color: #e6e6e6; font-size: 0.9rem; line-height: 1.8; }
+    @media (max-width: 860px) { .grid-top, .about { grid-template-columns: 1fr; } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .search-box { width: 100%; } .catalog-note { margin-left: 0; width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand"><span class="dot">S</span> Spotify</div>
+      <div class="nav-links">
+        <a href="index.html">Storefront</a>
+        <a href="stats.html">Charts &amp; Stats</a>
+      </div>
+      <div class="meta">Feb 14–17, 2024 &bull; Signal Records / Columbia Records</div>
+    </div>
+    <section class="hero">
+      <div class="hero-left">
+        <div class="avatar" id="avatarBox">JS</div>
+        <div>
+          <div class="verified"><span class="check">&#10003;</span> Verified Artist</div>
+          <h1>Jessman Sterling</h1>
+          <div class="substats"><strong>28,490,000</strong> monthly listeners<span>&bull; 9,686,600 followers</span></div>
+        </div>
+      </div>
+      <div class="rank"><strong>#142</strong><small>in the world</small></div>
+    </section>
+    <div class="controls">
+      <button class="play-btn" id="heroPlay" type="button" title="Play / Pause">&#9654;</button>
+      <button class="shuffle-btn" id="shuffleBtn" type="button">Shuffle</button>
+      <button class="follow-btn" id="followBtn" type="button">Follow</button>
+      <input class="search-box" id="trackSearch" type="search" placeholder="Filter tracks..." aria-label="Filter tracks" />
+      <div class="catalog-note">327,055,600 catalog streams</div>
+    </div>
+    <main class="main">
+      <div class="grid-top">
+        <section>
+          <h2>Popular</h2>
+          <div id="rows"></div>
+          <button class="more-btn" id="moreBtn" type="button">See more</button>
+        </section>
+        <aside>
+          <h2>Artist Pick</h2>
+          <div class="pick" id="artistPickCard">
+            <div class="pick-top"><span class="pick-badge">JS</span><span>Posted by Jessman Sterling</span></div>
+            <div class="pick-body">
+              <div class="pick-cover" id="pickCover">SECOND<br>GUESSING</div>
+              <div>
+                <div style="font-weight:700;margin-bottom:3px;">Second Guessing (EP)</div>
+                <div style="color:var(--muted);font-size:0.8rem;">6 tracks &bull; 20:35 &bull; 2,635,600 streams</div>
+                <div style="font-size:0.8rem;margin-top:6px;">&ldquo;Drive Slow&rdquo; climbing Triple A (#19)</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <section>
+        <h2>Discography</h2>
+        <div class="tabs">
+          <button class="tab active" data-f="all" type="button">Popular releases</button>
+          <button class="tab" data-f="album" type="button">Albums</button>
+          <button class="tab" data-f="ep" type="button">Singles &amp; EPs</button>
+        </div>
+        <div class="cards" id="cards"></div>
+      </section>
+      <section>
+        <h2>About</h2>
+        <div class="about">
+          <div>
+            <div style="font-weight:700;font-size:1.05rem;margin-bottom:10px;">28,490,000 monthly listeners &bull; #142 Global</div>
+            <p>American singer-songwriter on Signal Records / Columbia Records (Sony Music Entertainment). Debut LP <em>Jessman Sterling</em> (June 10, 2022) opened at #1 on the Billboard 200 (264,000 units, 54 weeks), followed by the six-track EP <em>Second Guessing</em> (October 20, 2023).</p>
+          </div>
+          <div>
+            <div class="cities-h">Top 5 Cities</div>
+            <div class="city"><span>1. Los Angeles, US</span><span style="color:var(--muted);">4,890,000 (17.2%)</span></div>
+            <div class="city"><span>2. New York, US</span><span style="color:var(--muted);">4,110,000 (14.4%)</span></div>
+            <div class="city"><span>3. London, UK</span><span style="color:var(--muted);">3,180,000 (11.2%)</span></div>
+            <div class="city"><span>4. Chicago, US</span><span style="color:var(--muted);">2,710,000 (9.5%)</span></div>
+            <div class="city"><span>5. Toronto, CA</span><span style="color:var(--muted);">2,275,000 (8.0%)</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Release Details Modal -->
+  <div class="overlay" id="relOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="relModalTitle">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:0.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;" id="relModalMeta">Release</div>
+          <h3 style="font-size:1.35rem;margin-top:4px;" id="relModalTitle">Title</h3>
+        </div>
+        <button class="close-btn" id="closeRelBtn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <ol id="relModalTracks"></ol>
+    </div>
+  </div>
+
+  <footer class="bar">
+    <div class="np">
+      <div class="np-art" id="npArt"></div>
+      <div>
+        <div id="npTitle" style="font-size:0.9rem;font-weight:600;">Dinner &amp; a Movie</div>
+        <div style="font-size:0.76rem;color:var(--muted);">Jessman Sterling</div>
+      </div>
+    </div>
+    <div class="np-mid">
+      <div class="np-controls">
+        <button class="icon-btn" id="prevBtn" type="button" title="Previous">&#9198;</button>
+        <button class="np-btn" id="barPlay" type="button" title="Play / Pause">&#9654;</button>
+        <button class="icon-btn" id="nextBtn" type="button" title="Next">&#9197;</button>
+      </div>
+      <div class="track" id="seekBar" title="Click to seek"><div class="fill" id="fill"></div></div>
+    </div>
+    <div class="np-right" id="npStreams">58,420,000 streams</div>
+  </footer>
+
+  <script>
+    var SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsBPF20Y8MmV8hglpyoiaMn_G80mOXbNdhEzmEaBWkP79LJFUGO77WiD3n6ipVFOB9z3Yfq1HT6Bf0/pub?gid=1008&single=true&output=csv";
+
+    // Optional local image filenames in the same repo folder
+    var MEDIA = {
+      avatar: "",
+      lp1: "",
+      ep1: "",
+      driveSlow: "",
+      tooClose: ""
+    };
+
+    var TRACKS = [
+      { t: "Dinner & a Movie", s: "58,420,000", l: "3:18", n: "15,400,000 listeners • #4 Hot 100" },
+      { t: "The Lucky Star", s: "42,850,000", l: "3:42", n: "12,150,000 listeners • #12 Hot 100" },
+      { t: "I Like to Pretend", s: "36,940,000", l: "2:58", n: "10,820,000 listeners • #19 Hot 100" },
+      { t: "Head of the Love Club", s: "34,120,000", l: "3:25", n: "10,140,000 listeners • #27 Hot 100" },
+      { t: "Weekend Plans", s: "22,950,000", l: "3:06", n: "7,350,000 listeners • #52 Hot 100" },
+      { t: "Paris, Country", s: "22,640,000", l: "3:15", n: "7,580,000 listeners • LP1" },
+      { t: "Done with the Day", s: "18,460,000", l: "3:31", n: "6,420,000 listeners • LP1" },
+      { t: "My First Year as Batman", s: "17,920,000", l: "3:38", n: "6,290,000 listeners • LP1" },
+      { t: "Same Old Song", s: "16,280,000", l: "3:09", n: "5,840,000 listeners • LP1" },
+      { t: "Million Times Over", s: "15,140,000", l: "3:47", n: "5,480,000 listeners • LP1" }
+    ];
+
+    var RELEASES = [
+      {
+        title: "Jessman Sterling",
+        meta: "2022 • Album • 324.42M streams",
+        type: "album",
+        cls: "c-lp",
+        label: "JESSMAN STERLING",
+        img: MEDIA.lp1,
+        tracks: [
+          "Dinner & a Movie (3:18)", "The Lucky Star (3:42)", "I Like to Pretend (2:58)",
+          "Done with the Day (3:31)", "Same Old Song (3:09)", "Head of the Love Club (3:25)",
+          "Take You Down (3:51)", "Full Moon (4:04)", "Paris, Country (3:15)",
+          "My First Year as Batman (3:38)", "Million Times Over (3:47)", "Paige & Poynt (4:12)",
+          "Weekend Plans (Digital Bonus, 3:06)"
+        ]
+      },
+      {
+        title: "Second Guessing",
+        meta: "2023 • EP • 2.64M streams",
+        type: "ep",
+        cls: "c-ep",
+        label: "SECOND GUESSING",
+        img: MEDIA.ep1,
+        tracks: [
+          "Too Close to Call (3:09)", "Second Guessing (3:22)", "Drive Slow (3:35)",
+          "Overthinker (2:58)", "hush (3:41)", "Last Word (3:50)"
+        ]
+      },
+      {
+        title: "Drive Slow",
+        meta: "2024 • Single • #19 Triple A",
+        type: "ep",
+        cls: "c-ds",
+        label: "DRIVE SLOW",
+        img: MEDIA.driveSlow,
+        tracks: ["Drive Slow (3:35) — Second Guessing EP Single (Feb 9, 2024)"]
+      },
+      {
+        title: "Too Close to Call",
+        meta: "2023 • Single • 684.2K streams",
+        type: "ep",
+        cls: "c-tc",
+        label: "TOO CLOSE TO CALL",
+        img: MEDIA.tooClose,
+        tracks: ["Too Close to Call (3:09) — Second Guessing EP Lead Single (Sep 15, 2023)"]
+      }
+    ];
+
+    var all = false, idx = 0, playing = false, shuffle = false, pct = 34, timer = null, query = "", saved = {};
+
+    function applyMedia() {
+      if (MEDIA.avatar) {
+        document.getElementById("avatarBox").outerHTML = '<img class="avatar" src="' + MEDIA.avatar + '" alt="Jessman Sterling" />';
+      }
+      if (MEDIA.ep1) {
+        document.getElementById("pickCover").outerHTML = '<img class="pick-cover" src="' + MEDIA.ep1 + '" alt="Second Guessing EP" />';
+      }
+      if (MEDIA.lp1) {
+        document.getElementById("npArt").outerHTML = '<img class="np-art" src="' + MEDIA.lp1 + '" alt="Now Playing" />';
+      }
+    }
+
+    function parseCSV(text) {
+      var rows = [], row = [], cell = "", inQuotes = false;
+      for (var i = 0; i < text.length; i++) {
+        var ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === "," && !inQuotes) { row.push(cell.trim()); cell = ""; }
+        else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cell.trim());
+          if (row.some(function(x){ return x !== ""; })) rows.push(row);
+          row = []; cell = "";
+        } else { cell += ch; }
+      }
+      if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
+      return rows;
+    }
+
+    function fmtNum(v) {
+      var n = Number(String(v || "").replace(/[^0-9.-]/g, ""));
+      return (!v || isNaN(n)) ? v : n.toLocaleString("en-US");
+    }
+
+    function cleanNote(str) {
+      return String(str || "")
+        .replace(/RIAA\s*\d*x?\s*Platinum;?/gi, "")
+        .replace(/RIAA\s*Gold;?/gi, "")
+        .replace(/\b2x\s*Platinum\b/gi, "")
+        .replace(/\bPlatinum\b/gi, "")
+        .replace(/\bGold\b/gi, "")
+        .replace(/^[\s•;,]+|[\s•;,]+$/g, "")
+        .trim();
+    }
+
+    function syncFromSheet() {
+      if (!SHEET_CSV_URL) return;
+      fetch(SHEET_CSV_URL)
+        .then(function(res) { return res.text(); })
+        .then(function(csv) {
+          var rows = parseCSV(csv);
+          var newTracks = [];
+          var newCities = [];
+          var section = "";
+
+          for (var i = 0; i < rows.length; i++) {
+            var r = rows[i];
+            var line = r.join(" ").toUpperCase();
+            if (line.indexOf("POPULAR SONGS") !== -1) { section = "songs"; continue; }
+            if (line.indexOf("TOP 5 CITIES") !== -1) { section = "cities"; continue; }
+            if (line.indexOf("TOP ALBUMS") !== -1) { section = "albums"; continue; }
+            if (line.indexOf("VERIFIED ARTIST PROFILE") !== -1) { section = "profile"; continue; }
+
+            if (section === "profile" && r.length >= 6 && r[1] === "Jessman Sterling") {
+              var mlEl = document.querySelector(".substats strong");
+              var flEl = document.querySelector(".substats span");
+              var ctEl = document.querySelector(".catalog-note");
+              if (mlEl && r[3]) mlEl.textContent = fmtNum(r[3]);
+              if (flEl && r[4]) flEl.textContent = " • " + fmtNum(r[4]) + " followers";
+              if (ctEl && r[5]) ctEl.textContent = fmtNum(r[5]) + " catalog streams";
+            }
+
+            if (section === "songs" && /^\d+$/.test(r[1] || "") && r[2]) {
+              var extra = cleanNote(r[8] || "");
+              newTracks.push({
+                t: r[2],
+                s: fmtNum(r[5] || "0"),
+                l: "—",
+                n: fmtNum(r[6] || "0") + " listeners" + (extra ? " • " + extra : "")
+              });
+            }
+
+            if (section === "cities" && /^\d+$/.test(r[1] || "") && r[2]) {
+              newCities.push({ rank: r[1], city: r[2], val: fmtNum(r[3] || ""), share: r[4] || "" });
+            }
+          }
+
+          if (newTracks.length > 0) {
+            TRACKS = newTracks.slice(0, 10);
+            idx = 0;
+            updateNowPlaying();
+            drawRows();
+          }
+
+          if (newCities.length > 0) {
+            var cityWrap = document.querySelector(".cities-h").parentNode;
+            var ch = '<div class="cities-h">Top 5 Cities</div>';
+            for (var c = 0; c < newCities.length; c++) {
+              ch += '<div class="city"><span>' + newCities[c].rank + '. ' + newCities[c].city + '</span>' +
+                '<span style="color:var(--muted);">' + newCities[c].val + (newCities[c].share ? ' (' + newCities[c].share + ')' : '') + '</span></div>';
+            }
+            cityWrap.innerHTML = ch;
+          }
+        })
+        .catch(function(err) {
+          console.warn("Live sheet sync unavailable, keeping built-in snapshot:", err);
+        });
+    }
+
+    function updateNowPlaying() {
+      var tr = TRACKS[idx];
+      if (!tr) return;
+      document.getElementById("npTitle").textContent = tr.t;
+      document.getElementById("npStreams").textContent = tr.s + " streams";
+    }
+
+    function drawRows() {
+      var el = document.getElementById("rows");
+      var q = query.trim().toLowerCase();
+      var indexed = [];
+      for (var i = 0; i < TRACKS.length; i++) {
+        if (!q || TRACKS[i].t.toLowerCase().indexOf(q) !== -1 || TRACKS[i].n.toLowerCase().indexOf(q) !== -1) {
+          indexed.push({ orig: i, item: TRACKS[i] });
+        }
+      }
+      var list = (all || q) ? indexed : indexed.slice(0, 5);
+      var html = "";
+      if (list.length === 0) {
+        html = '<div style="padding:14px 12px;color:var(--muted);font-size:0.88rem;">No matching tracks found.</div>';
+      } else {
+        for (var j = 0; j < list.length; j++) {
+          var oi = list[j].orig, tr = list[j].item;
+          var artHtml = MEDIA.lp1
+            ? '<img class="r-art" src="' + MEDIA.lp1 + '" alt="' + tr.t + '" />'
+            : '<div class="r-art">JS</div>';
+          var isSaved = !!saved[tr.t];
+          html += '<div class="row' + (oi === idx ? ' active' : '') + '" data-i="' + oi + '">' +
+            '<div class="r-num">' + (oi + 1) + '</div>' + artHtml +
+            '<div><div class="t-title">' + tr.t + '</div><div class="t-sub">' + tr.n + '</div></div>' +
+            '<div class="t-num">' + tr.s + '</div>' +
+            '<button class="heart-btn' + (isSaved ? ' saved' : '') + '" type="button" data-save="' + tr.t + '" title="Save track">' + (isSaved ? '&#9829;' : '&#9825;') + '</button>' +
+            '<div class="t-len">' + tr.l + '</div></div>';
+        }
+      }
+      el.innerHTML = html;
+      document.getElementById("moreBtn").style.display = q ? "none" : "inline-block";
+      document.getElementById("moreBtn").textContent = all ? "Show less" : "See more";
+
+      el.querySelectorAll(".row").forEach(function (r) {
+        r.addEventListener("click", function () {
+          idx = Number(r.getAttribute("data-i"));
+          pct = 0;
+          document.getElementById("fill").style.width = "0%";
+          updateNowPlaying();
+          drawRows();
+          if (!playing) toggle();
+        });
+      });
+
+      el.querySelectorAll("[data-save]").forEach(function (b) {
+        b.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var name = b.getAttribute("data-save");
+          saved[name] = !saved[name];
+          drawRows();
+        });
+      });
+    }
+
+    function openReleaseModal(rel) {
+      document.getElementById("relModalTitle").textContent = rel.title;
+      document.getElementById("relModalMeta").textContent = rel.meta;
+      var ol = document.getElementById("relModalTracks");
+      ol.innerHTML = rel.tracks.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+      document.getElementById("relOverlay").classList.add("open");
+      document.getElementById("relOverlay").setAttribute("aria-hidden", "false");
+    }
+
+    function closeReleaseModal() {
+      document.getElementById("relOverlay").classList.remove("open");
+      document.getElementById("relOverlay").setAttribute("aria-hidden", "true");
+    }
+
+    function drawCards(f) {
+      var el = document.getElementById("cards"), html = "";
+      for (var i = 0; i < RELEASES.length; i++) {
+        var rel = RELEASES[i];
+        if (f !== "all" && rel.type !== f) continue;
+        var coverHtml = rel.img
+          ? '<img class="cover" src="' + rel.img + '" alt="' + rel.title + '" />'
+          : '<div class="cover ' + rel.cls + '">' + rel.label + '</div>';
+        html += '<article class="card" data-rel="' + i + '">' + coverHtml +
+          '<h3>' + rel.title + '</h3><p>' + rel.meta + '</p></article>';
+      }
+      el.innerHTML = html;
+      el.querySelectorAll("[data-rel]").forEach(function (c) {
+        c.addEventListener("click", function () {
+          openReleaseModal(RELEASES[Number(c.getAttribute("data-rel"))]);
+        });
+      });
+    }
+
+    function stepTrack(dir) {
+      if (shuffle && TRACKS.length > 1) {
+        var next = idx;
+        while (next === idx) next = Math.floor(Math.random() * TRACKS.length);
+        idx = next;
+      } else {
+        idx = (idx + dir + TRACKS.length) % TRACKS.length;
+      }
+      pct = 0;
+      document.getElementById("fill").style.width = "0%";
+      updateNowPlaying();
+      drawRows();
+    }
+
+    function toggle() {
+      playing = !playing;
+      var sym = playing ? "&#10074;&#10074;" : "&#9654;";
+      document.getElementById("heroPlay").innerHTML = sym;
+      document.getElementById("barPlay").innerHTML = sym;
+      if (playing) {
+        timer = setInterval(function () {
+          pct += 1;
+          if (pct > 100) {
+            stepTrack(1);
+          } else {
+            document.getElementById("fill").style.width = pct + "%";
+          }
+        }, 350);
+      } else {
+        clearInterval(timer);
+      }
+    }
+
+    document.getElementById("moreBtn").addEventListener("click", function () { all = !all; drawRows(); });
+    document.getElementById("heroPlay").addEventListener("click", toggle);
+    document.getElementById("barPlay").addEventListener("click", toggle);
+    document.getElementById("prevBtn").addEventListener("click", function () { stepTrack(-1); });
+    document.getElementById("nextBtn").addEventListener("click", function () { stepTrack(1); });
+    document.getElementById("shuffleBtn").addEventListener("click", function () {
+      shuffle = !shuffle;
+      this.classList.toggle("on", shuffle);
+    });
+    document.getElementById("followBtn").addEventListener("click", function () {
+      this.classList.toggle("on");
+      this.textContent = this.classList.contains("on") ? "Following" : "Follow";
+    });
+    document.getElementById("trackSearch").addEventListener("input", function () {
+      query = this.value;
+      drawRows();
+    });
+    document.getElementById("seekBar").addEventListener("click", function (e) {
+      var rect = this.getBoundingClientRect();
+      pct = Math.max(0, Math.min(100, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+      document.getElementById("fill").style.width = pct + "%";
+    });
+    document.getElementById("artistPickCard").addEventListener("click", function () {
+      openReleaseModal(RELEASES[1]);
+    });
+    document.getElementById("closeRelBtn").addEventListener("click", closeReleaseModal);
+    document.getElementById("relOverlay").addEventListener("click", function (e) {
+      if (e.target === this) closeReleaseModal();
+    });
+    document.querySelectorAll(".tab").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll(".tab").forEach(function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        drawCards(b.getAttribute("data-f"));
+      });
+    });
+
+    applyMedia();
+    drawRows();
+    drawCards("all");
+    syncFromSheet();
+  </script>
+</body>
+</html>
