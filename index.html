@@ -303,7 +303,7 @@
           <div class="lib-item active">
             <div class="lib-thumb round" id="libAvatar">JS</div>
             <div class="lib-meta">
-              <div class="lib-title">Jessman Sterling</div>
+              <div class="lib-title" id="libArtistName">Jessman Sterling</div>
               <div class="lib-sub">Artist</div>
             </div>
           </div>
@@ -318,14 +318,14 @@
             <div class="lib-thumb lp" id="libLp"></div>
             <div class="lib-meta">
               <div class="lib-title">Jessman Sterling</div>
-              <div class="lib-sub">Album &bull; Jessman Sterling</div>
+              <div class="lib-sub">Album &bull; <span class="js-artist-name">Jessman Sterling</span></div>
             </div>
           </div>
           <div class="lib-item" data-open-rel="2">
             <div class="lib-thumb ep" id="libEp"></div>
             <div class="lib-meta">
               <div class="lib-title">Second Guessing</div>
-              <div class="lib-sub">EP &bull; Jessman Sterling</div>
+              <div class="lib-sub">EP &bull; <span class="js-artist-name">Jessman Sterling</span></div>
             </div>
           </div>
         </div>
@@ -344,7 +344,7 @@
       <section class="hero" id="heroBanner">
         <div>
           <div class="verified"><span class="check">&#10003;</span> Verified Artist</div>
-          <h1>Jessman Sterling</h1>
+          <h1 id="heroArtistName">Jessman Sterling</h1>
           <div class="monthly"><span id="heroListeners">29,480,000</span> monthly listeners</div>
         </div>
       </section>
@@ -370,7 +370,7 @@
               <div>
                 <div class="pick-pill">
                   <span class="pick-mini" id="pickMini">JS</span>
-                  <span>Posted By Jessman Sterling</span>
+                  <span>Posted By <span class="js-artist-name">Jessman Sterling</span></span>
                 </div>
                 <div class="pick-title">avidazen</div>
                 <div class="pick-sub">Single &bull; Apr 26, 2024</div>
@@ -414,7 +414,7 @@
         <div class="p-art" id="pArt">JS</div>
         <div class="p-info">
           <div class="p-title" id="pTitle">avidazen</div>
-          <div class="p-artist">Jessman Sterling</div>
+          <div class="p-artist" id="pArtistName">Jessman Sterling</div>
         </div>
         <button class="p-heart" id="pHeart" type="button" aria-label="Save to Liked Songs">&#9825;</button>
       </div>
@@ -444,7 +444,7 @@
   <div class="overlay" id="aboutOverlay" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true">
       <div class="modal-head">
-        <h3>Jessman Sterling</h3>
+        <h3 id="aboutModalTitle">Jessman Sterling</h3>
         <button class="close-btn" data-close="aboutOverlay" type="button">&times;</button>
       </div>
       <div class="about-modal-grid">
@@ -458,7 +458,7 @@
         </div>
         <div style="font-size:0.94rem;color:rgba(255,255,255,0.88);line-height:1.65;">
           <p style="margin-bottom:14px;">A man who swore off tour romances, then gave his Sterling reputation a stress test.</p>
-          <p>Following his debut album <em>Jessman Sterling</em> (June 10, 2022) and the six-track EP <em>Second Guessing</em> (October 20, 2023), he releases music through Signal Records / Columbia Records—anchored by the lead single <em>avidazen</em> (April 26, 2024).</p>
+          <p>Following his debut album <em><span class="js-artist-name">Jessman Sterling</span></em> (June 10, 2022) and the six-track EP <em>Second Guessing</em> (October 20, 2023), he releases music through Signal Records / Columbia Records—anchored by the lead single <em>avidazen</em> (April 26, 2024).</p>
         </div>
       </div>
     </div>
@@ -565,6 +565,23 @@
       "hush": { len: "3:41", plays: "268,400", credits: "Liam Holloway", era: "EP", cover: EP_COVER },
       "Last Word": { len: "3:50", plays: "229,100", credits: "Liam Holloway", era: "EP", cover: EP_COVER }
     };
+
+    var currentArtistName = "Jessman Sterling";
+
+    function applyArtistName(name) {
+      var clean = String(name || "").trim();
+      if (!clean) return;
+      currentArtistName = clean;
+      document.title = clean + " | Spotify";
+      var ids = ["heroArtistName", "libArtistName", "pArtistName", "aboutModalTitle"];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (el) el.textContent = clean;
+      }
+      document.querySelectorAll(".js-artist-name").forEach(function (el) {
+        el.textContent = clean;
+      });
+    }
 
     function buildTrack(title, plays, len) {
       if (SINGLE_COVERS[title]) {
@@ -693,7 +710,7 @@
         document.getElementById("aboutCard").style.setProperty("--about-bg", 'url("' + MEDIA.about + '")');
       }
       if (MEDIA.avatar) {
-        document.getElementById("libAvatar").outerHTML = '<img class="lib-thumb round" src="' + MEDIA.avatar + '" alt="Jessman Sterling" />';
+        document.getElementById("libAvatar").outerHTML = '<img class="lib-thumb round" src="' + MEDIA.avatar + '" alt="' + currentArtistName + '" />';
         document.getElementById("pickMini").outerHTML = '<img class="pick-mini" src="' + MEDIA.avatar + '" alt="" />';
       }
       if (MEDIA.fiona) {
@@ -872,7 +889,7 @@
         var m = SONG_META[name] || { len: "3:20", plays: "—" };
         var locked = isFionaLocked(r, name);
         return '<li class="' + (locked ? 'locked' : '') + '" data-play-song="' + name.replace(/"/g, "&quot;") + '" data-locked="' + (locked ? '1' : '0') + '">' +
-          '<div><div>' + (n + 1) + '. ' + name + (locked ? '<span class="lock-pill">Pre-Save</span>' : '') + '</div><div class="rel-sub">' + (m.credits || "Jessman Sterling") + '</div></div>' +
+          '<div><div>' + (n + 1) + '. ' + name + (locked ? '<span class="lock-pill">Pre-Save</span>' : '') + '</div><div class="rel-sub">' + (m.credits || currentArtistName) + '</div></div>' +
           '<div class="rel-meta">' + (locked ? 'Locked' : m.plays) + ' &bull; ' + m.len + '</div></li>';
       }).join("");
 
@@ -967,17 +984,21 @@
               if (up.indexOf("TOP 5 CITIES") !== -1) { sec = "cities"; continue; }
               if (up.indexOf("TOP ALBUMS") !== -1) { sec = "albums"; continue; }
               if (up.indexOf("VERIFIED ARTIST PROFILE") !== -1) { sec = "profile"; continue; }
-              if (sec === "profile" && row.length >= 5 && row[1] === "Jessman Sterling") {
-                if (row[3]) {
-                  var ml = fmtNum(row[3]);
-                  document.getElementById("heroListeners").textContent = ml;
-                  document.getElementById("aboutListeners").textContent = ml;
-                  document.getElementById("modMonthly").textContent = ml;
-                }
-                if (row[4]) document.getElementById("modFollowers").textContent = fmtNum(row[4]);
-                if (row[5]) {
-                  var rankVal = String(row[5]).replace(/[^0-9]/g, "");
-                  if (rankVal) document.getElementById("aboutRank").textContent = "#" + rankVal;
+              if (sec === "profile" && row.length >= 5) {
+                var sheetArtist = (row[1] || "").trim();
+                if (sheetArtist === "Jessman Sterling" || (row[0] || "").toLowerCase().indexOf("artist") !== -1) {
+                  if (sheetArtist) applyArtistName(sheetArtist);
+                  if (row[3]) {
+                    var ml = fmtNum(row[3]);
+                    document.getElementById("heroListeners").textContent = ml;
+                    document.getElementById("aboutListeners").textContent = ml;
+                    document.getElementById("modMonthly").textContent = ml;
+                  }
+                  if (row[4]) document.getElementById("modFollowers").textContent = fmtNum(row[4]);
+                  if (row[5]) {
+                    var rankVal = String(row[5]).replace(/[^0-9]/g, "");
+                    if (rankVal) document.getElementById("aboutRank").textContent = "#" + rankVal;
+                  }
                 }
               }
               if (sec === "songs" && /^\d+$/.test(row[1] || "") && row[2]) {
