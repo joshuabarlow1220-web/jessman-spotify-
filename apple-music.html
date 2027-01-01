@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jessman Sterling — Apple Music</title>
@@ -6,14 +8,14 @@
     :root {
       --bg: #ffffff;
       --sidebar: #f5f5f7;
-      --surface: #fafafa;
+      --surface: #f9f9fb;
       --hover: #efefef;
       --accent: #fa243c;
       --accent-dark: #d61b30;
       --text: #1d1d1f;
       --sub: #6e6e73;
       --line: rgba(0, 0, 0, 0.08);
-      --glass: rgba(255, 255, 255, 0.82);
+      --glass: rgba(255, 255, 255, 0.84);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
@@ -30,7 +32,7 @@
     .app {
       display: grid;
       grid-template-columns: 248px minmax(0, 1fr);
-      grid-template-rows: minmax(0, 1fr) 72px;
+      grid-template-rows: minmax(0, 1fr) 74px;
       height: 100vh;
     }
 
@@ -56,7 +58,7 @@
     .brand-dot {
       width: 24px; height: 24px; border-radius: 6px;
       background: linear-gradient(135deg, #fc5c7d, var(--accent));
-      color: #fff; font-size: 0.78rem;
+      color: #fff; font-size: 0.8rem;
       display: inline-flex; align-items: center; justify-content: center;
     }
     .nav-group-label {
@@ -101,6 +103,11 @@
       display: inline-flex; gap: 6px; align-items: center;
       font-size: 0.82rem; font-weight: 600; color: var(--sub);
     }
+    .sync-badge {
+      font-size: 0.72rem; color: var(--sub);
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 999px; padding: 3px 9px; margin-left: 6px;
+    }
     .top-switch {
       font-size: 0.8rem; font-weight: 600; color: var(--accent);
       border: 1px solid rgba(250, 36, 60, 0.35); border-radius: 999px;
@@ -110,10 +117,10 @@
 
     .hero {
       position: relative;
-      min-height: 300px;
-      padding: 110px 32px 28px;
+      min-height: 310px;
+      padding: 112px 32px 28px;
       background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.68) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.72) 100%),
         var(--hero-bg, linear-gradient(135deg, #d8d8dc 0%, #5a5a60 100%));
       background-size: cover;
       background-position: center 25%;
@@ -123,8 +130,12 @@
       justify-content: space-between;
       gap: 20px;
     }
+    .hero-kicker {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; opacity: 0.88; margin-bottom: 4px;
+    }
     .hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; }
-    .hero-sub { font-size: 0.94rem; color: rgba(255, 255, 255, 0.88); margin-top: 8px; }
+    .hero-sub { font-size: 0.94rem; color: rgba(255, 255, 255, 0.9); margin-top: 8px; }
     .hero-actions { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
     .btn-play {
       background: var(--accent); color: #fff; border: none;
@@ -138,9 +149,11 @@
     }
 
     .content { padding: 28px 32px 56px; max-width: 1180px; }
-    .section { margin-bottom: 42px; }
-    .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+    .section { margin-bottom: 40px; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; gap: 12px; }
     h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    .section-sub { font-size: 0.8rem; color: var(--sub); }
+
     .stats-strip {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px; margin-bottom: 28px;
@@ -154,15 +167,16 @@
 
     .song-grid {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2px 24px;
+      gap: 4px 24px;
     }
     .song-row {
-      display: grid; grid-template-columns: 44px minmax(0, 1fr) auto;
-      gap: 12px; align-items: center; padding: 8px;
+      display: grid; grid-template-columns: 24px 44px minmax(0, 1fr) auto;
+      gap: 10px; align-items: center; padding: 8px;
       border-radius: 8px; border-bottom: 1px solid var(--line); cursor: pointer;
     }
     .song-row:hover { background: var(--hover); }
     .song-row.active .s-title { color: var(--accent); }
+    .s-rank { font-size: 0.82rem; font-weight: 600; color: var(--sub); text-align: center; font-variant-numeric: tabular-nums; }
     .s-art { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; }
     .s-art[alt="avidazen"] { object-position: 65% 25%; }
     .s-title { font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -284,7 +298,9 @@
       .player { grid-template-columns: 1fr auto; }
       .p-right { display: none; }
     }
-  </style></head><body>
+  </style>
+</head>
+<body>
   <div class="app">
     <aside class="sidebar">
       <div class="brand"><span class="brand-dot">&#9835;</span> Apple Music</div>
@@ -305,12 +321,13 @@
 
     <main class="main-view">
       <div class="topbar">
-        <span class="top-pill">Apple Music &bull; <span class="js-artist-name">Jessman Sterling</span></span>
+        <span class="top-pill">Apple Music &bull; <span class="js-artist-name">Jessman Sterling</span> <span class="sync-badge" id="syncStatus">Default Chart</span></span>
         <a class="top-switch" href="index.html">Spotify</a>
       </div>
 
       <section class="hero" id="heroBanner">
         <div>
+          <div class="hero-kicker">Apple Music Artist</div>
           <h1 id="heroArtistName">Jessman Sterling</h1>
           <div class="hero-sub">Signal Records / Columbia Records</div>
           <div class="hero-actions">
@@ -328,7 +345,10 @@
         </div>
 
         <section class="section">
-          <div class="section-head"><h2>Top Songs</h2></div>
+          <div class="section-head">
+            <h2>Top Songs</h2>
+            <span class="section-sub" id="topSongsSub">Synced from Apple Music tab</span>
+          </div>
           <div class="song-grid" id="songGrid"></div>
         </section>
 
@@ -422,9 +442,9 @@
   </div>
 
   <script>
-    // Replace with your published CSV URL for the "Apple Music" tab (File -> Share -> Publish to web -> Apple Music -> CSV).
-    var APPLE_SHEET_CSV_URL = "";
-    var APPLE_GID = "";
+    // Live-synced to the published "Apple Music" tab CSV
+    var APPLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsBPF20Y8MmV8hglpyoiaMn_G80mOXbNdhEzmEaBWkP79LJFUGO77WiD3n6ipVFOB9z3Yfq1HT6Bf0/pub?gid=1448471849&single=true&output=csv";
+    var APPLE_GID = "1448471849";
     var APPLE_GVIZ_FALLBACK = APPLE_GID
       ? "https://docs.google.com/spreadsheets/d/1_fsB6OYTkSGSK2TDF858kHQiW_bU8pzeNZNdgHAXl0E/gviz/tq?tqx=out:csv&gid=" + APPLE_GID
       : "";
@@ -446,38 +466,38 @@
     };
 
     var SONG_META = {
-      "avidazen": { len: "3:36", cover: SINGLE_AVIDAZEN_COVER, sub: "Fiona • Single" },
-      "Dinner & a Movie": { len: "3:18", cover: LP_COVER, sub: "Jessman Sterling" },
-      "The Lucky Star": { len: "3:42", cover: LP_COVER, sub: "Jessman Sterling" },
-      "I Like to Pretend": { len: "2:58", cover: LP_COVER, sub: "Jessman Sterling" },
-      "Head of the Love Club": { len: "3:25", cover: LP_COVER, sub: "Jessman Sterling" },
-      "Weekend Plans": { len: "3:06", cover: LP_COVER, sub: "Jessman Sterling" },
-      "Paris, Country": { len: "3:15", cover: LP_COVER, sub: "Jessman Sterling" },
-      "Done with the Day": { len: "3:31", cover: LP_COVER, sub: "Jessman Sterling" },
-      "My First Year as Batman": { len: "3:38", cover: LP_COVER, sub: "Jessman Sterling" },
-      "Same Old Song": { len: "3:09", cover: LP_COVER, sub: "Jessman Sterling" },
-      "Drive Slow": { len: "3:35", cover: EP_COVER, sub: "Second Guessing — EP" },
-      "Too Close to Call": { len: "3:09", cover: EP_COVER, sub: "Second Guessing — EP" },
-      "Second Guessing": { len: "3:22", cover: EP_COVER, sub: "Second Guessing — EP" },
-      "Overthinker": { len: "2:58", cover: EP_COVER, sub: "Second Guessing — EP" },
-      "hush": { len: "3:41", cover: EP_COVER, sub: "Second Guessing — EP" },
-      "Last Word": { len: "3:50", cover: EP_COVER, sub: "Second Guessing — EP" }
+      "avidazen": { len: "3:36", cover: SINGLE_AVIDAZEN_COVER, sub: "Fiona (Lead Single)" },
+      "Head of the Love Club": { len: "3:25", cover: LP_COVER, sub: "Jessman Sterling (LP1)" },
+      "Too Close to Call": { len: "3:09", cover: EP_COVER, sub: "Second Guessing (EP)" },
+      "Dinner & a Movie": { len: "3:18", cover: LP_COVER, sub: "Jessman Sterling (LP1)" },
+      "Drive Slow": { len: "3:35", cover: EP_COVER, sub: "Second Guessing (EP)" },
+      "The Lucky Star": { len: "3:42", cover: LP_COVER, sub: "Jessman Sterling (LP1)" },
+      "hush": { len: "3:41", cover: EP_COVER, sub: "Second Guessing (EP)" },
+      "Paris, Country": { len: "3:15", cover: LP_COVER, sub: "Jessman Sterling (LP1)" },
+      "Same Old Song": { len: "3:09", cover: LP_COVER, sub: "Jessman Sterling (LP1)" },
+      "Last Word": { len: "3:50", cover: EP_COVER, sub: "Second Guessing (EP)" },
+      "I Like to Pretend": { len: "2:58", cover: LP_COVER, sub: "Jessman Sterling (LP1)" },
+      "Weekend Plans": { len: "3:06", cover: LP_COVER, sub: "Jessman Sterling (LP1)" },
+      "Done with the Day": { len: "3:31", cover: LP_COVER, sub: "Jessman Sterling (LP1)" },
+      "My First Year as Batman": { len: "3:38", cover: LP_COVER, sub: "Jessman Sterling (LP1)" },
+      "Second Guessing": { len: "3:22", cover: EP_COVER, sub: "Second Guessing (EP)" },
+      "Overthinker": { len: "2:58", cover: EP_COVER, sub: "Second Guessing (EP)" }
     };
 
     var TRACKS = [
-      { t: "avidazen", len: "3:36", cover: SINGLE_AVIDAZEN_COVER, sub: "Fiona • Single" },
-      { t: "Dinner & a Movie", len: "3:18", cover: LP_COVER, sub: "Jessman Sterling" },
-      { t: "The Lucky Star", len: "3:42", cover: LP_COVER, sub: "Jessman Sterling" },
-      { t: "I Like to Pretend", len: "2:58", cover: LP_COVER, sub: "Jessman Sterling" },
-      { t: "Head of the Love Club", len: "3:25", cover: LP_COVER, sub: "Jessman Sterling" },
-      { t: "Drive Slow", len: "3:35", cover: EP_COVER, sub: "Second Guessing — EP" },
-      { t: "Weekend Plans", len: "3:06", cover: LP_COVER, sub: "Jessman Sterling" },
-      { t: "Paris, Country", len: "3:15", cover: LP_COVER, sub: "Jessman Sterling" }
+      { t: "avidazen", len: "3:36", cover: SINGLE_AVIDAZEN_COVER, sub: "Fiona (Lead Single)", plays: "41,280,000" },
+      { t: "Head of the Love Club", len: "3:25", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "36,910,000" },
+      { t: "Too Close to Call", len: "3:09", cover: EP_COVER, sub: "Second Guessing (EP)", plays: "33,440,000" },
+      { t: "Dinner & a Movie", len: "3:18", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "31,190,000" },
+      { t: "Drive Slow", len: "3:35", cover: EP_COVER, sub: "Second Guessing (EP)", plays: "28,760,000" },
+      { t: "The Lucky Star", len: "3:42", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "25,620,000" },
+      { t: "hush", len: "3:41", cover: EP_COVER, sub: "Second Guessing (EP)", plays: "22,150,000" },
+      { t: "Paris, Country", len: "3:15", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "19,840,000" },
+      { t: "Same Old Song", len: "3:09", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "17,930,000" },
+      { t: "Last Word", len: "3:50", cover: EP_COVER, sub: "Second Guessing (EP)", plays: "16,410,000" }
     ];
 
-    var CITIES = [
-      "Los Angeles, US", "New York, US", "London, UK", "Chicago, US", "Toronto, CA"
-    ];
+    var CITIES = ["Los Angeles, US", "New York, US", "London, UK", "Chicago, US", "Toronto, CA"];
 
     var RELEASES = [
       {
@@ -567,10 +587,13 @@
 
     function drawSongs() {
       var grid = document.getElementById("songGrid");
-      grid.innerHTML = TRACKS.slice(0, 8).map(function (tr, i) {
+      var topTen = TRACKS.slice(0, 10);
+      grid.innerHTML = topTen.map(function (tr, i) {
+        var metaLine = tr.plays ? (tr.plays + " plays • " + (tr.sub || "Jessman Sterling")) : (tr.sub || "Jessman Sterling");
         return '<div class="song-row' + (i === idx ? ' active' : '') + '" data-i="' + i + '">' +
+          '<div class="s-rank">' + (i + 1) + '</div>' +
           '<img class="s-art" src="' + (tr.cover || LP_COVER) + '" alt="' + tr.t + '" />' +
-          '<div style="min-width:0;"><div class="s-title">' + tr.t + '</div><div class="s-meta">' + (tr.sub || "Jessman Sterling") + '</div></div>' +
+          '<div style="min-width:0;"><div class="s-title">' + tr.t + '</div><div class="s-meta">' + metaLine + '</div></div>' +
           '<div class="s-len">' + tr.len + '</div></div>';
       }).join("");
       grid.querySelectorAll(".song-row").forEach(function (row) {
@@ -717,6 +740,7 @@
               if (up.indexOf("TOP SONGS") !== -1) { sec = "songs"; continue; }
               if (up.indexOf("TOP 5 CITIES") !== -1) { sec = "cities"; continue; }
               if (up.indexOf("EDITORS' NOTES") !== -1 || up.indexOf("EDITORS NOTES") !== -1) { sec = "notes"; continue; }
+
               if (sec === "profile" && row.length >= 4 && row[1] && row[1].toUpperCase() !== "ARTIST") {
                 applyArtistName(row[1]);
                 if (row[3]) document.getElementById("statMonthly").textContent = fmtNum(row[3]);
@@ -724,8 +748,18 @@
                 if (row[5]) document.getElementById("statShazams").textContent = fmtNum(row[5]);
               }
               if (sec === "songs" && /^\d+$/.test(row[1] || "") && row[2]) {
-                var m = SONG_META[row[2]] || { len: "3:20", cover: LP_COVER, sub: "Jessman Sterling" };
-                songs.push({ t: row[2], len: m.len, cover: m.cover, sub: m.sub });
+                var rank = Number(row[1]);
+                var title = row[2];
+                var m = SONG_META[title] || { len: "3:20", cover: LP_COVER, sub: row[3] || "Jessman Sterling" };
+                var playsRaw = row[4] ? fmtNum(row[4]) : "";
+                songs.push({
+                  rank: rank,
+                  t: title,
+                  len: m.len,
+                  cover: m.cover,
+                  sub: row[3] || m.sub,
+                  plays: playsRaw
+                });
               }
               if (sec === "cities" && /^\d+$/.test(row[1] || "") && row[2]) {
                 cities.push(row[2]);
@@ -742,9 +776,17 @@
                 }
               }
             }
-            if (songs.length) { TRACKS = songs; idx = 0; updatePlayerUI(); drawSongs(); }
+            if (songs.length) {
+              songs.sort(function (a, b) { return a.rank - b.rank; });
+              TRACKS = songs.slice(0, 10);
+              idx = 0;
+              updatePlayerUI();
+              drawSongs();
+              document.getElementById("topSongsSub").textContent = "Live Top 10 from Apple Music tab";
+            }
             if (cities.length) { CITIES = cities; drawCities(); }
             applyEditorsNotes();
+            document.getElementById("syncStatus").textContent = "Synced";
           })
           .catch(function () { attempt(i + 1); });
       }
@@ -794,4 +836,6 @@
     drawAlbums("all");
     updatePlayerUI();
     syncAppleSheet();
-  </script></body></html>
+  </script>
+</body>
+</html>
