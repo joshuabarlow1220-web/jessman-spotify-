@@ -399,4 +399,320 @@
           <div class="p-artist" id="pArtistName">Jessman Sterling</div>
         </div>
       </div>
-      <div class
+      <div class="p-center">
+        <div class="p-btns">
+          <button class="p-btn" id="prevBtn" type="button">&#9198;</button>
+          <button class="p-play" id="barPlay" type="button">&#9654;</button>
+          <button class="p-btn" id="nextBtn" type="button">&#9197;</button>
+        </div>
+        <div class="seek-wrap">
+          <span id="curTime">0:00</span>
+          <div class="bar" id="seekBar"><div class="bar-fill" id="barFill"></div></div>
+          <span id="totTime">3:36</span>
+        </div>
+      </div>
+      <div class="p-right">
+        <span>&#128266;</span>
+        <input class="vol" id="volRange" type="range" min="0" max="100" value="75" aria-label="Volume" />
+      </div>
+    </footer>
+  </div>
+
+  <div class="overlay" id="relOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <div id="relMeta" style="font-size:0.8rem;color:var(--sub);margin-bottom:4px;"></div>
+          <h3 id="relTitle"></h3>
+        </div>
+        <button class="close-btn" id="closeRelBtn" type="button">&times;</button>
+      </div>
+      <div class="modal-editor-note" id="relEditorNoteBox" style="display:none;">
+        <strong>Editors' Note</strong>
+        <span id="relEditorNoteText"></span>
+      </div>
+      <div class="modal-note" id="relNote"></div>
+      <button class="btn-play" id="modalPlayBtn" type="button" style="margin-bottom:12px;">&#9654; Play</button>
+      <ol class="rel-list" id="relTracks"></ol>
+      <form class="preadd-form" id="preaddForm" style="display:none;">
+        <input type="email" id="preaddEmail" placeholder="Email for Fiona Pre-Add alert" required />
+        <button class="btn-play" id="preaddSubmitBtn" type="submit">Pre-Add Fiona</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    var APPLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsBPF20Y8MmV8hglpyoiaMn_G80mOXbNdhEzmEaBWkP79LJFUGO77WiD3n6ipVFOB9z3Yfq1HT6Bf0/pub?gid=1448471849&single=true&output=csv";
+    var APPLE_GID = "1448471849";
+    var APPLE_GVIZ_FALLBACK = APPLE_GID
+      ? "https://docs.google.com/spreadsheets/d/1_fsB6OYTkSGSK2TDF858kHQiW_bU8pzeNZNdgHAXl0E/gviz/tq?tqx=out:csv&gid=" + APPLE_GID
+      : "";
+
+    var LP_COVER = "7f1a9b67.jpeg";
+    var EP_COVER = "2ec63884.jpeg";
+    var FIONA_COVER = "second-album.jpeg";
+    var SINGLE_AVIDAZEN_COVER = "avidazen-cover.jpeg";
+
+    var FIONA_LOCKED_TRACKS = {
+      "treason (intro)": 1, "Bad Thing": 1, "Sailor Moon": 1, "Dog Years": 1,
+      "Kiss Me, Connell": 1, "Good Morning, Mike": 1, "Chain Reaction": 1,
+      "Roll Away My Stone": 1, "Sunset Tower / You": 1, "Fiona": 1, "Cleats / Yes Ma'am": 1
+    };
+
+    var EDITORS_NOTES = {
+      "Jessman Sterling": document.getElementById("lpEditorNote").textContent,
+      "Second Guessing": document.getElementById("epEditorNote").textContent
+    };
+
+    var SONG_META = {
+      "avidazen": { len: "3:36", cover: SINGLE_AVIDAZEN_COVER, sub: "Fiona (Lead Single)", plays: "8,420,000" },
+      "The Lucky Star": { len: "3:42", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "24,150,000" },
+      "Dinner & a Movie": { len: "3:18", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "32,910,000" },
+      "Head of the Love Club": { len: "3:25", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "18,760,000" },
+      "Drive Slow": { len: "3:35", cover: EP_COVER, sub: "Second Guessing (EP)", plays: "842,000" },
+      "Paris, Country": { len: "3:15", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "12,450,000" },
+      "I Like to Pretend": { len: "2:58", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "20,310,000" },
+      "Done with the Day": { len: "3:31", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "10,150,000" },
+      "Weekend Plans": { len: "3:06", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "12,620,000" },
+      "Too Close to Call": { len: "3:09", cover: EP_COVER, sub: "Second Guessing (EP)", plays: "394,800" },
+      "hush": { len: "3:41", cover: EP_COVER, sub: "Second Guessing (EP)" },
+      "Same Old Song": { len: "3:09", cover: LP_COVER, sub: "Jessman Sterling (LP1)" },
+      "Last Word": { len: "3:50", cover: EP_COVER, sub: "Second Guessing (EP)" },
+      "My First Year as Batman": { len: "3:38", cover: LP_COVER, sub: "Jessman Sterling (LP1)" },
+      "Second Guessing": { len: "3:22", cover: EP_COVER, sub: "Second Guessing (EP)" },
+      "Overthinker": { len: "2:58", cover: EP_COVER, sub: "Second Guessing (EP)" }
+    };
+
+    var TRACKS = [
+      { t: "avidazen", len: "3:36", cover: SINGLE_AVIDAZEN_COVER, sub: "Fiona (Lead Single)", plays: "8,420,000 plays" },
+      { t: "The Lucky Star", len: "3:42", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "24,150,000 plays" },
+      { t: "Dinner & a Movie", len: "3:18", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "32,910,000 plays" },
+      { t: "Head of the Love Club", len: "3:25", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "18,760,000 plays" },
+      { t: "Drive Slow", len: "3:35", cover: EP_COVER, sub: "Second Guessing (EP)", plays: "842,000 plays" },
+      { t: "Paris, Country", len: "3:15", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "12,450,000 plays" },
+      { t: "I Like to Pretend", len: "2:58", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "20,310,000 plays" },
+      { t: "Done with the Day", len: "3:31", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "10,150,000 plays" },
+      { t: "Weekend Plans", len: "3:06", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "12,620,000 plays" },
+      { t: "Too Close to Call", len: "3:09", cover: EP_COVER, sub: "Second Guessing (EP)", plays: "394,800 plays" }
+    ];
+
+    var CITIES = ["Los Angeles, US", "New York, US", "London, UK", "Chicago, US", "Toronto, CA"];
+
+    var RELEASES = [
+      {
+        title: "Fiona",
+        meta: "June 21, 2024 • Pre-Add Album • 12 songs",
+        type: "album", img: FIONA_COVER, preaddGate: true,
+        tracks: [
+          "treason (intro)", "Bad Thing", "Sailor Moon", "avidazen",
+          "Dog Years", "Kiss Me, Connell", "Good Morning, Mike", "Chain Reaction",
+          "Roll Away My Stone", "Sunset Tower / You", "Fiona", "Cleats / Yes Ma'am"
+        ]
+      },
+      {
+        title: "Jessman Sterling",
+        meta: "2022 • Album • 13 songs, 45 min",
+        type: "album", img: LP_COVER, preaddGate: false,
+        tracks: [
+          "Dinner & a Movie", "The Lucky Star", "I Like to Pretend", "Done with the Day",
+          "Same Old Song", "Head of the Love Club", "Take You Down", "Full Moon",
+          "Paris, Country", "My First Year as Batman", "Million Times Over", "Paige & Poynt",
+          "Weekend Plans"
+        ]
+      },
+      {
+        title: "Second Guessing",
+        meta: "2023 • EP • 6 songs, 20 min",
+        type: "ep", img: EP_COVER, preaddGate: false,
+        tracks: ["Too Close to Call", "Second Guessing", "Drive Slow", "Overthinker", "hush", "Last Word"]
+      },
+      {
+        title: "avidazen",
+        meta: "Apr 26, 2024 • Single",
+        type: "ep", img: SINGLE_AVIDAZEN_COVER, preaddGate: false,
+        tracks: ["avidazen"]
+      }
+    ];
+
+    var idx = 0, playing = false, pct = 0, timer = null, modalReleaseIndex = 0;
+    var fionaPreadded = false;
+    try { fionaPreadded = localStorage.getItem("jessman_fiona_presaved_v1") === "1"; } catch (e) {}
+
+    function applyArtistName(name) {
+      var clean = String(name || "").trim();
+      if (!clean || /^\d+$/.test(clean)) return;
+      document.title = clean + " — Apple Music";
+      ["heroArtistName", "pArtistName"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = clean;
+      });
+      document.querySelectorAll(".js-artist-name").forEach(function (el) { el.textContent = clean; });
+    }
+
+    function applyEditorsNotes() {
+      var lp = EDITORS_NOTES["Jessman Sterling"];
+      var ep = EDITORS_NOTES["Second Guessing"];
+      if (lp) document.getElementById("lpEditorNote").textContent = lp;
+      if (ep) document.getElementById("epEditorNote").textContent = ep;
+    }
+
+    function parseMetricValue(val) {
+      var raw = String(val || "").trim();
+      if (!raw || /^\d{4}-\d{2}-\d{2}$/.test(raw)) return null;
+      var cleaned = raw.replace(/,/g, "");
+      var m = cleaned.match(/^(-?\d+(?:\.\d+)?)\s*([KMB])?$/i);
+      if (!m) return null;
+      var num = Number(m[1]);
+      if (isNaN(num)) return null;
+      var mult = m[2] ? ({ K: 1e3, M: 1e6, B: 1e9 }[m[2].toUpperCase()]) : 1;
+      return Math.round(num * mult);
+    }
+
+    function findColIndex(headerRow, candidates, fallback) {
+      if (!headerRow) return fallback;
+      for (var c = 0; c < headerRow.length; c++) {
+        var h = String(headerRow[c] || "").toLowerCase().trim();
+        for (var k = 0; k < candidates.length; k++) {
+          if (h === candidates[k] || h.indexOf(candidates[k]) !== -1) return c;
+        }
+      }
+      return fallback;
+    }
+
+    function toSeconds(mmss) {
+      var p = String(mmss || "3:00").split(":");
+      return (Number(p[0]) || 0) * 60 + (Number(p[1]) || 0);
+    }
+
+    function fmtTime(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      var m = Math.floor(sec / 60), s = sec % 60;
+      return m + ":" + (s < 10 ? "0" : "") + s;
+    }
+
+    function updatePlayerUI() {
+      var tr = TRACKS[idx];
+      if (!tr) return;
+      document.getElementById("pTitle").textContent = tr.t;
+      var art = document.getElementById("pArt");
+      art.src = tr.cover || LP_COVER;
+      art.alt = tr.t;
+      document.getElementById("barFill").style.width = pct + "%";
+      document.getElementById("curTime").textContent = fmtTime((pct / 100) * toSeconds(tr.len));
+      document.getElementById("totTime").textContent = tr.len;
+    }
+
+    function drawSongs() {
+      var grid = document.getElementById("songGrid");
+      var topTen = TRACKS.slice(0, 10);
+      grid.innerHTML = topTen.map(function (tr, i) {
+        var metaLine = tr.plays
+          ? (tr.plays + " • " + (tr.sub || "Jessman Sterling"))
+          : (tr.sub || "Jessman Sterling");
+        return '<div class="song-row' + (i === idx ? ' active' : '') + '" data-i="' + i + '">' +
+          '<div class="s-rank">' + (i + 1) + '</div>' +
+          '<img class="s-art" src="' + (tr.cover || LP_COVER) + '" alt="' + tr.t + '" />' +
+          '<div style="min-width:0;"><div class="s-title">' + tr.t + '</div><div class="s-meta">' + metaLine + '</div></div>' +
+          '<div class="s-len">' + tr.len + '</div></div>';
+      }).join("");
+      grid.querySelectorAll(".song-row").forEach(function (row) {
+        row.addEventListener("click", function () {
+          idx = Number(row.getAttribute("data-i"));
+          pct = 0; updatePlayerUI(); drawSongs();
+          if (!playing) togglePlay();
+        });
+      });
+    }
+
+    function drawAlbums(filter) {
+      var grid = document.getElementById("albumGrid");
+      var list = RELEASES.filter(function (r) { return filter === "all" || r.type === filter; });
+      grid.innerHTML = list.map(function (r) {
+        var realIdx = RELEASES.indexOf(r);
+        return '<article class="album-card" data-rel="' + realIdx + '">' +
+          '<div class="cover-wrap"><img src="' + r.img + '" alt="' + r.title + '" /></div>' +
+          '<h3>' + r.title + '</h3><p>' + r.meta + '</p></article>';
+      }).join("");
+      grid.querySelectorAll("[data-rel]").forEach(function (card) {
+        card.addEventListener("click", function () { openRelease(Number(card.getAttribute("data-rel"))); });
+      });
+    }
+
+    function drawCities() {
+      document.getElementById("cityChips").innerHTML = CITIES.map(function (c) {
+        return '<span class="city-chip">' + c + '</span>';
+      }).join("");
+    }
+
+    function playTrackByName(name) {
+      var found = TRACKS.findIndex(function (t) { return t.t === name; });
+      if (found === -1) {
+        var m = SONG_META[name] || { len: "3:20", cover: LP_COVER, sub: "Jessman Sterling" };
+        TRACKS.unshift({ t: name, len: m.len, cover: m.cover, sub: m.sub, plays: m.plays ? (m.plays + " plays") : "" });
+        found = 0;
+      }
+      idx = found; pct = 0; updatePlayerUI(); drawSongs();
+      if (!playing) togglePlay();
+    }
+
+    function openRelease(i) {
+      var r = RELEASES[i];
+      if (!r) return;
+      modalReleaseIndex = i;
+      document.getElementById("relTitle").textContent = r.title;
+      document.getElementById("relMeta").textContent = r.meta;
+
+      var noteBox = document.getElementById("relEditorNoteBox");
+      var noteText = document.getElementById("relEditorNoteText");
+      if (EDITORS_NOTES[r.title]) {
+        noteText.textContent = EDITORS_NOTES[r.title];
+        noteBox.style.display = "block";
+      } else {
+        noteBox.style.display = "none";
+      }
+
+      var relNote = document.getElementById("relNote");
+      var formEl = document.getElementById("preaddForm");
+      var playBtn = document.getElementById("modalPlayBtn");
+      var subBtn = document.getElementById("preaddSubmitBtn");
+
+      if (r.preaddGate) {
+        relNote.textContent = fionaPreadded
+          ? "Pre-Added. Only avidazen is playable until Fiona releases; LP1 and EP stay playable."
+          : "Pre-Add release: only avidazen is playable. All other Fiona tracks are locked until release.";
+        formEl.style.display = "flex";
+        subBtn.textContent = fionaPreadded ? "Pre-Added" : "Pre-Add Fiona";
+        playBtn.textContent = "▶ Play avidazen";
+      } else {
+        relNote.textContent = "All tracks on this release are available to play.";
+        formEl.style.display = "none";
+        playBtn.textContent = "▶ Play Release";
+      }
+
+      document.getElementById("relTracks").innerHTML = r.tracks.map(function (name, n) {
+        var m = SONG_META[name] || { len: "3:20" };
+        var locked = !!(r.preaddGate && FIONA_LOCKED_TRACKS[name]);
+        return '<li class="' + (locked ? 'locked' : '') + '" data-song="' + name.replace(/"/g, "&quot;") + '" data-locked="' + (locked ? '1' : '0') + '">' +
+          '<span>' + (n + 1) + '. ' + name + (locked ? '<span class="lock-pill">Pre-Add</span>' : '') + '</span>' +
+          '<span style="color:var(--sub);font-variant-numeric:tabular-nums;">' + (locked ? 'Locked' : m.len) + '</span></li>';
+      }).join("");
+
+      document.querySelectorAll("[data-song]").forEach(function (li) {
+        li.addEventListener("click", function () {
+          if (li.getAttribute("data-locked") === "1") {
+            relNote.textContent = '"' + li.getAttribute("data-song") + '" is locked on Fiona. Use Pre-Add below.';
+            return;
+          }
+          var s = li.getAttribute("data-song");
+          document.getElementById("relOverlay").classList.remove("open");
+          playTrackByName(s);
+        });
+      });
+      document.getElementById("relOverlay").classList.add("open");
+    }
+
+    function togglePlay() {
+      playing = !playing;
+      document.getElementById("heroPlay").innerHTML = playing ? "&#10074;&#10074; Pause" : "&#9654; Play";
+      document.getElementById("barPlay").innerHTML = playing ? "&#10074;&#10074;" : "&#9654;";
+      if (playing)
