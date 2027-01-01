@@ -368,7 +368,7 @@
             <article class="note-card">
               <div class="note-kicker">Album (Pre-Add) &bull; June 21, 2024</div>
               <h3>Fiona</h3>
-              <p id="fionaEditorNote">Pre-save Fiona ahead of its June 21, 2024 release to unlock the full album the moment it drops.</p>
+              <p id="fionaEditorNote">Pre-add Fiona ahead of its June 21, 2024 release to unlock the full album the moment it drops.</p>
             </article>
             <article class="note-card">
               <div class="note-kicker">Album &bull; 2022</div>
@@ -398,9 +398,9 @@
 
     <footer class="player">
       <div class="p-left">
-        <img class="p-art" id="pArt" src="avidazen-cover.jpeg" alt="avidazen" />
+        <img class="p-art" id="pArt" src="second-album.jpeg" alt="Bad Thing" />
         <div style="min-width:0;">
-          <div class="p-title" id="pTitle">avidazen</div>
+          <div class="p-title" id="pTitle">Bad Thing</div>
           <div class="p-artist" id="pArtistName">Jessman Sterling</div>
         </div>
       </div>
@@ -413,7 +413,7 @@
         <div class="seek-wrap">
           <span id="curTime">0:00</span>
           <div class="bar" id="seekBar"><div class="bar-fill" id="barFill"></div></div>
-          <span id="totTime">3:36</span>
+          <span id="totTime">3:22</span>
         </div>
       </div>
       <div class="p-right">
@@ -459,7 +459,7 @@
     var SINGLE_AVIDAZEN_COVER = "avidazen-cover.jpeg";
 
     var FIONA_LOCKED_TRACKS = {
-      "treason (intro)": 1, "Bad Thing": 1, "Sailor Moon": 1, "Dog Years": 1,
+      "treason (intro)": 1, "Sailor Moon": 1, "Dog Years": 1,
       "Kiss Me, Connell": 1, "Good Morning, Mike": 1, "Chain Reaction": 1,
       "Roll Away My Stone": 1, "Sunset Tower / You": 1, "Fiona": 1, "Cleats / Yes Ma'am": 1
     };
@@ -471,6 +471,7 @@
     };
 
     var SONG_META = {
+      "Bad Thing": { len: "3:22", cover: FIONA_COVER, sub: "Fiona (Second Single)", plays: "6,180,000" },
       "avidazen": { len: "3:36", cover: SINGLE_AVIDAZEN_COVER, sub: "Fiona (Lead Single)", plays: "8,420,000" },
       "The Lucky Star": { len: "3:42", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "24,150,000" },
       "Dinner & a Movie": { len: "3:18", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "32,910,000" },
@@ -490,6 +491,7 @@
     };
 
     var TRACKS = [
+      { t: "Bad Thing", len: "3:22", cover: FIONA_COVER, sub: "Fiona (Second Single)", plays: "6,180,000 plays" },
       { t: "avidazen", len: "3:36", cover: SINGLE_AVIDAZEN_COVER, sub: "Fiona (Lead Single)", plays: "8,420,000 plays" },
       { t: "The Lucky Star", len: "3:42", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "24,150,000 plays" },
       { t: "Dinner & a Movie", len: "3:18", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "32,910,000 plays" },
@@ -498,8 +500,7 @@
       { t: "Paris, Country", len: "3:15", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "12,450,000 plays" },
       { t: "I Like to Pretend", len: "2:58", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "20,310,000 plays" },
       { t: "Done with the Day", len: "3:31", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "10,150,000 plays" },
-      { t: "Weekend Plans", len: "3:06", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "12,620,000 plays" },
-      { t: "Too Close to Call", len: "3:09", cover: EP_COVER, sub: "Second Guessing (EP)", plays: "394,800 plays" }
+      { t: "Weekend Plans", len: "3:06", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "12,620,000 plays" }
     ];
 
     var CITIES = ["Los Angeles, US", "New York, US", "London, UK", "Chicago, US", "Toronto, CA"];
@@ -533,6 +534,12 @@
         tracks: ["Too Close to Call", "Second Guessing", "Drive Slow", "Overthinker", "hush", "Last Word"]
       },
       {
+        title: "Bad Thing",
+        meta: "May 31, 2024 • Single",
+        type: "ep", img: FIONA_COVER, preaddGate: false,
+        tracks: ["Bad Thing"]
+      },
+      {
         title: "avidazen",
         meta: "Apr 26, 2024 • Single",
         type: "ep", img: SINGLE_AVIDAZEN_COVER, preaddGate: false,
@@ -559,15 +566,9 @@
       var fiona = EDITORS_NOTES["Fiona"];
       var lp = EDITORS_NOTES["Jessman Sterling"];
       var ep = EDITORS_NOTES["Second Guessing"];
-      if (fiona && document.getElementById("fionaEditorNote")) {
-        document.getElementById("fionaEditorNote").textContent = fiona;
-      }
-      if (lp && document.getElementById("lpEditorNote")) {
-        document.getElementById("lpEditorNote").textContent = lp;
-      }
-      if (ep && document.getElementById("epEditorNote")) {
-        document.getElementById("epEditorNote").textContent = ep;
-      }
+      if (fiona && document.getElementById("fionaEditorNote")) document.getElementById("fionaEditorNote").textContent = fiona;
+      if (lp && document.getElementById("lpEditorNote")) document.getElementById("lpEditorNote").textContent = lp;
+      if (ep && document.getElementById("epEditorNote")) document.getElementById("epEditorNote").textContent = ep;
     }
 
     function parseMetricValue(val) {
@@ -620,9 +621,7 @@
       var grid = document.getElementById("songGrid");
       var topTen = TRACKS.slice(0, 10);
       grid.innerHTML = topTen.map(function (tr, i) {
-        var metaLine = tr.plays
-          ? (tr.plays + " • " + (tr.sub || "Jessman Sterling"))
-          : (tr.sub || "Jessman Sterling");
+        var metaLine = tr.plays ? (tr.plays + " • " + (tr.sub || "Jessman Sterling")) : (tr.sub || "Jessman Sterling");
         return '<div class="song-row' + (i === idx ? ' active' : '') + '" data-i="' + i + '">' +
           '<div class="s-rank">' + (i + 1) + '</div>' +
           '<img class="s-art" src="' + (tr.cover || LP_COVER) + '" alt="' + tr.t + '" />' +
@@ -692,11 +691,11 @@
 
       if (r.preaddGate) {
         relNote.textContent = fionaPreadded
-          ? "Pre-Added. Only avidazen is playable until Fiona releases; LP1 and EP stay playable."
-          : "Pre-Add release: only avidazen is playable. All other Fiona tracks are locked until release.";
+          ? "Pre-Added. Only avidazen and Bad Thing are playable until Fiona releases; LP1 and EP stay playable."
+          : "Pre-Add release: only avidazen and Bad Thing are playable. All other Fiona tracks are locked until release.";
         formEl.style.display = "flex";
         subBtn.textContent = fionaPreadded ? "Pre-Added" : "Pre-Add Fiona";
-        playBtn.textContent = "▶ Play avidazen";
+        playBtn.textContent = "▶ Play Bad Thing";
       } else {
         relNote.textContent = "All tracks on this release are available to play.";
         formEl.style.display = "none";
@@ -762,11 +761,7 @@
       var urls = [APPLE_SHEET_CSV_URL, APPLE_GVIZ_FALLBACK].filter(Boolean);
       if (!urls.length) return;
       function attempt(i) {
-        if (i >= urls.length) {
-          var badge = document.getElementById("syncStatus");
-          if (badge) badge.textContent = "Default Chart";
-          return;
-        }
+        if (i >= urls.length) return;
         var fetchUrl = urls[i] + (urls[i].indexOf("?") !== -1 ? "&" : "?") + "_=" + Date.now();
         fetch(fetchUrl, { cache: "no-store" })
           .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
@@ -816,12 +811,13 @@
                     : (m.plays ? (m.plays + " plays") : "");
                   var noteText = String(row[subCol] || "").trim();
                   var cleanSub = (/^\d{4}-\d{2}-\d{2}$/.test(noteText) || !noteText) ? m.sub : noteText;
+                  var resolvedCover = title === "avidazen" ? SINGLE_AVIDAZEN_COVER : (title === "Bad Thing" ? FIONA_COVER : m.cover);
 
                   songs.push({
                     rank: rankNum,
                     t: title,
                     len: m.len,
-                    cover: m.cover,
+                    cover: resolvedCover,
                     sub: cleanSub,
                     plays: playsLabel
                   });
@@ -829,9 +825,7 @@
               }
 
               if (sec === "cities") {
-                var cityCandidate = row.find(function (cell) {
-                  return /,\s*(US|UK|CA|AU)\b/i.test(cell || "");
-                });
+                var cityCandidate = row.find(function (cell) { return /,\s*(US|UK|CA|AU)\b/i.test(cell || ""); });
                 if (cityCandidate) cities.push(cityCandidate.trim());
               }
 
@@ -840,13 +834,9 @@
                 if (joined.length >= 2) {
                   var key = joined[0].toLowerCase();
                   var noteBody = joined[joined.length - 1];
-                  if (key.indexOf("fiona") !== -1 && noteBody.length > 10) {
-                    EDITORS_NOTES["Fiona"] = noteBody;
-                  } else if (key.indexOf("jessman sterling") !== -1 && noteBody.length > 20) {
-                    EDITORS_NOTES["Jessman Sterling"] = noteBody;
-                  } else if (key.indexOf("second guessing") !== -1 && noteBody.length > 20) {
-                    EDITORS_NOTES["Second Guessing"] = noteBody;
-                  }
+                  if (key.indexOf("fiona") !== -1 && noteBody.length > 10) EDITORS_NOTES["Fiona"] = noteBody;
+                  else if (key.indexOf("jessman sterling") !== -1 && noteBody.length > 20) EDITORS_NOTES["Jessman Sterling"] = noteBody;
+                  else if (key.indexOf("second guessing") !== -1 && noteBody.length > 20) EDITORS_NOTES["Second Guessing"] = noteBody;
                 }
               }
             }
@@ -891,14 +881,14 @@
     document.getElementById("modalPlayBtn").addEventListener("click", function () {
       var rel = RELEASES[modalReleaseIndex];
       document.getElementById("relOverlay").classList.remove("open");
-      if (rel) playTrackByName(rel.preaddGate ? "avidazen" : rel.tracks[0]);
+      if (rel) playTrackByName(rel.preaddGate ? "Bad Thing" : rel.tracks[0]);
     });
     document.getElementById("preaddForm").addEventListener("submit", function (e) {
       e.preventDefault();
       fionaPreadded = true;
       try { localStorage.setItem("jessman_fiona_presaved_v1", "1"); } catch (err) {}
       document.getElementById("preaddSubmitBtn").textContent = "Pre-Added";
-      document.getElementById("relNote").textContent = "Pre-Added. Only avidazen is playable until Fiona releases; LP1 and EP stay playable.";
+      document.getElementById("relNote").textContent = "Pre-Added. Only avidazen and Bad Thing are playable until Fiona releases; LP1 and EP stay playable.";
       this.reset();
     });
     document.querySelectorAll("[data-open-rel]").forEach(function (el) {
