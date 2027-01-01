@@ -160,11 +160,16 @@
     }
     .about-rank {
       position: absolute; top: 20px; right: 20px;
-      width: 78px; height: 78px; border-radius: 50%; background: #0d72ea;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      background: rgba(18, 18, 18, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+      text-align: left;
+      backdrop-filter: blur(8px);
     }
-    .about-rank strong { font-size: 1.25rem; line-height: 1; }
-    .about-rank small { font-size: 0.62rem; text-transform: uppercase; }
+    .about-rank strong { font-size: 1.15rem; line-height: 1.1; }
+    .about-rank small { font-size: 0.72rem; color: var(--sub); text-transform: uppercase; letter-spacing: 0.04em; }
     .about-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
     .about-card p { max-width: 600px; font-size: 0.9rem; color: rgba(255,255,255,0.9); line-height: 1.5; }
 
@@ -524,6 +529,23 @@
       document.querySelectorAll(".js-artist-name").forEach(function (el) { el.textContent = clean; });
     }
 
+    function extractWorldRank(row) {
+      for (var c = 0; c < row.length - 1; c++) {
+        var lbl = String(row[c] || "").toLowerCase();
+        if (lbl.indexOf("world rank") !== -1 || lbl.indexOf("in the world") !== -1) {
+          var labeled = String(row[c + 1] || "").replace(/[^0-9]/g, "");
+          if (labeled) return labeled;
+        }
+      }
+      var direct = String((row && row[5]) || "").replace(/[^0-9]/g, "");
+      if (direct && Number(direct) > 0 && Number(direct) < 1000000) return direct;
+      for (var i = 5; i < row.length; i++) {
+        var m = String(row[i] || "").trim().match(/^#?\s*(\d{1,6})\s*(?:in the world)?$/i);
+        if (m) return m[1];
+      }
+      return "192";
+    }
+
     function fmtNum(v) {
       var n = Number(String(v || "").replace(/[^0-9.-]/g, ""));
       return (!v || isNaN(n)) ? String(v || "") : n.toLocaleString("en-US");
@@ -707,8 +729,7 @@
                     document.getElementById("modMonthly").textContent = ml;
                   }
                   if (row[4]) document.getElementById("modFollowers").textContent = fmtNum(row[4]);
-                  var rankVal = String(row[5] || "").replace(/[^0-9]/g, "");
-                  document.getElementById("aboutRank").textContent = "#" + (rankVal || "192");
+                  document.getElementById("aboutRank").textContent = "#" + extractWorldRank(row);
                 }
               }
 
