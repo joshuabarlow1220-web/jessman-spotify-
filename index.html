@@ -1,25 +1,27 @@
-<!doctype html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jessman Sterling | Spotify</title>
   <style>
     :root {
-      --black: #000000;
-      --bg: #121212;
-      --elevated: #181818;
+      --bg: #000000;
+      --panel: #121212;
+      --panel-elev: #181818;
       --hover: #282828;
-      --green: #1db954;
-      --green-bright: #1ed760;
       --text: #ffffff;
       --sub: #b3b3b3;
-      --line: rgba(255, 255, 255, 0.08);
+      --green: #1db954;
+      --green-hover: #1ed760;
+      --line: rgba(255, 255, 255, 0.1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
     body {
-      background: var(--black);
+      background: var(--bg);
       color: var(--text);
-      font-family: "CircularSp", "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Circular", "Helvetica Neue", Helvetica, Arial, sans-serif;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -29,339 +31,308 @@
     .app {
       display: grid;
       grid-template-columns: 280px minmax(0, 1fr);
-      grid-template-rows: minmax(0, 1fr) 82px;
+      grid-template-rows: minmax(0, 1fr) 80px;
       gap: 8px;
       padding: 8px;
       height: 100vh;
     }
 
     .sidebar { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
-    .side-box { background: var(--bg); border-radius: 8px; padding: 8px 12px; }
-    .side-nav { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-    .side-nav li a {
-      display: flex; align-items: center; gap: 18px; padding: 10px 12px;
-      border-radius: 6px; font-weight: 700; font-size: 0.94rem; color: var(--sub);
+    .side-box { background: var(--panel); border-radius: 8px; padding: 12px; }
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .nav-list a, .nav-btn {
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 10px; border-radius: 6px; font-size: 0.92rem; font-weight: 700;
+      color: var(--sub); background: none; border: none; width: 100%; text-align: left;
     }
-    .side-nav li a:hover, .side-nav li a.active { color: var(--text); }
-    .side-icon { width: 22px; text-align: center; font-size: 1.08rem; }
+    .nav-list a:hover, .nav-list a.active, .nav-btn:hover { color: var(--text); background: var(--panel-elev); }
 
-    .library { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-    .lib-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 12px; color: var(--sub); font-weight: 700; font-size: 0.94rem; }
-    .lib-list { overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
-    .lib-item { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 6px; cursor: pointer; }
-    .lib-item:hover { background: rgba(255,255,255,0.06); }
-    .lib-item.active { background: rgba(255,255,255,0.09); }
-    .lib-thumb {
-      width: 48px; height: 48px; border-radius: 4px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 0.78rem; object-fit: cover;
+    .lib-box { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
+    .lib-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px 12px; color: var(--sub); font-size: 0.9rem; font-weight: 700; }
+    .lib-item {
+      display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 6px;
+      cursor: pointer; background: none; border: none; width: 100%; text-align: left; color: var(--text);
     }
-    .lib-thumb.round { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #dfcbb9 0%, #7c6152 55%, #1a1614 100%); }
-    .lib-thumb.liked { background: linear-gradient(135deg, #450af5, #c4efd9); font-size: 1.05rem; }
-    .lib-thumb.lp { background: linear-gradient(155deg, #d9c3b2, #6f5243 60%, #231b17); }
-    .lib-thumb.ep { background: linear-gradient(155deg, #b8c2cc, #4d5964 60%, #1d2328); }
-    .lib-thumb.single { background: linear-gradient(155deg, #e3e3e3, #6f6f6f 60%, #1a1a1a); }
-    .lib-thumb.single[alt="avidazen"] { object-position: 65% 25%; }
-    .lib-meta { min-width: 0; }
-    .lib-title { font-size: 0.92rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .lib-sub { font-size: 0.8rem; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lib-item:hover, .lib-item.active { background: var(--hover); }
+    .lib-item img { width: 46px; height: 46px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
+    .lib-item img.round { border-radius: 50%; }
+    .lib-item img[alt="avidazen"] { object-position: 65% 25%; }
+    .lib-title { font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lib-sub { font-size: 0.76rem; color: var(--sub); }
 
-    .main-view { background: var(--bg); border-radius: 8px; overflow-y: auto; position: relative; min-height: 0; }
-    .main-view::-webkit-scrollbar { width: 10px; }
-    .main-view::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); }
+    .switch-apple { margin-top: auto; padding: 10px; border-top: 1px solid var(--line); }
+    .switch-apple a {
+      display: block; text-align: center; font-size: 0.8rem; font-weight: 700;
+      padding: 8px; border-radius: 999px; background: #fa243c; color: #fff;
+    }
+    .switch-apple a:hover { background: #ff3b52; }
 
+    .main { background: var(--panel); border-radius: 8px; overflow-y: auto; min-height: 0; position: relative; }
     .topbar {
-      position: sticky; top: 0; z-index: 20; height: 64px; padding: 0 24px;
+      position: sticky; top: 0; z-index: 20; height: 60px; padding: 0 24px;
       display: flex; align-items: center; justify-content: space-between;
-      background: rgba(52, 42, 37, 0.88); backdrop-filter: blur(12px);
+      background: rgba(18, 18, 18, 0.86); backdrop-filter: blur(12px);
     }
-    .nav-arrows { display: flex; gap: 8px; }
-    .arrow-btn {
-      width: 32px; height: 32px; border-radius: 50%; border: none;
-      background: rgba(0,0,0,0.62); color: #fff; font-size: 1rem;
-      display: inline-flex; align-items: center; justify-content: center;
+    .sync-badge {
+      font-size: 0.72rem; color: var(--sub); background: rgba(255,255,255,0.08);
+      padding: 4px 10px; border-radius: 999px;
     }
-    .top-user {
-      width: 32px; height: 32px; border-radius: 50%; border: 2px solid #000;
-      background: #282828; color: #fff; font-size: 0.72rem; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
+    .sync-badge.live { color: #000; background: var(--green); font-weight: 700; }
 
     .hero {
-      margin-top: -64px; padding: 132px 28px 28px; min-height: 300px;
+      position: relative;
+      min-height: 310px;
+      padding: 96px 28px 24px;
       background:
-        linear-gradient(180deg, rgba(24, 20, 18, 0.25) 0%, rgba(24, 20, 18, 0.72) 60%, #181412 100%),
-        var(--hero-bg, linear-gradient(180deg, #5d4a3f 0%, #3a2f29 58%, #211c19 100%));
-      background-size: cover; background-position: center 25%;
-      display: flex; align-items: flex-end; gap: 24px;
+        linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.72) 100%),
+        var(--hero-bg, linear-gradient(135deg, #3a3a3c, #121212));
+      background-size: cover;
+      background-position: center 25%;
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;
     }
-    .verified { display: inline-flex; align-items: center; gap: 7px; font-size: 0.86rem; font-weight: 500; margin-bottom: 6px; }
-    .check {
-      width: 22px; height: 22px; border-radius: 50%; background: #3d91f4; color: #fff;
-      font-size: 0.72rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+    .verified { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; }
+    .verified-dot {
+      width: 18px; height: 18px; border-radius: 50%; background: #3d91f4; color: #fff;
+      font-size: 0.7rem; display: inline-flex; align-items: center; justify-content: center;
     }
-    .hero h1 { font-size: clamp(2.8rem, 6.2vw, 5.4rem); font-weight: 900; letter-spacing: -0.04em; line-height: 0.98; margin-bottom: 16px; }
-    .monthly { font-size: 0.98rem; font-weight: 500; }
+    .hero h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+    .hero-listeners { font-size: 0.96rem; color: rgba(255,255,255,0.92); margin-top: 4px; }
 
-    .content { background: linear-gradient(180deg, rgba(24, 20, 18, 0.95) 0%, var(--bg) 220px); padding: 20px 28px 56px; }
-    .actions { display: flex; align-items: center; gap: 20px; margin-bottom: 26px; }
-    .play-big {
-      width: 56px; height: 56px; border-radius: 50%; border: none;
-      background: var(--green); color: #000; font-size: 1.2rem;
+    .content { padding: 20px 28px 48px; background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, var(--panel) 180px); }
+    .actions { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .btn-play-big {
+      width: 54px; height: 54px; border-radius: 50%; border: none;
+      background: var(--green); color: #000; font-size: 1.25rem;
       display: inline-flex; align-items: center; justify-content: center;
     }
-    .play-big:hover { background: var(--green-bright); transform: scale(1.04); }
-    .follow-btn {
-      background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.42);
+    .btn-play-big:hover { background: var(--green-hover); transform: scale(1.04); }
+    .btn-follow {
+      background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.45);
       border-radius: 999px; padding: 7px 18px; font-size: 0.84rem; font-weight: 700;
     }
-    .follow-btn:hover { border-color: #fff; }
-    .more-dots { background: none; border: none; color: var(--sub); font-size: 1.5rem; letter-spacing: 0.12em; }
+    .btn-follow:hover { border-color: #fff; }
 
-    .top-grid { margin-bottom: 42px; }
-    h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px; }
-    .track-row {
-      display: grid; grid-template-columns: 28px 42px minmax(0, 1.8fr) minmax(96px, 0.8fr) 28px 48px;
-      gap: 14px; align-items: center; height: 54px; padding: 0 12px; border-radius: 4px; cursor: pointer;
+    .sec { margin-bottom: 34px; }
+    .sec h2 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
+
+    .pop-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr); gap: 28px; align-items: start; }
+    .track-list { display: flex; flex-direction: column; gap: 2px; }
+    .t-row {
+      display: grid; grid-template-columns: 28px 40px minmax(0, 1fr) auto 52px;
+      gap: 12px; align-items: center; padding: 8px 10px; border-radius: 6px; cursor: pointer;
     }
-    .track-row:hover { background: rgba(255,255,255,0.1); }
-    .track-row.active .t-name { color: var(--green); }
-    .t-idx { color: var(--sub); text-align: right; font-variant-numeric: tabular-nums; font-size: 0.94rem; }
-    .t-art {
-      width: 40px; height: 40px; border-radius: 4px;
-      background: linear-gradient(155deg, #d9c3b2, #6f5243 60%, #231b17);
-      display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800; object-fit: cover;
-    }
+    .t-row:hover { background: rgba(255,255,255,0.1); }
+    .t-row.active .t-title { color: var(--green); }
+    .t-idx { color: var(--sub); text-align: right; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+    .t-art { width: 40px; height: 40px; border-radius: 4px; object-fit: cover; }
     .t-art[alt="avidazen"] { object-position: 65% 25%; }
-    .t-name { font-size: 0.96rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .t-plays, .t-len { color: var(--sub); font-size: 0.86rem; text-align: right; font-variant-numeric: tabular-nums; }
-    .heart { background: none; border: none; color: transparent; font-size: 1rem; line-height: 1; }
-    .track-row:hover .heart, .heart.saved { color: var(--sub); }
-    .heart.saved { color: var(--green); }
-    .see-more { margin-top: 10px; background: none; border: none; color: var(--sub); font-size: 0.86rem; font-weight: 700; padding: 6px 12px; }
-    .see-more:hover { color: #fff; }
+    .t-title { font-size: 0.94rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .t-streams { font-size: 0.84rem; color: var(--sub); font-variant-numeric: tabular-nums; }
+    .t-len { font-size: 0.84rem; color: var(--sub); text-align: right; font-variant-numeric: tabular-nums; }
 
-    .disc-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
-    .show-all { background: none; border: none; color: var(--sub); font-size: 0.84rem; font-weight: 700; }
-    .show-all:hover { text-decoration: underline; }
-    .rel-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .pick-card { background: var(--panel-elev); border-radius: 10px; padding: 14px; cursor: pointer; }
+    .pick-card:hover { background: var(--hover); }
+    .pick-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; color: var(--sub); margin-bottom: 10px; }
+    .pick-body { display: flex; gap: 12px; align-items: center; }
+    .pick-body img { width: 76px; height: 76px; border-radius: 6px; object-fit: cover; }
+
+    .rel-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .rel-tab {
-      background: var(--elevated); color: var(--text); border: 1px solid var(--line);
+      background: rgba(255,255,255,0.08); color: #fff; border: none;
       border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; font-weight: 700;
     }
-    .rel-tab.active { background: var(--green); color: #000; border-color: var(--green); }
-    .chips { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-    .chip { background: rgba(255,255,255,0.08); color: #fff; border: none; border-radius: 999px; padding: 7px 14px; font-size: 0.84rem; font-weight: 500; }
-    .chip.active { background: #fff; color: #000; }
+    .rel-tab.active { background: #fff; color: #000; }
 
-    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-bottom: 44px; }
-    .card { background: var(--elevated); border-radius: 8px; padding: 16px; cursor: pointer; transition: background 0.18s ease; }
-    .card:hover { background: var(--hover); }
-    .cover-wrap { position: relative; aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden; margin-bottom: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
-    .cover { width: 100%; height: 100%; display: flex; align-items: flex-end; padding: 12px; font-size: 0.84rem; font-weight: 800; object-fit: cover; }
-    .c-lp { background: linear-gradient(155deg, #d9c3b2 0%, #7c5c4c 55%, #231b17 100%); }
-    .c-ep { background: linear-gradient(155deg, #b8c2cc 0%, #4d5964 58%, #1d2328 100%); }
-    .c-ds { background: linear-gradient(155deg, #6b7d8c 0%, #2d3740 60%, #14191d 100%); }
-    .c-tc { background: linear-gradient(155deg, #8e9ba6 0%, #3d4852 60%, #191e22 100%); }
-    .c-av { background: linear-gradient(155deg, #d8d8d8 0%, #646464 58%, #191919 100%); }
-    .card-play {
-      position: absolute; right: 8px; bottom: 8px; width: 46px; height: 46px; border-radius: 50%; border: none;
-      background: var(--green); color: #000; font-size: 1rem; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 8px 16px rgba(0,0,0,0.4); opacity: 0; transform: translateY(6px); transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-    .card:hover .card-play { opacity: 1; transform: translateY(0); }
-    .card h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card p { font-size: 0.84rem; color: var(--sub); }
+    .album-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .album-card { background: var(--panel-elev); padding: 14px; border-radius: 8px; cursor: pointer; }
+    .album-card:hover { background: var(--hover); }
+    .cover-wrap { position: relative; aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden; margin-bottom: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+    .cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .album-card h3 { font-size: 0.94rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .album-card p { font-size: 0.8rem; color: var(--sub); margin-top: 3px; }
 
     .about-card {
-      position: relative; max-width: 780px; min-height: 340px; border-radius: 8px; overflow: hidden; cursor: pointer;
+      position: relative; min-height: 300px; border-radius: 10px; overflow: hidden;
       background:
-        linear-gradient(180deg, rgba(0,0,0,0.14) 0%, rgba(0,0,0,0.82) 100%),
-        var(--about-bg, radial-gradient(circle at 25% 25%, #8f7465 0%, #3a2f29 52%, #191614 100%));
-      background-size: cover; background-position: center 22%;
-      display: flex; flex-direction: column; justify-content: flex-end; padding: 36px;
+        linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.82) 100%),
+        url("fiona-spotify-about.jpeg") center / cover no-repeat;
+      padding: 28px; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer;
     }
-    .about-ml { font-size: 0.98rem; font-weight: 700; margin-bottom: 10px; }
-    .about-bio { font-size: 0.94rem; color: rgba(255,255,255,0.92); line-height: 1.5; max-width: 560px; }
-    .about-photo { width: 100%; border-radius: 6px; object-fit: cover; margin-bottom: 14px; border: 1px solid var(--line); }
+    .about-rank {
+      position: absolute; top: 20px; right: 20px;
+      width: 78px; height: 78px; border-radius: 50%; background: #0d72ea;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+    .about-rank strong { font-size: 1.25rem; line-height: 1; }
+    .about-rank small { font-size: 0.62rem; text-transform: uppercase; }
+    .about-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .about-card p { max-width: 600px; font-size: 0.9rem; color: rgba(255,255,255,0.9); line-height: 1.5; }
 
     .player {
-      grid-column: 1 / -1; background: var(--black);
-      display: grid; grid-template-columns: minmax(200px, 1fr) minmax(260px, 1.4fr) minmax(180px, 1fr);
-      align-items: center; padding: 0 12px; gap: 16px;
+      grid-column: 1 / -1; background: #000;
+      display: grid; grid-template-columns: minmax(180px, 1fr) minmax(240px, 1.4fr) minmax(160px, 1fr);
+      align-items: center; padding: 0 16px; gap: 16px;
     }
-    .p-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
-    .p-art { width: 54px; height: 54px; border-radius: 4px; flex-shrink: 0; background: linear-gradient(155deg, #d9c3b2, #6f5243 60%, #231b17); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; object-fit: cover; }
+    .p-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .p-art { width: 52px; height: 52px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
     .p-art[alt="avidazen"] { object-position: 65% 25%; }
-    .p-info { min-width: 0; }
-    .p-title { font-size: 0.88rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .p-artist { font-size: 0.74rem; color: var(--sub); }
-    .p-heart { background: none; border: none; color: var(--sub); font-size: 1rem; margin-left: 6px; }
-    .p-heart.saved { color: var(--green); }
-    .p-center { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .p-title { font-size: 0.88rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p-artist { font-size: 0.75rem; color: var(--sub); }
+    .p-center { display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .p-btns { display: flex; align-items: center; gap: 18px; }
-    .p-icon { background: none; border: none; color: var(--sub); font-size: 0.96rem; }
-    .p-icon.on { color: var(--green); }
-    .p-play { width: 32px; height: 32px; border-radius: 50%; border: none; background: #fff; color: #000; font-size: 0.82rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
-    .seek-wrap { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 520px; font-size: 0.68rem; color: var(--sub); font-variant-numeric: tabular-nums; }
-    .bar { flex: 1; height: 4px; background: #4d4d4d; border-radius: 999px; cursor: pointer; }
-    .bar-fill { height: 100%; width: 0%; background: #fff; border-radius: 999px; }
-    .bar:hover .bar-fill { background: var(--green); }
-    .p-right { display: flex; align-items: center; justify-content: flex-end; gap: 10px; color: var(--sub); font-size: 0.86rem; }
-    .vol-range { width: 92px; accent-color: var(--green); cursor: pointer; }
+    .p-btn { background: none; border: none; color: var(--sub); font-size: 1rem; }
+    .p-btn:hover { color: #fff; }
+    .p-play {
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: #fff; color: #000; font-size: 0.82rem;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .seek-wrap { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 460px; font-size: 0.7rem; color: var(--sub); font-variant-numeric: tabular-nums; }
+    .bar { flex: 1; height: 4px; background: rgba(255,255,255,0.22); border-radius: 999px; cursor: pointer; }
+    .bar-fill { height: 100%; width: 0%; background: var(--green); border-radius: 999px; }
+    .p-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; color: var(--sub); }
+    .vol { width: 92px; accent-color: var(--green); }
 
-    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 60; }
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 60;
+    }
     .overlay.open { display: flex; }
-    .modal { background: #282828; border-radius: 8px; width: min(680px, 100%); max-height: 85vh; overflow-y: auto; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.65); }
-    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
-    .modal-head h3 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; }
-    .close-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: rgba(0,0,0,0.45); color: #fff; font-size: 1.15rem; flex-shrink: 0; }
-    .about-modal-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; }
-    .stat-num { font-size: 1.9rem; font-weight: 800; line-height: 1.1; }
-    .stat-lbl { font-size: 0.82rem; color: var(--sub); margin-bottom: 16px; }
-    .city-row { margin-bottom: 12px; }
-    .city-row strong { display: block; font-size: 0.9rem; }
-    .city-row span { font-size: 0.8rem; color: var(--sub); }
-    .rel-list { list-style: none; }
+    .modal {
+      background: #181818; color: #fff; border-radius: 12px;
+      width: min(680px, 100%); max-height: 86vh; overflow-y: auto; padding: 26px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.65);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+    .modal-head h3 { font-size: 1.65rem; font-weight: 800; }
+    .close-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: rgba(255,255,255,0.12); color: #fff; font-size: 1.2rem; }
+    .rel-list { list-style: none; margin-top: 10px; }
     .rel-list li {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 10px 12px; border-radius: 6px; font-size: 0.92rem; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 10px; border-radius: 6px; border-bottom: 1px solid var(--line);
+      font-size: 0.9rem; cursor: pointer;
     }
-    .rel-list li:hover { background: rgba(255,255,255,0.09); }
-    .rel-list li.locked { opacity: 0.56; }
-    .rel-sub { font-size: 0.78rem; color: var(--sub); }
-    .rel-meta { text-align: right; color: var(--sub); font-variant-numeric: tabular-nums; font-size: 0.84rem; white-space: nowrap; }
+    .rel-list li:hover { background: rgba(255,255,255,0.08); }
+    .rel-list li.locked { opacity: 0.45; }
     .lock-pill {
-      display: inline-block; margin-left: 8px; font-size: 0.68rem; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--sub); border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 999px; padding: 2px 8px;
+      margin-left: 8px; font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--green); border: 1px solid rgba(29,185,84,0.45); border-radius: 999px; padding: 1px 7px;
     }
-    .modal-play-all {
-      background: var(--green); color: #000; border: none; border-radius: 999px;
-      padding: 9px 20px; font-size: 0.84rem; font-weight: 700; margin-bottom: 14px;
-    }
-    .modal-note { font-size: 0.86rem; color: var(--sub); margin-bottom: 12px; }
-    .presave-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .presave-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
     .presave-form input {
       flex: 1; min-width: 200px; padding: 9px 12px; border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.2); background: #141414; color: #fff;
+      border: 1px solid var(--line); background: #242424; color: #fff;
     }
+    .btn-green {
+      background: var(--green); color: #000; border: none; border-radius: 999px;
+      padding: 9px 18px; font-size: 0.85rem; font-weight: 700;
+    }
+    .mod-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+    .mod-stat { background: #242424; border-radius: 8px; padding: 12px; }
+    .mod-stat strong { font-size: 1.35rem; display: block; }
+    .mod-stat span { font-size: 0.78rem; color: var(--sub); }
+    .city-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; color: var(--sub); }
 
     @media (max-width: 960px) {
       .app { grid-template-columns: 1fr; }
       .sidebar { display: none; }
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .about-modal-grid { grid-template-columns: 1fr; }
+      .pop-grid { grid-template-columns: 1fr; }
+      .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .player { grid-template-columns: 1fr auto; }
       .p-right { display: none; }
     }
-  </style></head><body>
+  </style>
+</head>
+<body>
   <div class="app">
     <aside class="sidebar">
       <div class="side-box">
-        <ul class="side-nav">
-          <li><a href="#" class="active"><span class="side-icon">&#8962;</span> Home</a></li>
-          <li><a href="#"><span class="side-icon">&#128269;</span> Search</a></li>
+        <ul class="nav-list">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#discogSec">Search</a></li>
         </ul>
       </div>
-      <div class="side-box library">
+      <div class="side-box lib-box">
         <div class="lib-head"><span>Your Library</span><span>+</span></div>
-        <div class="lib-list">
-          <div class="lib-item" id="libLiked">
-            <div class="lib-thumb liked">&#9829;</div>
-            <div class="lib-meta">
-              <div class="lib-title">Liked Songs</div>
-              <div class="lib-sub" id="likedCount">Playlist &bull; 0 songs</div>
-            </div>
-          </div>
-          <div class="lib-item active">
-            <div class="lib-thumb round" id="libAvatar">JS</div>
-            <div class="lib-meta">
-              <div class="lib-title" id="libArtistName">Jessman Sterling</div>
-              <div class="lib-sub">Artist</div>
-            </div>
-          </div>
-          <div class="lib-item" data-open-rel="0">
-            <div class="lib-thumb single" id="libSingle"></div>
-            <div class="lib-meta">
-              <div class="lib-title">Fiona (Pre-Save)</div>
-              <div class="lib-sub">Album &bull; avidazen out</div>
-            </div>
-          </div>
-          <div class="lib-item" data-open-rel="1">
-            <div class="lib-thumb lp" id="libLp"></div>
-            <div class="lib-meta">
-              <div class="lib-title">Jessman Sterling</div>
-              <div class="lib-sub">Album &bull; <span class="js-artist-name">Jessman Sterling</span></div>
-            </div>
-          </div>
-          <div class="lib-item" data-open-rel="2">
-            <div class="lib-thumb ep" id="libEp"></div>
-            <div class="lib-meta">
-              <div class="lib-title">Second Guessing</div>
-              <div class="lib-sub">EP &bull; <span class="js-artist-name">Jessman Sterling</span></div>
-            </div>
-          </div>
+        <button class="lib-item active" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+          <img class="round" src="7f1a9b67.jpeg" alt="Jessman Sterling" />
+          <div style="min-width:0;"><div class="lib-title" id="libArtistName">Jessman Sterling</div><div class="lib-sub">Artist</div></div>
+        </button>
+        <button class="lib-item" data-open-rel="0" type="button">
+          <img src="second-album.jpeg" alt="Fiona" />
+          <div style="min-width:0;"><div class="lib-title">Fiona (Pre-Save)</div><div class="lib-sub">Album &bull; 2 singles out</div></div>
+        </button>
+        <button class="lib-item" data-open-rel="1" type="button">
+          <img src="7f1a9b67.jpeg" alt="Jessman Sterling LP" />
+          <div style="min-width:0;"><div class="lib-title">Jessman Sterling</div><div class="lib-sub">Album &bull; 2022</div></div>
+        </button>
+        <button class="lib-item" data-open-rel="2" type="button">
+          <img src="2ec63884.jpeg" alt="Second Guessing" />
+          <div style="min-width:0;"><div class="lib-title">Second Guessing</div><div class="lib-sub">EP &bull; 2023</div></div>
+        </button>
+        <div class="switch-apple">
+          <a href="apple-music.html">Open Apple Music Page</a>
         </div>
       </div>
     </aside>
 
-    <main class="main-view">
+    <main class="main">
       <div class="topbar">
-        <div class="nav-arrows">
-          <button class="arrow-btn" type="button" aria-label="Go back">&#8249;</button>
-          <button class="arrow-btn" type="button" aria-label="Go forward">&#8250;</button>
-        </div>
-        <div class="top-user" title="Listener">J</div>
+        <span class="sync-badge" id="syncBadge">Default Chart</span>
+        <a href="apple-music.html" style="font-size:0.8rem;font-weight:700;color:#fa243c;">Apple Music &rarr;</a>
       </div>
 
       <section class="hero" id="heroBanner">
-        <div>
-          <div class="verified"><span class="check">&#10003;</span> Verified Artist</div>
-          <h1 id="heroArtistName">Jessman Sterling</h1>
-          <div class="monthly"><span id="heroListeners">29,480,000</span> monthly listeners</div>
-        </div>
+        <div class="verified"><span class="verified-dot">&#10003;</span> Verified Artist</div>
+        <h1 id="heroArtistName">Jessman Sterling</h1>
+        <div class="hero-listeners"><span id="heroListeners">42,810,000</span> monthly listeners</div>
       </section>
 
       <div class="content">
         <div class="actions">
-          <button class="play-big" id="heroPlay" type="button" aria-label="Play">&#9654;</button>
-          <button class="follow-btn" id="followBtn" type="button">Follow</button>
-          <button class="more-dots" type="button" aria-label="More options">&bull;&bull;&bull;</button>
+          <button class="btn-play-big" id="heroPlay" type="button">&#9654;</button>
+          <button class="btn-follow" id="followBtn" type="button">Follow</button>
+          <button class="btn-follow" data-open-rel="0" type="button">Pre-Save Fiona</button>
         </div>
 
-        <div class="top-grid">
-          <section>
-            <h2>Popular</h2>
-            <div id="trackRows"></div>
-            <button class="see-more" id="moreBtn" type="button">See more</button>
-          </section>
-        </div>
-
-        <section>
-          <div class="disc-head">
-            <h2>Discography</h2>
-            <button class="show-all" id="showAllBtn" type="button">Show all</button>
+        <section class="sec">
+          <div class="pop-grid">
+            <div>
+              <h2>Popular</h2>
+              <div class="track-list" id="trackList"></div>
+            </div>
+            <div>
+              <h2>Artist Pick</h2>
+              <div class="pick-card" data-open-rel="3">
+                <div class="pick-pill">Posted By <span class="js-artist-name">Jessman Sterling</span></div>
+                <div class="pick-body">
+                  <img src="second-album.jpeg" alt="Bad Thing" />
+                  <div>
+                    <div style="font-weight:700;font-size:0.95rem;">Bad Thing</div>
+                    <div style="font-size:0.8rem;color:var(--sub);">Single &bull; Out Now (from Fiona)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="rel-tabs" id="relTabs">
-            <button class="rel-tab active" data-view="artist" type="button">Artist Page</button>
-            <button class="rel-tab" data-view="fiona" type="button">Fiona (Pre-Save)</button>
-            <button class="rel-tab" data-view="lp" type="button">Jessman Sterling (LP)</button>
-            <button class="rel-tab" data-view="ep" type="button">Second Guessing (EP)</button>
-          </div>
-          <div class="chips">
-            <button class="chip active" data-filter="all" type="button">Popular releases</button>
-            <button class="chip" data-filter="album" type="button">Albums</button>
-            <button class="chip" data-filter="ep" type="button">Singles and EPs</button>
-          </div>
-          <div class="grid" id="discGrid"></div>
         </section>
 
-        <section>
+        <section class="sec" id="discogSec">
+          <h2>Discography</h2>
+          <div class="rel-tabs" id="relTabs">
+            <button class="rel-tab active" data-filter="all" type="button">Popular releases</button>
+            <button class="rel-tab" data-filter="album" type="button">Albums</button>
+            <button class="rel-tab" data-filter="ep" type="button">Singles and EPs</button>
+          </div>
+          <div class="album-grid" id="albumGrid"></div>
+        </section>
+
+        <section class="sec">
           <h2>About</h2>
           <div class="about-card" id="aboutCard">
-            <div class="about-ml"><span id="aboutListeners">29,480,000</span> monthly listeners</div>
-            <p class="about-bio">A man who swore off tour romances, then gave his Sterling reputation a stress test. Signal Records / Columbia Records.</p>
+            <div class="about-rank"><strong id="aboutRank">#192</strong><small>in the world</small></div>
+            <h3><span id="aboutListeners">42,810,000</span> monthly listeners</h3>
+            <p>A man who swore off tour romances, then gave his Sterling reputation a stress test. Signal Records / Columbia Records.</p>
           </div>
         </section>
       </div>
@@ -369,75 +340,62 @@
 
     <footer class="player">
       <div class="p-left">
-        <div class="p-art" id="pArt">JS</div>
-        <div class="p-info">
-          <div class="p-title" id="pTitle">avidazen</div>
+        <img class="p-art" id="pArt" src="second-album.jpeg" alt="Bad Thing" />
+        <div style="min-width:0;">
+          <div class="p-title" id="pTitle">Bad Thing</div>
           <div class="p-artist" id="pArtistName">Jessman Sterling</div>
         </div>
-        <button class="p-heart" id="pHeart" type="button" aria-label="Save to Liked Songs">&#9825;</button>
       </div>
-
       <div class="p-center">
         <div class="p-btns">
-          <button class="p-icon" id="shuffleBtn" type="button" title="Shuffle">&#128256;</button>
-          <button class="p-icon" id="prevBtn" type="button" title="Previous">&#9198;</button>
-          <button class="p-play" id="barPlay" type="button" title="Play">&#9654;</button>
-          <button class="p-icon" id="nextBtn" type="button" title="Next">&#9197;</button>
-          <button class="p-icon" id="repeatBtn" type="button" title="Repeat">&#128257;</button>
+          <button class="p-btn" id="prevBtn" type="button">&#9198;</button>
+          <button class="p-play" id="barPlay" type="button">&#9654;</button>
+          <button class="p-btn" id="nextBtn" type="button">&#9197;</button>
         </div>
         <div class="seek-wrap">
           <span id="curTime">0:00</span>
           <div class="bar" id="seekBar"><div class="bar-fill" id="barFill"></div></div>
-          <span id="totTime">3:36</span>
+          <span id="totTime">3:22</span>
         </div>
       </div>
-
       <div class="p-right">
         <span>&#128266;</span>
-        <input class="vol-range" id="volRange" type="range" min="0" max="100" value="72" aria-label="Volume" />
+        <input class="vol" id="volRange" type="range" min="0" max="100" value="75" aria-label="Volume" />
       </div>
     </footer>
   </div>
 
-  <div class="overlay" id="aboutOverlay" aria-hidden="true">
+  <div class="overlay" id="relOverlay">
     <div class="modal" role="dialog" aria-modal="true">
       <div class="modal-head">
-        <h3 id="aboutModalTitle">Jessman Sterling</h3>
-        <button class="close-btn" data-close="aboutOverlay" type="button">&times;</button>
-      </div>
-      <div class="about-modal-grid">
         <div>
-          <img class="about-photo" src="fiona-spotify-about.jpeg" alt="Jessman Sterling in knight helmet for Fiona" />
-          <div class="stat-num" id="modFollowers">9,842,000</div>
-          <div class="stat-lbl">Followers</div>
-          <div class="stat-num" id="modMonthly">29,480,000</div>
-          <div class="stat-lbl">Monthly Listeners</div>
-          <div id="modCities"></div>
+          <div id="relMeta" style="font-size:0.8rem;color:var(--sub);margin-bottom:4px;"></div>
+          <h3 id="relTitle"></h3>
         </div>
-        <div style="font-size:0.94rem;color:rgba(255,255,255,0.88);line-height:1.65;">
-          <p style="margin-bottom:14px;">A man who swore off tour romances, then gave his Sterling reputation a stress test.</p>
-          <p>Following his debut album <em><span class="js-artist-name">Jessman Sterling</span></em> (June 10, 2022) and the six-track EP <em>Second Guessing</em> (October 20, 2023), he releases music through Signal Records / Columbia Records—anchored by the lead single <em>avidazen</em> (April 26, 2024).</p>
-        </div>
+        <button class="close-btn" id="closeRelBtn" type="button">&times;</button>
       </div>
+      <div id="relNote" style="font-size:0.85rem;color:var(--sub);margin-bottom:12px;"></div>
+      <button class="btn-green" id="modalPlayBtn" type="button">&#9654; Play</button>
+      <ol class="rel-list" id="relTracks"></ol>
+      <form class="presave-form" id="presaveForm" style="display:none;">
+        <input type="email" id="presaveEmail" placeholder="Email for Fiona Pre-Save alert" required />
+        <button class="btn-green" id="presaveSubmitBtn" type="submit">Pre-Save Fiona</button>
+      </form>
     </div>
   </div>
 
-  <div class="overlay" id="relOverlay" aria-hidden="true">
+  <div class="overlay" id="aboutOverlay">
     <div class="modal" role="dialog" aria-modal="true">
       <div class="modal-head">
-        <div>
-          <div id="relMeta" style="font-size:0.82rem;color:var(--sub);margin-bottom:4px;"></div>
-          <h3 id="relTitle"></h3>
-        </div>
-        <button class="close-btn" data-close="relOverlay" type="button">&times;</button>
+        <h3 id="aboutModalTitle">Jessman Sterling</h3>
+        <button class="close-btn" id="closeAboutBtn" type="button">&times;</button>
       </div>
-      <div class="modal-note" id="relNote"></div>
-      <button class="modal-play-all" id="modalPlayBtn" type="button">&#9654; Play Available</button>
-      <ol class="rel-list" id="relTracks"></ol>
-      <form class="presave-form" id="presaveForm" style="display:none;">
-        <input type="email" id="presaveEmail" placeholder="Email for Fiona pre-save alert" required />
-        <button class="modal-play-all" id="presaveSubmitBtn" type="submit" style="margin-bottom:0;">Pre-Save Fiona</button>
-      </form>
+      <div class="mod-stats">
+        <div class="mod-stat"><strong id="modMonthly">42,810,000</strong><span>Monthly Listeners</span></div>
+        <div class="mod-stat"><strong id="modFollowers">12,450,000</strong><span>Followers</span></div>
+      </div>
+      <h4 style="margin-bottom:8px;">Top 5 Cities</h4>
+      <ul class="city-list" id="modCities"></ul>
     </div>
   </div>
 
@@ -449,21 +407,6 @@
     var EP_COVER = "2ec63884.jpeg";
     var FIONA_COVER = "second-album.jpeg";
     var SINGLE_AVIDAZEN_COVER = "avidazen-cover.jpeg";
-    var ABOUT_COVER = "fiona-spotify-about.jpeg";
-
-    var FIONA_LOCKED_TRACKS = {
-      "treason (intro)": 1,
-      "Bad Thing": 1,
-      "Sailor Moon": 1,
-      "Dog Years": 1,
-      "Kiss Me, Connell": 1,
-      "Good Morning, Mike": 1,
-      "Chain Reaction": 1,
-      "Roll Away My Stone": 1,
-      "Sunset Tower / You": 1,
-      "Fiona": 1,
-      "Cleats / Yes Ma'am": 1
-    };
 
     var EP_TRACK_TITLES = {
       "Too Close to Call": true,
@@ -474,115 +417,52 @@
       "Last Word": true
     };
 
-    var SINGLE_COVERS = {
-      "avidazen": SINGLE_AVIDAZEN_COVER
-    };
-
-    var MEDIA = {
-      avatar: "7f1a9b67.jpeg",
-      banner: "jessman-spotify-banner.jpeg",
-      about: ABOUT_COVER,
-      lp1: LP_COVER,
-      ep1: EP_COVER,
-      fiona: FIONA_COVER,
-      avidazen: SINGLE_AVIDAZEN_COVER,
-      doneWithTheDay: "single-done-with-the-day.jpeg",
-      dinnerAndAMovie: "single-dinner-and-a-movie.jpeg"
+    var FIONA_LOCKED_TRACKS = {
+      "treason (intro)": 1, "Sailor Moon": 1, "Dog Years": 1,
+      "Kiss Me, Connell": 1, "Good Morning, Mike": 1, "Chain Reaction": 1,
+      "Roll Away My Stone": 1, "Sunset Tower / You": 1, "Fiona": 1, "Cleats / Yes Ma'am": 1
     };
 
     var SONG_META = {
-      "avidazen": { len: "3:36", plays: "—", credits: "Liam Holloway, Julian Bunetta, Amy Allen", era: "SINGLE", cover: SINGLE_AVIDAZEN_COVER },
-      "treason (intro)": { len: "1:58", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
-      "Bad Thing": { len: "3:22", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
-      "Sailor Moon": { len: "3:18", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
-      "Dog Years": { len: "4:18", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
-      "Kiss Me, Connell": { len: "3:26", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
-      "Good Morning, Mike": { len: "3:31", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
-      "Chain Reaction": { len: "3:14", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
-      "Roll Away My Stone": { len: "4:09", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
-      "Sunset Tower / You": { len: "4:24", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
-      "Fiona": { len: "3:56", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
-      "Cleats / Yes Ma'am": { len: "4:02", plays: "Pre-Save", credits: "Fiona Era", era: "FIONA", cover: FIONA_COVER },
-      "Dinner & a Movie": { len: "3:18", plays: "59,840,000", credits: "Liam Holloway, Amy Allen", era: "LP", cover: LP_COVER },
-      "The Lucky Star": { len: "3:42", plays: "43,620,000", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
-      "I Like to Pretend": { len: "2:58", plays: "37,510,000", credits: "Ian Kirkpatrick", era: "LP", cover: LP_COVER },
-      "Head of the Love Club": { len: "3:25", plays: "34,680,000", credits: "Amy Allen, Ian Kirkpatrick", era: "LP", cover: LP_COVER },
-      "Weekend Plans": { len: "3:06", plays: "23,310,000", credits: "Liam Holloway, Ian Kirkpatrick", era: "LP", cover: LP_COVER },
-      "Paris, Country": { len: "3:15", plays: "23,040,000", credits: "Thomas Hull, Kid Harpoon", era: "LP", cover: LP_COVER },
-      "Done with the Day": { len: "3:31", plays: "18,790,000", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
-      "My First Year as Batman": { len: "3:38", plays: "18,210,000", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
-      "Same Old Song": { len: "3:09", plays: "16,540,000", credits: "Thomas Hull, Kid Harpoon", era: "LP", cover: LP_COVER },
-      "Drive Slow": { len: "3:35", plays: "15,420,000", credits: "Thomas Hull, Kid Harpoon", era: "EP", cover: EP_COVER },
-      "Million Times Over": { len: "3:47", plays: "15,140,000", credits: "Liam Holloway, Amy Allen", era: "LP", cover: LP_COVER },
-      "Take You Down": { len: "3:51", plays: "13,890,000", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
-      "Full Moon": { len: "4:04", plays: "12,950,000", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
-      "Paige & Poynt": { len: "4:12", plays: "11,860,000", credits: "Liam Holloway", era: "LP", cover: LP_COVER },
-      "Too Close to Call": { len: "3:09", plays: "684,200", credits: "Liam Holloway, Amy Allen", era: "EP", cover: EP_COVER },
-      "Second Guessing": { len: "3:22", plays: "592,400", credits: "Liam Holloway", era: "EP", cover: EP_COVER },
-      "Overthinker": { len: "2:58", plays: "342,600", credits: "Ian Kirkpatrick", era: "EP", cover: EP_COVER },
-      "hush": { len: "3:41", plays: "268,400", credits: "Liam Holloway", era: "EP", cover: EP_COVER },
-      "Last Word": { len: "3:50", plays: "229,100", credits: "Liam Holloway", era: "EP", cover: EP_COVER }
+      "Bad Thing": { len: "3:22", cover: FIONA_COVER },
+      "avidazen": { len: "3:36", cover: SINGLE_AVIDAZEN_COVER },
+      "Dinner & a Movie": { len: "3:18", cover: LP_COVER },
+      "The Lucky Star": { len: "3:42", cover: LP_COVER },
+      "I Like to Pretend": { len: "2:58", cover: LP_COVER },
+      "Head of the Love Club": { len: "3:25", cover: LP_COVER },
+      "Done with the Day": { len: "3:31", cover: LP_COVER },
+      "Weekend Plans": { len: "3:06", cover: LP_COVER },
+      "Paris, Country": { len: "3:15", cover: LP_COVER },
+      "Same Old Song": { len: "3:09", cover: LP_COVER },
+      "My First Year as Batman": { len: "3:38", cover: LP_COVER },
+      "Drive Slow": { len: "3:35", cover: EP_COVER },
+      "Too Close to Call": { len: "3:09", cover: EP_COVER },
+      "Second Guessing": { len: "3:22", cover: EP_COVER },
+      "Overthinker": { len: "2:58", cover: EP_COVER },
+      "hush": { len: "3:41", cover: EP_COVER },
+      "Last Word": { len: "3:50", cover: EP_COVER }
     };
 
-    var currentArtistName = "Jessman Sterling";
-
-    function applyArtistName(name) {
-      var clean = String(name || "").trim();
-      if (!clean) return;
-      currentArtistName = clean;
-      document.title = clean + " | Spotify";
-      var ids = ["heroArtistName", "libArtistName", "pArtistName", "aboutModalTitle"];
-      for (var i = 0; i < ids.length; i++) {
-        var el = document.getElementById(ids[i]);
-        if (el) el.textContent = clean;
-      }
-      document.querySelectorAll(".js-artist-name").forEach(function (el) {
-        el.textContent = clean;
-      });
-    }
-
-    function buildTrack(title, plays, len) {
-      if (SINGLE_COVERS[title]) {
-        return { t: title, s: plays, l: len, era: "SINGLE", cover: SINGLE_COVERS[title] };
-      }
-      var isEp = !!EP_TRACK_TITLES[title];
-      return {
-        t: title,
-        s: plays,
-        l: len,
-        era: isEp ? "EP" : "LP",
-        cover: isEp ? EP_COVER : LP_COVER
-      };
-    }
-
     var TRACKS = [
-      buildTrack("avidazen", "—", "3:36"),
-      buildTrack("Dinner & a Movie", "59,840,000", "3:18"),
-      buildTrack("The Lucky Star", "43,620,000", "3:42"),
-      buildTrack("I Like to Pretend", "37,510,000", "2:58"),
-      buildTrack("Head of the Love Club", "34,680,000", "3:25"),
-      buildTrack("Weekend Plans", "23,310,000", "3:06"),
-      buildTrack("Paris, Country", "23,040,000", "3:15"),
-      buildTrack("Done with the Day", "18,790,000", "3:31"),
-      buildTrack("My First Year as Batman", "18,210,000", "3:38"),
-      buildTrack("Same Old Song", "16,540,000", "3:09"),
-      buildTrack("Drive Slow", "15,420,000", "3:35")
+      { t: "Bad Thing", streams: "18,420,000", len: "3:22", cover: FIONA_COVER },
+      { t: "avidazen", streams: "41,280,000", len: "3:36", cover: SINGLE_AVIDAZEN_COVER },
+      { t: "Dinner & a Movie", streams: "128,450,000", len: "3:18", cover: LP_COVER },
+      { t: "The Lucky Star", streams: "96,320,000", len: "3:42", cover: LP_COVER },
+      { t: "I Like to Pretend", streams: "74,110,000", len: "2:58", cover: LP_COVER },
+      { t: "Head of the Love Club", streams: "65,890,000", len: "3:25", cover: LP_COVER },
+      { t: "Drive Slow", streams: "52,440,000", len: "3:35", era: "EP", cover: EP_COVER },
+      { t: "Done with the Day", streams: "44,210,000", len: "3:31", cover: LP_COVER },
+      { t: "Too Close to Call", streams: "38,760,000", len: "3:09", era: "EP", cover: EP_COVER },
+      { t: "Weekend Plans", streams: "35,190,000", len: "3:06", cover: LP_COVER }
     ];
 
-    var CITIES = [
-      { city: "Los Angeles, US", listeners: "5,020,000" },
-      { city: "New York, US", listeners: "4,215,000" },
-      { city: "London, UK", listeners: "3,260,000" },
-      { city: "Chicago, US", listeners: "2,780,000" },
-      { city: "Toronto, CA", listeners: "2,340,000" }
-    ];
+    var CITIES = ["Los Angeles, US", "New York, US", "London, UK", "Chicago, US", "Toronto, CA"];
 
     var RELEASES = [
       {
         title: "Fiona",
         meta: "June 21, 2024 • Pre-Save Album • 12 songs",
-        type: "album", cls: "c-av", label: "FIONA", img: MEDIA.fiona,
-        presaveGate: true,
+        type: "album", img: FIONA_COVER, presaveGate: true,
         tracks: [
           "treason (intro)", "Bad Thing", "Sailor Moon", "avidazen",
           "Dog Years", "Kiss Me, Connell", "Good Morning, Mike", "Chain Reaction",
@@ -592,8 +472,7 @@
       {
         title: "Jessman Sterling",
         meta: "2022 • Album • 13 songs, 45 min",
-        type: "album", cls: "c-lp", label: "JESSMAN STERLING", img: MEDIA.lp1,
-        presaveGate: false,
+        type: "album", img: LP_COVER, presaveGate: false,
         tracks: [
           "Dinner & a Movie", "The Lucky Star", "I Like to Pretend", "Done with the Day",
           "Same Old Song", "Head of the Love Club", "Take You Down", "Full Moon",
@@ -604,82 +483,45 @@
       {
         title: "Second Guessing",
         meta: "2023 • EP • 6 songs, 20 min",
-        type: "ep", cls: "c-ep", label: "SECOND GUESSING", img: MEDIA.ep1,
-        presaveGate: false,
+        type: "ep", img: EP_COVER, presaveGate: false,
         tracks: ["Too Close to Call", "Second Guessing", "Drive Slow", "Overthinker", "hush", "Last Word"]
+      },
+      {
+        title: "Bad Thing",
+        meta: "May 31, 2024 • Single",
+        type: "ep", img: FIONA_COVER, presaveGate: false,
+        tracks: ["Bad Thing"]
       },
       {
         title: "avidazen",
         meta: "Apr 26, 2024 • Single",
-        type: "ep", cls: "c-av", label: "AVIDAZEN", img: MEDIA.avidazen,
-        presaveGate: false,
+        type: "ep", img: SINGLE_AVIDAZEN_COVER, presaveGate: false,
         tracks: ["avidazen"]
-      },
-      {
-        title: "Dinner & a Movie",
-        meta: "2022 • Single",
-        type: "ep", cls: "c-ds", label: "DINNER & A MOVIE", img: MEDIA.dinnerAndAMovie,
-        presaveGate: false,
-        tracks: ["Dinner & a Movie"]
-      },
-      {
-        title: "Done with the Day",
-        meta: "2022 • Single",
-        type: "ep", cls: "c-tc", label: "DONE WITH THE DAY", img: MEDIA.doneWithTheDay,
-        presaveGate: false,
-        tracks: ["Done with the Day"]
       }
     ];
 
-    var expanded = false, idx = 0, playing = false, shuffle = false, repeat = false;
-    var pct = 0, timer = null, saved = {}, modalReleaseIndex = 0;
+    var idx = 0, playing = false, pct = 0, timer = null, modalReleaseIndex = 0;
     var fionaPresaved = false;
     try { fionaPresaved = localStorage.getItem("jessman_fiona_presaved_v1") === "1"; } catch (e) {}
 
-    function isFionaLocked(rel, trackName) {
-      return !!(rel && rel.presaveGate && FIONA_LOCKED_TRACKS[trackName]);
-    }
-
     function getTrackCover(track) {
-      if (!track) return LP_COVER;
-      if (track.cover) return track.cover;
-      if (SINGLE_COVERS[track.t]) return SINGLE_COVERS[track.t];
-      if (track.era === "EP" || EP_TRACK_TITLES[track.t]) return EP_COVER;
+      if (track && track.cover) return track.cover;
+      var name = track ? (track.t || track.title) : "";
+      if (name === "avidazen") return SINGLE_AVIDAZEN_COVER;
+      if (name === "Bad Thing") return FIONA_COVER;
+      if (track && (track.era === "EP" || EP_TRACK_TITLES[name])) return EP_COVER;
       return LP_COVER;
     }
 
-    function syncPlayerArt(track) {
-      var src = getTrackCover(track);
-      var artEl = document.getElementById("pArt");
-      if (!artEl) return;
-      if (artEl.tagName === "IMG") {
-        artEl.src = src;
-        artEl.alt = (track && track.t) || "Album cover";
-      } else {
-        artEl.outerHTML = '<img class="p-art" id="pArt" src="' + src + '" alt="' + ((track && track.t) || "Album cover") + '" />';
-      }
-    }
-
-    function applyMedia() {
-      if (MEDIA.banner) {
-        document.getElementById("heroBanner").style.setProperty("--hero-bg", 'url("' + MEDIA.banner + '")');
-      }
-      if (MEDIA.about) {
-        document.getElementById("aboutCard").style.setProperty("--about-bg", 'url("' + MEDIA.about + '")');
-      }
-      if (MEDIA.avatar) {
-        document.getElementById("libAvatar").outerHTML = '<img class="lib-thumb round" src="' + MEDIA.avatar + '" alt="' + currentArtistName + '" />';
-      }
-      if (MEDIA.fiona) {
-        document.getElementById("libSingle").outerHTML = '<img class="lib-thumb single" src="' + MEDIA.fiona + '" alt="Fiona" />';
-      }
-      if (MEDIA.lp1) {
-        document.getElementById("libLp").outerHTML = '<img class="lib-thumb lp" src="' + MEDIA.lp1 + '" alt="" />';
-      }
-      if (MEDIA.ep1) {
-        document.getElementById("libEp").outerHTML = '<img class="lib-thumb ep" src="' + MEDIA.ep1 + '" alt="" />';
-      }
-      syncPlayerArt(TRACKS[idx]);
+    function applyArtistName(name) {
+      var clean = String(name || "").trim();
+      if (!clean) return;
+      document.title = clean + " | Spotify";
+      ["heroArtistName", "libArtistName", "pArtistName", "aboutModalTitle"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = clean;
+      });
+      document.querySelectorAll(".js-artist-name").forEach(function (el) { el.textContent = clean; });
     }
 
     function fmtNum(v) {
@@ -698,120 +540,65 @@
       return m + ":" + (s < 10 ? "0" : "") + s;
     }
 
-    function updateProgressUI() {
-      var tr = TRACKS[idx];
-      if (!tr) return;
-      document.getElementById("barFill").style.width = pct + "%";
-      document.getElementById("curTime").textContent = fmtTime((pct / 100) * toSeconds(tr.l));
-      document.getElementById("totTime").textContent = tr.l;
-    }
-
     function updatePlayerUI() {
       var tr = TRACKS[idx];
       if (!tr) return;
       document.getElementById("pTitle").textContent = tr.t;
-      syncPlayerArt(tr);
-      var ph = document.getElementById("pHeart");
-      var isSaved = !!saved[tr.t];
-      ph.classList.toggle("saved", isSaved);
-      ph.innerHTML = isSaved ? "&#9829;" : "&#9825;";
-      updateProgressUI();
+      var art = document.getElementById("pArt");
+      art.src = getTrackCover(tr);
+      art.alt = tr.t;
+      document.getElementById("barFill").style.width = pct + "%";
+      document.getElementById("curTime").textContent = fmtTime((pct / 100) * toSeconds(tr.len));
+      document.getElementById("totTime").textContent = tr.len;
     }
 
-    function updateLikedCount() {
-      var count = Object.keys(saved).filter(function (k) { return saved[k]; }).length;
-      document.getElementById("likedCount").textContent = "Playlist • " + count + (count === 1 ? " song" : " songs");
+    function drawTracks() {
+      var list = document.getElementById("trackList");
+      list.innerHTML = TRACKS.slice(0, 10).map(function (tr, i) {
+        return '<div class="t-row' + (i === idx ? ' active' : '') + '" data-i="' + i + '">' +
+          '<div class="t-idx">' + (i + 1) + '</div>' +
+          '<img class="t-art" src="' + getTrackCover(tr) + '" alt="' + tr.t + '" />' +
+          '<div class="t-title">' + tr.t + '</div>' +
+          '<div class="t-streams">' + (tr.streams || "") + '</div>' +
+          '<div class="t-len">' + tr.len + '</div></div>';
+      }).join("");
+      list.querySelectorAll(".t-row").forEach(function (row) {
+        row.addEventListener("click", function () {
+          idx = Number(row.getAttribute("data-i"));
+          pct = 0; updatePlayerUI(); drawTracks();
+          if (!playing) togglePlay();
+        });
+      });
+    }
+
+    function drawAlbums(filter) {
+      var grid = document.getElementById("albumGrid");
+      var list = RELEASES.filter(function (r) { return filter === "all" || r.type === filter; });
+      grid.innerHTML = list.map(function (r) {
+        return '<article class="album-card" data-open-rel="' + RELEASES.indexOf(r) + '">' +
+          '<div class="cover-wrap"><img src="' + r.img + '" alt="' + r.title + '" /></div>' +
+          '<h3>' + r.title + '</h3><p>' + r.meta + '</p></article>';
+      }).join("");
+      grid.querySelectorAll("[data-open-rel]").forEach(function (el) {
+        el.addEventListener("click", function () { openRelease(Number(el.getAttribute("data-open-rel"))); });
+      });
+    }
+
+    function drawCities() {
+      document.getElementById("modCities").innerHTML = CITIES.map(function (c, i) {
+        return "<li>" + (i + 1) + ". " + c + "</li>";
+      }).join("");
     }
 
     function playTrackByName(name) {
       var found = TRACKS.findIndex(function (t) { return t.t === name; });
       if (found === -1) {
-        var meta = SONG_META[name] || { len: "3:20", plays: "—" };
-        TRACKS.unshift(buildTrack(name, meta.plays, meta.len));
+        var m = SONG_META[name] || { len: "3:20", cover: EP_TRACK_TITLES[name] ? EP_COVER : LP_COVER };
+        TRACKS.unshift({ t: name, streams: "", len: m.len, cover: m.cover, era: EP_TRACK_TITLES[name] ? "EP" : "LP" });
         found = 0;
       }
-      idx = found;
-      pct = 0;
-      updatePlayerUI();
-      drawTracks();
+      idx = found; pct = 0; updatePlayerUI(); drawTracks();
       if (!playing) togglePlay();
-    }
-
-    function drawTracks() {
-      var box = document.getElementById("trackRows");
-      var list = expanded ? TRACKS : TRACKS.slice(0, 5);
-      var html = "";
-      for (var i = 0; i < list.length; i++) {
-        var tr = list[i];
-        var isSaved = !!saved[tr.t];
-        var artSrc = getTrackCover(tr);
-        var art = '<img class="t-art" src="' + artSrc + '" alt="' + tr.t + '" />';
-        html += '<div class="track-row' + (i === idx ? ' active' : '') + '" data-i="' + i + '">' +
-          '<div class="t-idx">' + (i + 1) + '</div>' + art +
-          '<div class="t-name">' + tr.t + '</div>' +
-          '<div class="t-plays">' + tr.s + '</div>' +
-          '<button class="heart' + (isSaved ? ' saved' : '') + '" type="button" data-save="' + tr.t + '" aria-label="Save">' + (isSaved ? '&#9829;' : '&#9825;') + '</button>' +
-          '<div class="t-len">' + tr.l + '</div>' +
-        '</div>';
-      }
-      box.innerHTML = html;
-      document.getElementById("moreBtn").textContent = expanded ? "Show less" : "See more";
-
-      box.querySelectorAll(".track-row").forEach(function (row) {
-        row.addEventListener("click", function () {
-          idx = Number(row.getAttribute("data-i"));
-          pct = 0;
-          updatePlayerUI();
-          drawTracks();
-          if (!playing) togglePlay();
-        });
-      });
-      box.querySelectorAll("[data-save]").forEach(function (btn) {
-        btn.addEventListener("click", function (e) {
-          e.stopPropagation();
-          var name = btn.getAttribute("data-save");
-          saved[name] = !saved[name];
-          updateLikedCount();
-          updatePlayerUI();
-          drawTracks();
-        });
-      });
-    }
-
-    function drawDisc(filter) {
-      var grid = document.getElementById("discGrid");
-      var html = "";
-      for (var i = 0; i < RELEASES.length; i++) {
-        var r = RELEASES[i];
-        if (filter !== "all" && r.type !== filter) continue;
-        var art = r.img ? '<img class="cover" src="' + r.img + '" alt="' + r.title + '" />' : '<div class="cover ' + r.cls + '">' + r.label + '</div>';
-        html += '<article class="card" data-rel="' + i + '">' +
-          '<div class="cover-wrap">' + art + '<button class="card-play" type="button" aria-label="Play">&#9654;</button></div>' +
-          '<h3>' + r.title + '</h3><p>' + r.meta + '</p></article>';
-      }
-      grid.innerHTML = html;
-      grid.querySelectorAll("[data-rel]").forEach(function (el) {
-        el.addEventListener("click", function () { openRelease(Number(el.getAttribute("data-rel"))); });
-      });
-      grid.querySelectorAll(".card-play").forEach(function (btn) {
-        btn.addEventListener("click", function (e) {
-          e.stopPropagation();
-          var rel = RELEASES[Number(btn.closest("[data-rel]").getAttribute("data-rel"))];
-          if (!rel || !rel.tracks.length) return;
-          if (rel.presaveGate) {
-            openRelease(0);
-            playTrackByName("avidazen");
-            return;
-          }
-          playTrackByName(rel.tracks[0]);
-        });
-      });
-    }
-
-    function drawCities() {
-      document.getElementById("modCities").innerHTML = CITIES.map(function (c) {
-        return '<div class="city-row"><strong>' + c.city + '</strong><span>' + c.listeners + ' listeners</span></div>';
-      }).join("");
     }
 
     function openRelease(i) {
@@ -821,83 +608,55 @@
       document.getElementById("relTitle").textContent = r.title;
       document.getElementById("relMeta").textContent = r.meta;
 
-      var noteEl = document.getElementById("relNote");
+      var relNote = document.getElementById("relNote");
       var formEl = document.getElementById("presaveForm");
-      var submitBtn = document.getElementById("presaveSubmitBtn");
-      var playAllBtn = document.getElementById("modalPlayBtn");
+      var playBtn = document.getElementById("modalPlayBtn");
+      var subBtn = document.getElementById("presaveSubmitBtn");
 
       if (r.presaveGate) {
-        noteEl.textContent = fionaPresaved
-          ? "Pre-saved locally. Only avidazen is playable until Fiona releases; earlier albums and EPs remain playable."
-          : "Pre-save release: only avidazen is playable. All other Fiona tracks are locked until release.";
+        relNote.textContent = fionaPresaved
+          ? "Pre-Saved. Only avidazen and Bad Thing are playable until Fiona releases; LP1 and EP stay unlocked."
+          : "Pre-Save release: only avidazen and Bad Thing are playable. All other Fiona tracks are locked until release.";
         formEl.style.display = "flex";
-        submitBtn.textContent = fionaPresaved ? "Pre-Saved" : "Pre-Save Fiona";
-        playAllBtn.textContent = "▶ Play avidazen";
+        subBtn.textContent = fionaPresaved ? "Pre-Saved" : "Pre-Save Fiona";
+        playBtn.textContent = "▶ Play Bad Thing";
       } else {
-        noteEl.textContent = "All tracks on this release are available to play.";
+        relNote.textContent = "All tracks on this release are available to play.";
         formEl.style.display = "none";
-        playAllBtn.textContent = "▶ Play Release";
+        playBtn.textContent = "▶ Play Release";
       }
 
       document.getElementById("relTracks").innerHTML = r.tracks.map(function (name, n) {
-        var m = SONG_META[name] || { len: "3:20", plays: "—" };
-        var locked = isFionaLocked(r, name);
-        return '<li class="' + (locked ? 'locked' : '') + '" data-play-song="' + name.replace(/"/g, "&quot;") + '" data-locked="' + (locked ? '1' : '0') + '">' +
-          '<div><div>' + (n + 1) + '. ' + name + (locked ? '<span class="lock-pill">Pre-Save</span>' : '') + '</div><div class="rel-sub">' + (m.credits || currentArtistName) + '</div></div>' +
-          '<div class="rel-meta">' + (locked ? 'Locked' : m.plays) + ' &bull; ' + m.len + '</div></li>';
+        var m = SONG_META[name] || { len: "3:20" };
+        var locked = !!(r.presaveGate && FIONA_LOCKED_TRACKS[name]);
+        return '<li class="' + (locked ? 'locked' : '') + '" data-song="' + name.replace(/"/g, "&quot;") + '" data-locked="' + (locked ? '1' : '0') + '">' +
+          '<span>' + (n + 1) + '. ' + name + (locked ? '<span class="lock-pill">Pre-Save</span>' : '') + '</span>' +
+          '<span style="color:var(--sub);font-variant-numeric:tabular-nums;">' + (locked ? 'Locked' : m.len) + '</span></li>';
       }).join("");
 
-      document.querySelectorAll("[data-play-song]").forEach(function (li) {
+      document.querySelectorAll("[data-song]").forEach(function (li) {
         li.addEventListener("click", function () {
           if (li.getAttribute("data-locked") === "1") {
-            noteEl.textContent = '"' + li.getAttribute("data-play-song") + '" is locked on Fiona. Use Pre-Save below to save a reminder.';
+            relNote.textContent = '"' + li.getAttribute("data-song") + '" is locked on Fiona. Use Pre-Save below.';
             return;
           }
-          var sName = li.getAttribute("data-play-song");
-          closeModal("relOverlay");
-          playTrackByName(sName);
+          var s = li.getAttribute("data-song");
+          document.getElementById("relOverlay").classList.remove("open");
+          playTrackByName(s);
         });
       });
-      openModal("relOverlay");
-    }
-
-    function openModal(id) {
-      var el = document.getElementById(id);
-      el.classList.add("open");
-      el.setAttribute("aria-hidden", "false");
-    }
-    function closeModal(id) {
-      var el = document.getElementById(id);
-      el.classList.remove("open");
-      el.setAttribute("aria-hidden", "true");
-    }
-
-    function stepTrack(dir) {
-      if (shuffle && TRACKS.length > 1) {
-        var next = idx;
-        while (next === idx) next = Math.floor(Math.random() * TRACKS.length);
-        idx = next;
-      } else {
-        idx = (idx + dir + TRACKS.length) % TRACKS.length;
-      }
-      pct = 0;
-      updatePlayerUI();
-      drawTracks();
+      document.getElementById("relOverlay").classList.add("open");
     }
 
     function togglePlay() {
       playing = !playing;
-      var sym = playing ? "&#10074;&#10074;" : "&#9654;";
-      document.getElementById("heroPlay").innerHTML = sym;
-      document.getElementById("barPlay").innerHTML = sym;
+      document.getElementById("heroPlay").innerHTML = playing ? "&#10074;&#10074;" : "&#9654;";
+      document.getElementById("barPlay").innerHTML = playing ? "&#10074;&#10074;" : "&#9654;";
       if (playing) {
         timer = setInterval(function () {
           pct += 0.6;
-          if (pct >= 100) {
-            if (repeat) pct = 0;
-            else stepTrack(1);
-          }
-          updateProgressUI();
+          if (pct >= 100) { pct = 0; idx = (idx + 1) % TRACKS.length; }
+          updatePlayerUI();
         }, 300);
       } else {
         clearInterval(timer);
@@ -926,18 +685,17 @@
       var urls = [SHEET_CSV_URL, GVIZ_FALLBACK_URL].filter(Boolean);
       function attempt(i) {
         if (i >= urls.length) return;
-        fetch(urls[i], { cache: "no-store" })
-          .then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
+        fetch(urls[i] + (urls[i].indexOf("?") !== -1 ? "&" : "?") + "_=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
           .then(function (csv) {
-            var t = (csv || "").trim();
-            if (!t || t.indexOf("<!doctype") === 0 || t.indexOf("<html") === 0) throw new Error("HTML");
-            var rows = parseCSV(t), songs = [], cities = [], sec = "";
+            if (!csv || /<!doctype html>|<html/i.test(csv)) throw new Error("Non-CSV");
+            var rows = parseCSV(csv), sec = "", songs = [], cities = [];
             for (var r = 0; r < rows.length; r++) {
               var row = rows[r], up = row.join(" ").toUpperCase();
-              if (up.indexOf("POPULAR SONGS") !== -1) { sec = "songs"; continue; }
-              if (up.indexOf("TOP 5 CITIES") !== -1) { sec = "cities"; continue; }
-              if (up.indexOf("TOP ALBUMS") !== -1) { sec = "albums"; continue; }
               if (up.indexOf("VERIFIED ARTIST PROFILE") !== -1) { sec = "profile"; continue; }
+              if (up.indexOf("TOP SONGS") !== -1 || up.indexOf("POPULAR") !== -1) { sec = "songs"; continue; }
+              if (up.indexOf("TOP 5 CITIES") !== -1) { sec = "cities"; continue; }
+
               if (sec === "profile" && row.length >= 5) {
                 var sheetArtist = (row[1] || "").trim();
                 if (sheetArtist === "Jessman Sterling" || (row[0] || "").toLowerCase().indexOf("artist") !== -1) {
@@ -949,106 +707,93 @@
                     document.getElementById("modMonthly").textContent = ml;
                   }
                   if (row[4]) document.getElementById("modFollowers").textContent = fmtNum(row[4]);
+                  var rankVal = String(row[5] || "").replace(/[^0-9]/g, "");
+                  document.getElementById("aboutRank").textContent = "#" + (rankVal || "192");
                 }
               }
+
               if (sec === "songs" && /^\d+$/.test(row[1] || "") && row[2]) {
-                var playsFmt = fmtNum(row[5] || "0");
-                var lenFmt = (SONG_META[row[2]] && SONG_META[row[2]].len) || "3:20";
-                songs.push(buildTrack(row[2], playsFmt, lenFmt));
-                if (SONG_META[row[2]]) SONG_META[row[2]].plays = playsFmt;
+                var title = row[2];
+                var meta = SONG_META[title] || { len: "3:20", cover: EP_TRACK_TITLES[title] ? EP_COVER : LP_COVER };
+                songs.push({
+                  rank: Number(row[1]),
+                  t: title,
+                  streams: row[4] ? fmtNum(row[4]) : "",
+                  len: meta.len,
+                  era: EP_TRACK_TITLES[title] ? "EP" : "LP",
+                  cover: title === "avidazen" ? SINGLE_AVIDAZEN_COVER : (title === "Bad Thing" ? FIONA_COVER : (EP_TRACK_TITLES[title] ? EP_COVER : LP_COVER))
+                });
               }
+
               if (sec === "cities" && /^\d+$/.test(row[1] || "") && row[2]) {
-                cities.push({ city: row[2], listeners: fmtNum(row[3] || "") });
+                cities.push(row[2]);
               }
             }
+
             if (songs.length) {
-              var hasAvidazen = songs.some(function (s) { return s.t === "avidazen"; });
-              if (!hasAvidazen) songs.unshift(buildTrack("avidazen", "—", "3:36"));
+              songs.sort(function (a, b) { return a.rank - b.rank; });
               TRACKS = songs.slice(0, 10);
               idx = 0;
               updatePlayerUI();
               drawTracks();
             }
-            if (cities.length) { CITIES = cities; drawCities(); }
+            if (cities.length) { CITIES = cities.slice(0, 5); drawCities(); }
+            var badge = document.getElementById("syncBadge");
+            badge.textContent = "Synced";
+            badge.classList.add("live");
           })
           .catch(function () { attempt(i + 1); });
       }
       attempt(0);
     }
 
-    document.getElementById("relTabs").addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-view]");
-      if (!btn) return;
-      document.querySelectorAll(".rel-tab").forEach(function (b) { b.classList.remove("active"); });
-      btn.classList.add("active");
-      var v = btn.getAttribute("data-view");
-      if (v === "fiona") openRelease(0);
-      else if (v === "lp") openRelease(1);
-      else if (v === "ep") openRelease(2);
+    document.getElementById("heroBanner").style.setProperty("--hero-bg", 'url("jessman-spotify-banner.jpeg")');
+    document.getElementById("heroPlay").addEventListener("click", togglePlay);
+    document.getElementById("barPlay").addEventListener("click", togglePlay);
+    document.getElementById("followBtn").addEventListener("click", function () {
+      this.textContent = this.textContent === "Follow" ? "Following" : "Follow";
     });
-
+    document.getElementById("prevBtn").addEventListener("click", function () { idx = (idx - 1 + TRACKS.length) % TRACKS.length; pct = 0; updatePlayerUI(); drawTracks(); });
+    document.getElementById("nextBtn").addEventListener("click", function () { idx = (idx + 1) % TRACKS.length; pct = 0; updatePlayerUI(); drawTracks(); });
+    document.getElementById("seekBar").addEventListener("click", function (e) {
+      var rect = this.getBoundingClientRect();
+      pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      updatePlayerUI();
+    });
+    document.getElementById("aboutCard").addEventListener("click", function () { document.getElementById("aboutOverlay").classList.add("open"); });
+    document.getElementById("closeAboutBtn").addEventListener("click", function () { document.getElementById("aboutOverlay").classList.remove("open"); });
+    document.getElementById("aboutOverlay").addEventListener("click", function (e) { if (e.target === this) this.classList.remove("open"); });
+    document.getElementById("closeRelBtn").addEventListener("click", function () { document.getElementById("relOverlay").classList.remove("open"); });
+    document.getElementById("relOverlay").addEventListener("click", function (e) { if (e.target === this) this.classList.remove("open"); });
+    document.getElementById("modalPlayBtn").addEventListener("click", function () {
+      var rel = RELEASES[modalReleaseIndex];
+      document.getElementById("relOverlay").classList.remove("open");
+      if (rel) playTrackByName(rel.presaveGate ? "Bad Thing" : rel.tracks[0]);
+    });
     document.getElementById("presaveForm").addEventListener("submit", function (e) {
       e.preventDefault();
       fionaPresaved = true;
       try { localStorage.setItem("jessman_fiona_presaved_v1", "1"); } catch (err) {}
       document.getElementById("presaveSubmitBtn").textContent = "Pre-Saved";
-      document.getElementById("relNote").textContent =
-        "Pre-saved locally. Only avidazen is playable until Fiona releases; earlier albums and EPs remain playable.";
+      document.getElementById("relNote").textContent = "Pre-Saved. Only avidazen and Bad Thing are playable until Fiona releases; LP1 and EP stay unlocked.";
       this.reset();
     });
-
-    document.getElementById("moreBtn").addEventListener("click", function () { expanded = !expanded; drawTracks(); });
-    document.getElementById("heroPlay").addEventListener("click", togglePlay);
-    document.getElementById("barPlay").addEventListener("click", togglePlay);
-    document.getElementById("prevBtn").addEventListener("click", function () { stepTrack(-1); });
-    document.getElementById("nextBtn").addEventListener("click", function () { stepTrack(1); });
-    document.getElementById("shuffleBtn").addEventListener("click", function () { shuffle = !shuffle; this.classList.toggle("on", shuffle); });
-    document.getElementById("repeatBtn").addEventListener("click", function () { repeat = !repeat; this.classList.toggle("on", repeat); });
-    document.getElementById("followBtn").addEventListener("click", function () {
-      this.classList.toggle("on");
-      this.textContent = this.classList.contains("on") ? "Following" : "Follow";
-    });
-    document.getElementById("pHeart").addEventListener("click", function () {
-      var name = TRACKS[idx].t;
-      saved[name] = !saved[name];
-      updateLikedCount();
-      updatePlayerUI();
-      drawTracks();
-    });
-    document.getElementById("seekBar").addEventListener("click", function (e) {
-      var rect = this.getBoundingClientRect();
-      pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-      updateProgressUI();
-    });
-    document.getElementById("modalPlayBtn").addEventListener("click", function () {
-      var rel = RELEASES[modalReleaseIndex];
-      closeModal("relOverlay");
-      if (!rel || !rel.tracks.length) return;
-      playTrackByName(rel.presaveGate ? "avidazen" : rel.tracks[0]);
-    });
-    document.getElementById("aboutCard").addEventListener("click", function () { openModal("aboutOverlay"); });
-    document.getElementById("showAllBtn").addEventListener("click", function () { openRelease(0); });
     document.querySelectorAll("[data-open-rel]").forEach(function (el) {
       el.addEventListener("click", function () { openRelease(Number(el.getAttribute("data-open-rel"))); });
     });
-    document.querySelectorAll("[data-close]").forEach(function (btn) {
-      btn.addEventListener("click", function () { closeModal(btn.getAttribute("data-close")); });
-    });
-    document.querySelectorAll(".overlay").forEach(function (ov) {
-      ov.addEventListener("click", function (e) { if (e.target === ov) closeModal(ov.id); });
-    });
-    document.querySelectorAll(".chip").forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        document.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("active"); });
-        chip.classList.add("active");
-        drawDisc(chip.getAttribute("data-filter"));
-      });
+    document.getElementById("relTabs").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-filter]");
+      if (!btn) return;
+      document.querySelectorAll(".rel-tab").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      drawAlbums(btn.getAttribute("data-filter"));
     });
 
-    applyMedia();
-    drawCities();
     drawTracks();
-    drawDisc("all");
+    drawAlbums("all");
+    drawCities();
     updatePlayerUI();
     syncSheet();
-  </script></body></html>
+  </script>
+</body>
+</html>
