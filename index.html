@@ -218,16 +218,6 @@
       font-size: 0.9rem; cursor: pointer;
     }
     .rel-list li:hover { background: rgba(255,255,255,0.08); }
-    .rel-list li.locked { opacity: 0.45; }
-    .lock-pill {
-      margin-left: 8px; font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.05em;
-      color: var(--green); border: 1px solid rgba(29,185,84,0.45); border-radius: 999px; padding: 1px 7px;
-    }
-    .presave-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-    .presave-form input {
-      flex: 1; min-width: 200px; padding: 9px 12px; border-radius: 6px;
-      border: 1px solid var(--line); background: #242424; color: #fff;
-    }
     .btn-green {
       background: var(--green); color: #000; border: none; border-radius: 999px;
       padding: 9px 18px; font-size: 0.85rem; font-weight: 700;
@@ -265,7 +255,7 @@
         </button>
         <button class="lib-item" data-open-rel="0" type="button">
           <img src="second-album.jpeg" alt="Fiona" />
-          <div style="min-width:0;"><div class="lib-title">Fiona (Pre-Save)</div><div class="lib-sub">Album &bull; 2 singles out</div></div>
+          <div style="min-width:0;"><div class="lib-title">Fiona</div><div class="lib-sub">Album &bull; All tracks playable</div></div>
         </button>
         <button class="lib-item" data-open-rel="1" type="button">
           <img src="7f1a9b67.jpeg" alt="Jessman Sterling LP" />
@@ -297,7 +287,7 @@
         <div class="actions">
           <button class="btn-play-big" id="heroPlay" type="button">&#9654;</button>
           <button class="btn-follow" id="followBtn" type="button">Follow</button>
-          <button class="btn-follow" data-open-rel="0" type="button">Pre-Save Fiona</button>
+          <button class="btn-follow" data-open-rel="0" type="button">Fiona Tracklist</button>
         </div>
 
         <section class="sec">
@@ -382,10 +372,6 @@
       <div id="relNote" style="font-size:0.85rem;color:var(--sub);margin-bottom:12px;"></div>
       <button class="btn-green" id="modalPlayBtn" type="button">&#9654; Play</button>
       <ol class="rel-list" id="relTracks"></ol>
-      <form class="presave-form" id="presaveForm" style="display:none;">
-        <input type="email" id="presaveEmail" placeholder="Email for Fiona Pre-Save alert" required />
-        <button class="btn-green" id="presaveSubmitBtn" type="submit">Pre-Save Fiona</button>
-      </form>
     </div>
   </div>
 
@@ -422,15 +408,19 @@
       "Last Word": true
     };
 
-    var FIONA_LOCKED_TRACKS = {
-      "treason (intro)": 1, "Sailor Moon": 1, "Dog Years": 1,
-      "Kiss Me, Connell": 1, "Good Morning, Mike": 1, "Chain Reaction": 1,
-      "Roll Away My Stone": 1, "Sunset Tower / You": 1, "Fiona": 1, "Cleats / Yes Ma'am": 1
-    };
-
     var SONG_META = {
+      "treason (intro)": { len: "1:58", cover: FIONA_COVER },
       "Bad Thing": { len: "3:22", cover: FIONA_COVER },
+      "Sailor Moon": { len: "3:18", cover: FIONA_COVER },
       "avidazen": { len: "3:36", cover: SINGLE_AVIDAZEN_COVER },
+      "Dog Years": { len: "4:18", cover: FIONA_COVER },
+      "Kiss Me, Connell": { len: "3:26", cover: FIONA_COVER },
+      "Good Morning, Mike": { len: "3:31", cover: FIONA_COVER },
+      "Chain Reaction": { len: "3:14", cover: FIONA_COVER },
+      "Roll Away My Stone": { len: "4:09", cover: FIONA_COVER },
+      "Sunset Tower / You": { len: "4:24", cover: FIONA_COVER },
+      "Fiona": { len: "3:56", cover: FIONA_COVER },
+      "Cleats / Yes Ma'am": { len: "4:02", cover: FIONA_COVER },
       "Dinner & a Movie": { len: "3:18", cover: LP_COVER },
       "The Lucky Star": { len: "3:42", cover: LP_COVER },
       "I Like to Pretend": { len: "2:58", cover: LP_COVER },
@@ -466,8 +456,8 @@
     var RELEASES = [
       {
         title: "Fiona",
-        meta: "June 21, 2024 • Pre-Save Album • 12 songs",
-        type: "album", img: FIONA_COVER, presaveGate: true,
+        meta: "June 21, 2024 • Album • 12 songs",
+        type: "album", img: FIONA_COVER,
         tracks: [
           "treason (intro)", "Bad Thing", "Sailor Moon", "avidazen",
           "Dog Years", "Kiss Me, Connell", "Good Morning, Mike", "Chain Reaction",
@@ -477,7 +467,7 @@
       {
         title: "Jessman Sterling",
         meta: "2022 • Album • 13 songs, 45 min",
-        type: "album", img: LP_COVER, presaveGate: false,
+        type: "album", img: LP_COVER,
         tracks: [
           "Dinner & a Movie", "The Lucky Star", "I Like to Pretend", "Done with the Day",
           "Same Old Song", "Head of the Love Club", "Take You Down", "Full Moon",
@@ -488,32 +478,30 @@
       {
         title: "Second Guessing",
         meta: "2023 • EP • 6 songs, 20 min",
-        type: "ep", img: EP_COVER, presaveGate: false,
+        type: "ep", img: EP_COVER,
         tracks: ["Too Close to Call", "Second Guessing", "Drive Slow", "Overthinker", "hush", "Last Word"]
       },
       {
         title: "Bad Thing",
         meta: "May 31, 2024 • Single",
-        type: "ep", img: FIONA_COVER, presaveGate: false,
+        type: "ep", img: FIONA_COVER,
         tracks: ["Bad Thing"]
       },
       {
         title: "avidazen",
         meta: "Apr 26, 2024 • Single",
-        type: "ep", img: SINGLE_AVIDAZEN_COVER, presaveGate: false,
+        type: "ep", img: SINGLE_AVIDAZEN_COVER,
         tracks: ["avidazen"]
       }
     ];
 
     var idx = 0, playing = false, pct = 0, timer = null, modalReleaseIndex = 0;
-    var fionaPresaved = false;
-    try { fionaPresaved = localStorage.getItem("jessman_fiona_presaved_v1") === "1"; } catch (e) {}
 
     function getTrackCover(track) {
       if (track && track.cover) return track.cover;
       var name = track ? (track.t || track.title) : "";
       if (name === "avidazen") return SINGLE_AVIDAZEN_COVER;
-      if (name === "Bad Thing") return FIONA_COVER;
+      if (SONG_META[name] && SONG_META[name].cover) return SONG_META[name].cover;
       if (track && (track.era === "EP" || EP_TRACK_TITLES[name])) return EP_COVER;
       return LP_COVER;
     }
@@ -629,39 +617,18 @@
       modalReleaseIndex = i;
       document.getElementById("relTitle").textContent = r.title;
       document.getElementById("relMeta").textContent = r.meta;
-
-      var relNote = document.getElementById("relNote");
-      var formEl = document.getElementById("presaveForm");
-      var playBtn = document.getElementById("modalPlayBtn");
-      var subBtn = document.getElementById("presaveSubmitBtn");
-
-      if (r.presaveGate) {
-        relNote.textContent = fionaPresaved
-          ? "Pre-Saved. Only avidazen and Bad Thing are playable until Fiona releases; LP1 and EP stay unlocked."
-          : "Pre-Save release: only avidazen and Bad Thing are playable. All other Fiona tracks are locked until release.";
-        formEl.style.display = "flex";
-        subBtn.textContent = fionaPresaved ? "Pre-Saved" : "Pre-Save Fiona";
-        playBtn.textContent = "▶ Play Bad Thing";
-      } else {
-        relNote.textContent = "All tracks on this release are available to play.";
-        formEl.style.display = "none";
-        playBtn.textContent = "▶ Play Release";
-      }
+      document.getElementById("relNote").textContent = "All tracks on this release are available to play.";
+      document.getElementById("modalPlayBtn").textContent = "▶ Play Release";
 
       document.getElementById("relTracks").innerHTML = r.tracks.map(function (name, n) {
         var m = SONG_META[name] || { len: "3:20" };
-        var locked = !!(r.presaveGate && FIONA_LOCKED_TRACKS[name]);
-        return '<li class="' + (locked ? 'locked' : '') + '" data-song="' + name.replace(/"/g, "&quot;") + '" data-locked="' + (locked ? '1' : '0') + '">' +
-          '<span>' + (n + 1) + '. ' + name + (locked ? '<span class="lock-pill">Pre-Save</span>' : '') + '</span>' +
-          '<span style="color:var(--sub);font-variant-numeric:tabular-nums;">' + (locked ? 'Locked' : m.len) + '</span></li>';
+        return '<li data-song="' + name.replace(/"/g, "&quot;") + '">' +
+          '<span>' + (n + 1) + '. ' + name + '</span>' +
+          '<span style="color:var(--sub);font-variant-numeric:tabular-nums;">' + m.len + '</span></li>';
       }).join("");
 
       document.querySelectorAll("[data-song]").forEach(function (li) {
         li.addEventListener("click", function () {
-          if (li.getAttribute("data-locked") === "1") {
-            relNote.textContent = '"' + li.getAttribute("data-song") + '" is locked on Fiona. Use Pre-Save below.';
-            return;
-          }
           var s = li.getAttribute("data-song");
           document.getElementById("relOverlay").classList.remove("open");
           playTrackByName(s);
@@ -742,7 +709,7 @@
                   streams: row[4] ? fmtNum(row[4]) : "",
                   len: meta.len,
                   era: EP_TRACK_TITLES[title] ? "EP" : "LP",
-                  cover: title === "avidazen" ? SINGLE_AVIDAZEN_COVER : (title === "Bad Thing" ? FIONA_COVER : (EP_TRACK_TITLES[title] ? EP_COVER : LP_COVER))
+                  cover: getTrackCover({ t: title, cover: meta.cover, era: EP_TRACK_TITLES[title] ? "EP" : "LP" })
                 });
               }
 
@@ -789,15 +756,7 @@
     document.getElementById("modalPlayBtn").addEventListener("click", function () {
       var rel = RELEASES[modalReleaseIndex];
       document.getElementById("relOverlay").classList.remove("open");
-      if (rel) playTrackByName(rel.presaveGate ? "Bad Thing" : rel.tracks[0]);
-    });
-    document.getElementById("presaveForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      fionaPresaved = true;
-      try { localStorage.setItem("jessman_fiona_presaved_v1", "1"); } catch (err) {}
-      document.getElementById("presaveSubmitBtn").textContent = "Pre-Saved";
-      document.getElementById("relNote").textContent = "Pre-Saved. Only avidazen and Bad Thing are playable until Fiona releases; LP1 and EP stay unlocked.";
-      this.reset();
+      if (rel) playTrackByName(rel.tracks[0]);
     });
     document.querySelectorAll("[data-open-rel]").forEach(function (el) {
       el.addEventListener("click", function () { openRelease(Number(el.getAttribute("data-open-rel"))); });
