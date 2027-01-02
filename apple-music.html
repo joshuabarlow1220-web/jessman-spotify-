@@ -154,17 +154,6 @@
     h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
     .section-sub { font-size: 0.8rem; color: var(--sub); }
 
-    .stats-strip {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px; margin-bottom: 28px;
-    }
-    .stat-card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 12px; padding: 14px 16px;
-    }
-    .stat-card .lbl { font-size: 0.74rem; color: var(--sub); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-    .stat-card .val { font-size: 1.35rem; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
-
     .song-grid {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 4px 24px;
@@ -270,7 +259,7 @@
     @media (max-width: 960px) {
       .app { grid-template-columns: 1fr; }
       .sidebar { display: none; }
-      .song-grid, .about-card, .stats-strip { grid-template-columns: 1fr; }
+      .song-grid, .about-card { grid-template-columns: 1fr; }
       .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .player { grid-template-columns: 1fr auto; }
       .p-right { display: none; }
@@ -315,12 +304,6 @@
       </section>
 
       <div class="content">
-        <div class="stats-strip">
-          <div class="stat-card"><div class="lbl">Monthly Listeners</div><div class="val" id="statMonthly">14,920,000</div></div>
-          <div class="stat-card"><div class="lbl">Subscribers</div><div class="val" id="statSubs">4,610,000</div></div>
-          <div class="stat-card"><div class="lbl">Shazams</div><div class="val" id="statShazams">3,840,000</div></div>
-        </div>
-
         <section class="section">
           <div class="section-head">
             <h2>Top Songs</h2>
@@ -410,7 +393,6 @@
     var FIONA_COVER = "second-album.jpeg";
     var SINGLE_AVIDAZEN_COVER = "avidazen-cover.jpeg";
 
-    // Stored in JS and synced from the Apple Music sheet tab — shown ONLY inside album/EP modals
     var EDITORS_NOTES = {
       "Fiona": "Across 12 analog-tape tracks, Jessman Sterling trades polished tour-bus armor for messy, self-aware songwriting—moving from the late-night spiral of \"avidazen\" and \"Bad Thing\" to the quiet clarity of \"Cleats / Yes Ma'am.\"",
       "Jessman Sterling": "On his self-titled debut album, Jessman Sterling steps into the spotlight with a sharp eye for the quiet aftermath of late nights and the small promises that unravel on the road. Anchored by standout cuts like \"Dinner & a Movie,\" \"The Lucky Star,\" and \"Head of the Love Club,\" the 13-track LP pairs warm, analog-leaning pop production with storytelling that feels both lived-in and effortlessly widescreen. Across 45 minutes—including the digital bonus track \"Weekend Plans\"—Sterling balances self-deprecating wit with genuine vulnerability, turning his debut into a statement of intent that propelled him straight to the top of the charts.",
@@ -694,7 +676,6 @@
           .then(function (csv) {
             if (!csv || /<!doctype html>|<html/i.test(csv)) throw new Error("Non-CSV response");
             var rows = parseCSV(csv), sec = "", cities = [], songs = [], songHeader = null;
-            var monthlyVal = null, subsVal = null, shazamsVal = null;
 
             for (var r = 0; r < rows.length; r++) {
               var row = rows[r], up = row.join(" ").toUpperCase();
@@ -704,15 +685,6 @@
               if (up.indexOf("EDITORS' NOTES") !== -1 || up.indexOf("EDITORS NOTES") !== -1) { sec = "notes"; continue; }
 
               if (sec === "profile") {
-                for (var c = 0; c < row.length - 1; c++) {
-                  var lbl = String(row[c] || "").toLowerCase();
-                  var val = parseMetricValue(row[c + 1]);
-                  if (val !== null && val >= 100000) {
-                    if (lbl.indexOf("monthly") !== -1 || lbl.indexOf("listener") !== -1) monthlyVal = val;
-                    if (lbl.indexOf("subscriber") !== -1 || lbl.indexOf("follower") !== -1) subsVal = val;
-                    if (lbl.indexOf("shazam") !== -1) shazamsVal = val;
-                  }
-                }
                 var artistCell = row.find(function (cell) { return /jessman sterling/i.test(cell || ""); });
                 if (artistCell) applyArtistName(artistCell);
               }
@@ -766,10 +738,6 @@
                 }
               }
             }
-
-            if (monthlyVal && monthlyVal >= 100000) document.getElementById("statMonthly").textContent = monthlyVal.toLocaleString("en-US");
-            if (subsVal && subsVal >= 100000) document.getElementById("statSubs").textContent = subsVal.toLocaleString("en-US");
-            if (shazamsVal && shazamsVal >= 100000) document.getElementById("statShazams").textContent = shazamsVal.toLocaleString("en-US");
 
             if (songs.length >= 5) {
               songs.sort(function (a, b) { return a.rank - b.rank; });
