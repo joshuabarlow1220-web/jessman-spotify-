@@ -197,18 +197,6 @@
     .album-card h3 { font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .album-card p { font-size: 0.78rem; color: var(--sub); }
 
-    .notes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .note-card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 12px; padding: 18px 20px;
-    }
-    .note-kicker {
-      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.05em; color: var(--accent); margin-bottom: 6px;
-    }
-    .note-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
-    .note-card p { font-size: 0.88rem; color: #3a3a3c; line-height: 1.6; }
-
     .about-card {
       display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px;
       background: var(--surface); border: 1px solid var(--line);
@@ -278,22 +266,11 @@
       font-size: 0.88rem; cursor: pointer;
     }
     .rel-list li:hover { background: var(--hover); }
-    .rel-list li.locked { opacity: 0.5; }
-    .lock-pill {
-      display: inline-block; margin-left: 8px; font-size: 0.66rem; text-transform: uppercase;
-      letter-spacing: 0.06em; color: var(--accent); border: 1px solid rgba(250, 36, 60, 0.35);
-      border-radius: 999px; padding: 1px 7px;
-    }
-    .preadd-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-    .preadd-form input {
-      flex: 1; min-width: 200px; padding: 9px 12px; border-radius: 8px;
-      border: 1px solid var(--line); background: var(--surface);
-    }
 
     @media (max-width: 960px) {
       .app { grid-template-columns: 1fr; }
       .sidebar { display: none; }
-      .song-grid, .notes-grid, .about-card, .stats-strip { grid-template-columns: 1fr; }
+      .song-grid, .about-card, .stats-strip { grid-template-columns: 1fr; }
       .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .player { grid-template-columns: 1fr auto; }
       .p-right { display: none; }
@@ -308,8 +285,8 @@
         <div class="nav-group-label">Browse</div>
         <ul class="nav-list">
           <li><a href="#" class="active">Artist Page</a></li>
-          <li><button class="nav-btn" data-open-rel="0" type="button">Fiona (Pre-Add)</button></li>
-          <li><button class="nav-btn" data-open-rel="1" type="button">Jessman Sterling (LP)</button></li>
+          <li><button class="nav-btn" data-open-rel="0" type="button">Fiona (LP2)</button></li>
+          <li><button class="nav-btn" data-open-rel="1" type="button">Jessman Sterling (LP1)</button></li>
           <li><button class="nav-btn" data-open-rel="2" type="button">Second Guessing (EP)</button></li>
         </ul>
       </div>
@@ -332,7 +309,7 @@
           <div class="hero-sub">Signal Records / Columbia Records</div>
           <div class="hero-actions">
             <button class="btn-play" id="heroPlay" type="button">&#9654; Play</button>
-            <button class="btn-ghost" id="preaddHeroBtn" type="button">Pre-Add Fiona</button>
+            <button class="btn-ghost" data-open-rel="0" type="button">Fiona Tracklist</button>
           </div>
         </div>
       </section>
@@ -360,27 +337,6 @@
             <button class="rel-tab" data-filter="ep" type="button">Singles &amp; EPs</button>
           </div>
           <div class="album-grid" id="albumGrid"></div>
-        </section>
-
-        <section class="section">
-          <div class="section-head"><h2>Editors' Notes</h2></div>
-          <div class="notes-grid">
-            <article class="note-card">
-              <div class="note-kicker">Album (Pre-Add) &bull; June 21, 2024</div>
-              <h3>Fiona</h3>
-              <p id="fionaEditorNote">Pre-add Fiona ahead of its June 21, 2024 release to unlock the full album the moment it drops.</p>
-            </article>
-            <article class="note-card">
-              <div class="note-kicker">Album &bull; 2022</div>
-              <h3>Jessman Sterling</h3>
-              <p id="lpEditorNote">On his self-titled debut album, Jessman Sterling steps into the spotlight with a sharp eye for the quiet aftermath of late nights and the small promises that unravel on the road. Anchored by standout cuts like "Dinner &amp; a Movie," "The Lucky Star," and "Head of the Love Club," the 13-track LP pairs warm, analog-leaning pop production with storytelling that feels both lived-in and effortlessly widescreen. Across 45 minutes—including the digital bonus track "Weekend Plans"—Sterling balances self-deprecating wit with genuine vulnerability, turning his debut into a statement of intent that propelled him straight to the top of the charts.</p>
-            </article>
-            <article class="note-card">
-              <div class="note-kicker">EP &bull; 2023</div>
-              <h3>Second Guessing</h3>
-              <p id="epEditorNote">Recorded between tour stops, this tight six-track EP captures Jessman Sterling in a more restless, reflective headspace. Led by "Too Close to Call" and the simmering "Drive Slow," it's a sleek bridge between his debut breakthrough and whatever comes next.</p>
-            </article>
-          </div>
         </section>
 
         <section class="section">
@@ -437,12 +393,8 @@
         <span id="relEditorNoteText"></span>
       </div>
       <div class="modal-note" id="relNote"></div>
-      <button class="btn-play" id="modalPlayBtn" type="button" style="margin-bottom:12px;">&#9654; Play</button>
+      <button class="btn-play" id="modalPlayBtn" type="button" style="margin-bottom:12px;">&#9654; Play Release</button>
       <ol class="rel-list" id="relTracks"></ol>
-      <form class="preadd-form" id="preaddForm" style="display:none;">
-        <input type="email" id="preaddEmail" placeholder="Email for Fiona Pre-Add alert" required />
-        <button class="btn-play" id="preaddSubmitBtn" type="submit">Pre-Add Fiona</button>
-      </form>
     </div>
   </div>
 
@@ -458,21 +410,26 @@
     var FIONA_COVER = "second-album.jpeg";
     var SINGLE_AVIDAZEN_COVER = "avidazen-cover.jpeg";
 
-    var FIONA_LOCKED_TRACKS = {
-      "treason (intro)": 1, "Sailor Moon": 1, "Dog Years": 1,
-      "Kiss Me, Connell": 1, "Good Morning, Mike": 1, "Chain Reaction": 1,
-      "Roll Away My Stone": 1, "Sunset Tower / You": 1, "Fiona": 1, "Cleats / Yes Ma'am": 1
-    };
-
+    // Stored in JS and synced from the Apple Music sheet tab — shown ONLY inside album/EP modals
     var EDITORS_NOTES = {
-      "Fiona": document.getElementById("fionaEditorNote").textContent,
-      "Jessman Sterling": document.getElementById("lpEditorNote").textContent,
-      "Second Guessing": document.getElementById("epEditorNote").textContent
+      "Fiona": "Across 12 analog-tape tracks, Jessman Sterling trades polished tour-bus armor for messy, self-aware songwriting—moving from the late-night spiral of \"avidazen\" and \"Bad Thing\" to the quiet clarity of \"Cleats / Yes Ma'am.\"",
+      "Jessman Sterling": "On his self-titled debut album, Jessman Sterling steps into the spotlight with a sharp eye for the quiet aftermath of late nights and the small promises that unravel on the road. Anchored by standout cuts like \"Dinner & a Movie,\" \"The Lucky Star,\" and \"Head of the Love Club,\" the 13-track LP pairs warm, analog-leaning pop production with storytelling that feels both lived-in and effortlessly widescreen. Across 45 minutes—including the digital bonus track \"Weekend Plans\"—Sterling balances self-deprecating wit with genuine vulnerability, turning his debut into a statement of intent that propelled him straight to the top of the charts.",
+      "Second Guessing": "Recorded between tour stops, this tight six-track EP captures Jessman Sterling in a more restless, reflective headspace. Led by \"Too Close to Call\" and the simmering \"Drive Slow,\" it's a sleek bridge between his debut breakthrough and whatever comes next."
     };
 
     var SONG_META = {
+      "treason (intro)": { len: "1:58", cover: FIONA_COVER, sub: "Fiona (LP2)" },
       "Bad Thing": { len: "3:22", cover: FIONA_COVER, sub: "Fiona (Second Single)", plays: "6,180,000" },
+      "Sailor Moon": { len: "3:18", cover: FIONA_COVER, sub: "Fiona (LP2)" },
       "avidazen": { len: "3:36", cover: SINGLE_AVIDAZEN_COVER, sub: "Fiona (Lead Single)", plays: "8,420,000" },
+      "Dog Years": { len: "4:18", cover: FIONA_COVER, sub: "Fiona (LP2)" },
+      "Kiss Me, Connell": { len: "3:26", cover: FIONA_COVER, sub: "Fiona (LP2)" },
+      "Good Morning, Mike": { len: "3:31", cover: FIONA_COVER, sub: "Fiona (LP2)" },
+      "Chain Reaction": { len: "3:14", cover: FIONA_COVER, sub: "Fiona (LP2)" },
+      "Roll Away My Stone": { len: "4:09", cover: FIONA_COVER, sub: "Fiona (LP2)" },
+      "Sunset Tower / You": { len: "4:24", cover: FIONA_COVER, sub: "Fiona (LP2)" },
+      "Fiona": { len: "3:56", cover: FIONA_COVER, sub: "Fiona (LP2)" },
+      "Cleats / Yes Ma'am": { len: "4:02", cover: FIONA_COVER, sub: "Fiona (LP2)" },
       "The Lucky Star": { len: "3:42", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "24,150,000" },
       "Dinner & a Movie": { len: "3:18", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "32,910,000" },
       "Head of the Love Club": { len: "3:25", cover: LP_COVER, sub: "Jessman Sterling (LP1)", plays: "18,760,000" },
@@ -508,8 +465,8 @@
     var RELEASES = [
       {
         title: "Fiona",
-        meta: "June 21, 2024 • Pre-Add Album • 12 songs",
-        type: "album", img: FIONA_COVER, preaddGate: true,
+        meta: "June 21, 2024 • Album • 12 songs",
+        type: "album", img: FIONA_COVER,
         tracks: [
           "treason (intro)", "Bad Thing", "Sailor Moon", "avidazen",
           "Dog Years", "Kiss Me, Connell", "Good Morning, Mike", "Chain Reaction",
@@ -519,7 +476,7 @@
       {
         title: "Jessman Sterling",
         meta: "2022 • Album • 13 songs, 45 min",
-        type: "album", img: LP_COVER, preaddGate: false,
+        type: "album", img: LP_COVER,
         tracks: [
           "Dinner & a Movie", "The Lucky Star", "I Like to Pretend", "Done with the Day",
           "Same Old Song", "Head of the Love Club", "Take You Down", "Full Moon",
@@ -530,26 +487,24 @@
       {
         title: "Second Guessing",
         meta: "2023 • EP • 6 songs, 20 min",
-        type: "ep", img: EP_COVER, preaddGate: false,
+        type: "ep", img: EP_COVER,
         tracks: ["Too Close to Call", "Second Guessing", "Drive Slow", "Overthinker", "hush", "Last Word"]
       },
       {
         title: "Bad Thing",
         meta: "May 31, 2024 • Single",
-        type: "ep", img: FIONA_COVER, preaddGate: false,
+        type: "ep", img: FIONA_COVER,
         tracks: ["Bad Thing"]
       },
       {
         title: "avidazen",
         meta: "Apr 26, 2024 • Single",
-        type: "ep", img: SINGLE_AVIDAZEN_COVER, preaddGate: false,
+        type: "ep", img: SINGLE_AVIDAZEN_COVER,
         tracks: ["avidazen"]
       }
     ];
 
     var idx = 0, playing = false, pct = 0, timer = null, modalReleaseIndex = 0;
-    var fionaPreadded = false;
-    try { fionaPreadded = localStorage.getItem("jessman_fiona_presaved_v1") === "1"; } catch (e) {}
 
     function applyArtistName(name) {
       var clean = String(name || "").trim();
@@ -560,15 +515,6 @@
         if (el) el.textContent = clean;
       });
       document.querySelectorAll(".js-artist-name").forEach(function (el) { el.textContent = clean; });
-    }
-
-    function applyEditorsNotes() {
-      var fiona = EDITORS_NOTES["Fiona"];
-      var lp = EDITORS_NOTES["Jessman Sterling"];
-      var ep = EDITORS_NOTES["Second Guessing"];
-      if (fiona && document.getElementById("fionaEditorNote")) document.getElementById("fionaEditorNote").textContent = fiona;
-      if (lp && document.getElementById("lpEditorNote")) document.getElementById("lpEditorNote").textContent = lp;
-      if (ep && document.getElementById("epEditorNote")) document.getElementById("epEditorNote").textContent = ep;
     }
 
     function parseMetricValue(val) {
@@ -684,38 +630,18 @@
         noteBox.style.display = "none";
       }
 
-      var relNote = document.getElementById("relNote");
-      var formEl = document.getElementById("preaddForm");
-      var playBtn = document.getElementById("modalPlayBtn");
-      var subBtn = document.getElementById("preaddSubmitBtn");
-
-      if (r.preaddGate) {
-        relNote.textContent = fionaPreadded
-          ? "Pre-Added. Only avidazen and Bad Thing are playable until Fiona releases; LP1 and EP stay playable."
-          : "Pre-Add release: only avidazen and Bad Thing are playable. All other Fiona tracks are locked until release.";
-        formEl.style.display = "flex";
-        subBtn.textContent = fionaPreadded ? "Pre-Added" : "Pre-Add Fiona";
-        playBtn.textContent = "▶ Play Bad Thing";
-      } else {
-        relNote.textContent = "All tracks on this release are available to play.";
-        formEl.style.display = "none";
-        playBtn.textContent = "▶ Play Release";
-      }
+      document.getElementById("relNote").textContent = "All tracks on this release are available to play.";
+      document.getElementById("modalPlayBtn").textContent = "▶ Play Release";
 
       document.getElementById("relTracks").innerHTML = r.tracks.map(function (name, n) {
         var m = SONG_META[name] || { len: "3:20" };
-        var locked = !!(r.preaddGate && FIONA_LOCKED_TRACKS[name]);
-        return '<li class="' + (locked ? 'locked' : '') + '" data-song="' + name.replace(/"/g, "&quot;") + '" data-locked="' + (locked ? '1' : '0') + '">' +
-          '<span>' + (n + 1) + '. ' + name + (locked ? '<span class="lock-pill">Pre-Add</span>' : '') + '</span>' +
-          '<span style="color:var(--sub);font-variant-numeric:tabular-nums;">' + (locked ? 'Locked' : m.len) + '</span></li>';
+        return '<li data-song="' + name.replace(/"/g, "&quot;") + '">' +
+          '<span>' + (n + 1) + '. ' + name + '</span>' +
+          '<span style="color:var(--sub);font-variant-numeric:tabular-nums;">' + m.len + '</span></li>';
       }).join("");
 
       document.querySelectorAll("[data-song]").forEach(function (li) {
         li.addEventListener("click", function () {
-          if (li.getAttribute("data-locked") === "1") {
-            relNote.textContent = '"' + li.getAttribute("data-song") + '" is locked on Fiona. Use Pre-Add below.';
-            return;
-          }
           var s = li.getAttribute("data-song");
           document.getElementById("relOverlay").classList.remove("open");
           playTrackByName(s);
@@ -811,7 +737,7 @@
                     : (m.plays ? (m.plays + " plays") : "");
                   var noteText = String(row[subCol] || "").trim();
                   var cleanSub = (/^\d{4}-\d{2}-\d{2}$/.test(noteText) || !noteText) ? m.sub : noteText;
-                  var resolvedCover = title === "avidazen" ? SINGLE_AVIDAZEN_COVER : (title === "Bad Thing" ? FIONA_COVER : m.cover);
+                  var resolvedCover = title === "avidazen" ? SINGLE_AVIDAZEN_COVER : (m.cover || LP_COVER);
 
                   songs.push({
                     rank: rankNum,
@@ -854,7 +780,6 @@
               document.getElementById("topSongsSub").textContent = "Live Top 10 from Apple Music tab";
             }
             if (cities.length) { CITIES = cities.slice(0, 5); drawCities(); }
-            applyEditorsNotes();
             document.getElementById("syncStatus").textContent = "Synced";
           })
           .catch(function (err) {
@@ -868,7 +793,6 @@
     document.getElementById("heroBanner").style.setProperty("--hero-bg", 'url("jessman-spotify-banner.jpeg")');
     document.getElementById("heroPlay").addEventListener("click", togglePlay);
     document.getElementById("barPlay").addEventListener("click", togglePlay);
-    document.getElementById("preaddHeroBtn").addEventListener("click", function () { openRelease(0); });
     document.getElementById("prevBtn").addEventListener("click", function () { idx = (idx - 1 + TRACKS.length) % TRACKS.length; pct = 0; updatePlayerUI(); drawSongs(); });
     document.getElementById("nextBtn").addEventListener("click", function () { idx = (idx + 1) % TRACKS.length; pct = 0; updatePlayerUI(); drawSongs(); });
     document.getElementById("seekBar").addEventListener("click", function (e) {
@@ -881,15 +805,7 @@
     document.getElementById("modalPlayBtn").addEventListener("click", function () {
       var rel = RELEASES[modalReleaseIndex];
       document.getElementById("relOverlay").classList.remove("open");
-      if (rel) playTrackByName(rel.preaddGate ? "Bad Thing" : rel.tracks[0]);
-    });
-    document.getElementById("preaddForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      fionaPreadded = true;
-      try { localStorage.setItem("jessman_fiona_presaved_v1", "1"); } catch (err) {}
-      document.getElementById("preaddSubmitBtn").textContent = "Pre-Added";
-      document.getElementById("relNote").textContent = "Pre-Added. Only avidazen and Bad Thing are playable until Fiona releases; LP1 and EP stay playable.";
-      this.reset();
+      if (rel) playTrackByName(rel.tracks[0]);
     });
     document.querySelectorAll("[data-open-rel]").forEach(function (el) {
       el.addEventListener("click", function () { openRelease(Number(el.getAttribute("data-open-rel"))); });
@@ -902,7 +818,6 @@
       drawAlbums(btn.getAttribute("data-filter"));
     });
 
-    applyEditorsNotes();
     drawCities();
     drawSongs();
     drawAlbums("all");
